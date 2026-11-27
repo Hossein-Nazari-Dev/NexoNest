@@ -66,8 +66,8 @@ function webinarPost_(event) {
     if (data.newsletterConsent != null && typeof data.newsletterConsent !== 'boolean') throw new Error('Invalid newsletter choice.');
     const phone = typeof data.phone === 'string' ? data.phone.trim() : '';
     const education=data.educationLevel || '';
-    if (!/^(?:0|\+98)[1-9][0-9]{9}$/.test(phone)) {
-      return json_({ok:false,error:'شماره تماس ایران را با ارقام انگلیسی وارد کنید. نمونه: 09123456789 یا +989123456789'});
+    if (!/^(?:[0-9]{7,15}|\+[1-9][0-9]{6,14})$/.test(phone)) {
+      return json_({ok:false,error:'شماره تماس را با ۷ تا ۱۵ رقم انگلیسی و بدون فاصله وارد کنید. کد کشور را می‌توانید با + اضافه کنید.'});
     }
     if (!['','diploma','associate','bachelor','master','doctorate','other'].includes(education)) throw new Error('Invalid optional profile.');
     const table = webinarTable_();
@@ -84,7 +84,7 @@ function webinarPost_(event) {
       previousRegistrationId = previous[0];
       if (previous[5] === 'confirmed') return json_({ok:true,status:'already-confirmed'});
       const age = Date.now() - new Date(previous[7]).getTime();
-      if (previous[5] === 'pending' && age >= 0 && age < 7*86400000) {
+      if (previous[5] === 'pending' && previous[6] && age >= 0 && age < 7*86400000) {
         if (data.resend !== true) return json_({ok:true,status:'pending-confirmation',mailState:String(previous[9])});
         pending=previous;
       }
@@ -124,39 +124,55 @@ function webinarMessage_(name,email,token,event) {
   const html='<!doctype html><html lang="fa"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'+
     '<style>@font-face{font-family:Vazir;font-style:normal;font-weight:400;src:url(https://nexonest.com/assets/fonts/Vazir-Regular.woff2) format("woff2")}@font-face{font-family:Vazir;font-style:normal;font-weight:700;src:url(https://nexonest.com/assets/fonts/Vazir-Bold.woff2) format("woff2")}@media screen and (max-width:480px){.email-content{padding:28px 24px 32px!important}.email-title{font-size:27px!important;line-height:44px!important}}</style>'+
     '<!--[if mso]><style>body,table,td,p,a,h1{font-family:Tahoma,Arial,sans-serif!important}</style><![endif]--></head>'+
-    '<body style="margin:0;background:#e7efed;-webkit-text-size-adjust:100%;font-family:'+font+'"><table role="presentation" width="100%" cellspacing="0" cellpadding="0"><tr><td align="center" style="padding:24px 12px">'+
-    '<table role="presentation" width="600" cellspacing="0" cellpadding="0" style="width:100%;max-width:600px;background:#f3f7f6;color:#10123c;font-family:'+font+'">'+
-    '<tr><td style="padding:28px 30px 16px;font-size:13px;letter-spacing:2px;color:#315e52" dir="ltr">NEXONEST <span style="float:right;font-size:11px">UPCOMING EVENT</span></td></tr>'+
-    '<tr><td><img src="https://nexonest.com/assets/webinars/sustainable-development/email-cover.png" width="600" alt="زمین، اکوسیستم و محیط ساخته‌شده" style="display:block;width:100%;height:auto;border:0"></td></tr>'+
-    '<tr><td class="email-content" dir="rtl" style="padding:32px 36px 36px;text-align:right;font-family:'+font+';font-size:18px;line-height:36px;font-weight:400">'+
-    '<h1 class="email-title" style="font-family:'+font+';font-size:30px;line-height:48px;margin:0 0 4px;font-weight:bold">'+safe(event.titleFa)+'</h1><p style="margin:0 0 12px;color:#315e52;font-size:20px;line-height:36px">'+safe(event.subtitleFa)+'</p>'+
+    '<body style="margin:0;background:#f5eee3;-webkit-text-size-adjust:100%;font-family:'+font+'"><table role="presentation" width="100%" cellspacing="0" cellpadding="0"><tr><td align="center" style="padding:24px 12px">'+
+    '<table role="presentation" width="600" cellspacing="0" cellpadding="0" style="width:100%;max-width:600px;border:1px solid #d4ccbb;border-top:4px solid #21513b;background:#fffaf2;color:#173b2b;font-family:'+font+'">'+
+    '<tr><td style="padding:28px 30px 16px;font-size:13px;letter-spacing:2px;color:#21513b" dir="ltr">NEXONEST <span style="float:right;font-size:11px">تأیید ثبت‌نام</span></td></tr>'+
+        '<tr><td class="email-content" dir="rtl" style="padding:32px 36px 36px;text-align:right;font-family:'+font+';font-size:18px;line-height:36px;font-weight:400">'+
+    '<h1 class="email-title" style="font-family:'+font+';font-size:30px;line-height:48px;margin:0 0 4px;font-weight:bold">'+safe(event.titleFa)+'</h1><p style="margin:0 0 12px;color:#21513b;font-size:20px;line-height:36px">'+safe(event.subtitleFa)+'</p>'+
     '<p dir="ltr" style="font-family:Arial,sans-serif;font-size:18px;line-height:28px;margin:0 0 36px;font-weight:bold;text-align:right">'+safe(event.titleEn)+'</p>'+
     '<p style="margin:0 0 16px">سلام '+safe(name)+'،</p><p style="margin:0 0 28px">درخواستت دریافت شد. برای تأیید نشانی ایمیل و تکمیل ثبت‌نام، دکمهٔ زیر را بزن.</p>'+
-    '<table role="presentation" cellspacing="0" cellpadding="0"><tr><td bgcolor="#10123c" style="padding:14px 24px"><a href="'+safe(url)+'" style="font-family:'+font+';font-size:18px;line-height:30px;font-weight:bold;color:#ffffff;text-decoration:none;display:inline-block">تأیید ثبت‌نام ←</a></td></tr></table>'+
-    '<p style="margin:32px 0 16px;padding-top:24px;border-top:1px solid #bfd5ce;font-size:17px;line-height:34px">جزئیات برگزاری را پس از نهایی‌شدن با ایمیل اطلاع می‌دهیم.</p><p style="font-size:15px;line-height:30px;color:#596761;margin:0">این لینک هفت روز اعتبار دارد. اگر این درخواست را نفرستاده‌ای، ایمیل را نادیده بگیر.</p>'+
-    '<p dir="ltr" style="font-family:Arial,sans-serif;font-size:12px;line-height:20px;color:#596761;text-align:left;margin:32px 0 0">NEXONEST · EVENTS</p></td></tr></table></td></tr></table></body></html>';
+    '<table role="presentation" cellspacing="0" cellpadding="0"><tr><td bgcolor="#173b2b" style="padding:14px 24px"><a href="'+safe(url)+'" style="font-family:'+font+';font-size:18px;line-height:30px;font-weight:bold;color:#ffffff;text-decoration:none;display:inline-block">تأیید ثبت‌نام ←</a></td></tr></table>'+
+    '<p style="margin:32px 0 16px;padding-top:24px;border-top:1px solid #d4ccbb;font-size:17px;line-height:34px">جزئیات برگزاری را پس از نهایی‌شدن با ایمیل اطلاع می‌دهیم.</p><p style="font-size:15px;line-height:30px;color:#4a5c50;margin:0">این لینک هفت روز اعتبار دارد. اگر این درخواست را نفرستاده‌ای، ایمیل را نادیده بگیر.</p>'+
+    '<p dir="ltr" style="font-family:Arial,sans-serif;font-size:12px;line-height:20px;color:#4a5c50;text-align:left;margin:32px 0 0">NEXONEST · EVENTS</p></td></tr></table></td></tr></table></body></html>';
   return {to:email,name:'NexoNest',subject:'تأیید ثبت‌نام وبینار | '+event.titleFa,body:'سلام '+name+'\nبرای تأیید ثبت‌نام «'+title+'» این لینک را باز کنید:\n'+url+'\nاین لینک هفت روز اعتبار دارد. جزئیات برگزاری پس از نهایی‌شدن با ایمیل اطلاع داده می‌شود.',htmlBody:html};
 }
 
+function webinarResultPage_(state) {
+  const results = {
+    confirmed: ['ثبت‌نام شما تأیید شد', 'لینک ورود به وبینار به ایمیل تأییدشدهٔ شما ارسال می‌شود.'],
+    invalid: ['لینک تأیید معتبر نیست', 'لطفاً از لینک داخل ایمیل تأیید ثبت‌نام استفاده کنید.'],
+    expired: ['مهلت تأیید به پایان رسیده است', 'به صفحهٔ وبینار برگردید و دوباره ثبت‌نام کنید.'],
+    retry: ['لطفاً دوباره تلاش کنید', 'چند لحظهٔ دیگر همین لینک را دوباره باز کنید.']
+  };
+  const [title, message] = results[state];
+  return HtmlService.createHtmlOutput(
+    '<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><style>' +
+    '@font-face{font-family:Vazir;src:url(https://nexonest.com/assets/fonts/Vazir-Regular.woff2)}@font-face{font-family:Vazir;src:url(https://nexonest.com/assets/fonts/Vazir-Bold.woff2);font-weight:700}' +
+    '*{box-sizing:border-box}body{margin:0;padding:24px;background:#f5eee3;color:#173b2b;font:18px/1.9 Vazir,Tahoma,Arial,sans-serif;display:grid;min-height:100vh;place-items:center}main{width:min(100%,560px);padding:clamp(24px,6vw,48px);background:#fffaf2;border:1px solid #d4ccbb;border-top:4px solid #21513b}h1{font-size:clamp(26px,5vw,36px);line-height:1.5;margin:16px 0 8px}p{margin:0 0 24px;color:#4a5c50}small{color:#21513b;font-weight:700}a{display:inline-block;padding:8px 18px;color:white;background:#173b2b;border-radius:6px;text-decoration:none}' +
+    '</style></head><body><main><small>وبینار توسعهٔ پایدار</small><h1>' + title + '</h1><p>' + message + '</p>' +
+    '<a href="https://nexonest.com/events/" target="_top">بازگشت به صفحهٔ وبینار</a></main></body></html>'
+  ).setTitle(title).addMetaTag('viewport', 'width=device-width, initial-scale=1');
+}
+
 function webinarConfirm_(token) {
-  if (typeof token !== 'string' || !/^[a-f0-9-]{72}$/i.test(token)) return page_('Invalid confirmation link','Please use the link in your webinar email.',false);
+  if (typeof token !== 'string' || !/^[a-f0-9-]{72}$/i.test(token)) return webinarResultPage_('invalid');
   const lock = LockService.getScriptLock();
-  if (!lock.tryLock(10000)) return page_('Please try again','The service is busy. Open this link again shortly.',false);
+  if (!lock.tryLock(10000)) return webinarResultPage_('retry');
   try {
     const table = webinarTable_();
     const row = findRow_(table,7,token);
-    if (!row) return page_('Link not found','Please check the link in your webinar email.',false);
+    if (!row) return webinarResultPage_('invalid');
     const record = table.getRange(row,1,1,WEBINAR_HEADERS.length).getValues()[0];
     const event=webinarEvent_(String(record[1]));
-    if (!event) return page_('Link not found','Invalid event.',false);
-    if (record[5] === 'confirmed') return page_('Registration confirmed','Your email is already confirmed. The webinar link will be sent to your confirmed email address.',true);
+    if (!event) return webinarResultPage_('invalid');
+    if (record[5] === 'confirmed') return webinarResultPage_('confirmed');
     const age = Date.now() - new Date(record[7]).getTime();
-    if (!Number.isFinite(age) || age < 0 || age >= 7*86400000) return page_('Link expired','Return to nexonest.com/events/?event=sustainable-development-introduction and register again.',false);
-    if (record[5] !== 'pending') return page_('Link not found','Please check the link in your webinar email.',false);
+    if (!Number.isFinite(age) || age < 0 || age >= 7*86400000) return webinarResultPage_('expired');
+    if (record[5] !== 'pending') return webinarResultPage_('invalid');
     table.getRange(row,6,1,4).setValues([['confirmed',record[6],record[7],new Date()]]);
     SpreadsheetApp.flush();
-    return page_('Registration confirmed','Your email is confirmed for '+event.titleEn+'. The webinar link will be sent to your confirmed email address.',true);
+    return webinarResultPage_('confirmed');
   } catch (error) {
-    return page_('Please try again','We could not confirm your registration. Open the same link again later.',false);
+    return webinarResultPage_('retry');
   } finally { lock.releaseLock(); }
 }

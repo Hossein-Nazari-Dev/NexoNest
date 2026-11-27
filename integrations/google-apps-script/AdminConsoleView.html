@@ -627,7 +627,7 @@
                             Overview</button
                         ><button data-page="accounts">Accounts</button
                         ><button data-page="licenses">Licenses</button
-                        ><button data-page="vouchers">Vouchers</button
+                        ><button data-page="vouchers">Voucher Generator</button
                         ><button data-page="courses">Courses</button
                         ><button data-page="registrations">Registrations</button
                         ><button data-page="products">Products</button>
@@ -640,7 +640,7 @@
             </aside>
             <main>
                 <header class="topbar">
-                    <div class="context">
+                    <div class="context" id="product-context">
                         <label for="product">Product</label
                         ><select id="product" aria-label="Selected product">
                             <option value="nexosolve">NexoSolve</option>
@@ -670,7 +670,7 @@
                     </div>
                     <button class="primary" id="create" hidden></button>
                 </div>
-                <section class="stats" aria-label="Selected workspace summary">
+                <section class="stats" id="workspace-stats" aria-label="Selected workspace summary">
                     <div class="stat">
                         <span>Product accounts</span
                         ><strong id="stat-accounts">—</strong>
@@ -684,7 +684,7 @@
                         ><strong id="stat-vouchers">—</strong>
                     </div>
                     <div class="stat">
-                        <span>Pending in selected course</span
+                        <span>Pending registrations</span
                         ><strong id="stat-pending">—</strong>
                     </div>
                 </section>
@@ -714,11 +714,14 @@
                 <section class="panel" id="listing" hidden>
                     <div class="panel-head">
                         <h2 id="list-title">Accounts</h2>
+                        <label id="registration-kind-label" hidden>Type
+                            <select id="registration-kind"><option value="">All types</option><option>Newsletter</option><option>Course</option><option>Webinar</option></select>
+                        </label>
                         <label id="course-label" hidden
-                            >Course
+                            >Course or webinar
                             <select
                                 id="course"
-                                aria-label="Selected course"
+                                aria-label="Selected course or webinar"
                             ></select
                         ></label>
                     </div>
@@ -808,7 +811,7 @@
                     "Review direct grants. Voucher-based access is shown in Vouchers.",
                 ],
                 vouchers: [
-                    "Vouchers",
+                    "Voucher Generator",
                     "Issue 3, 6 or 12 months of access for an account or a course.",
                 ],
                 courses: [
@@ -817,7 +820,7 @@
                 ],
                 registrations: [
                     "Registrations",
-                    "Review receipts and save decisions. These actions do not send email.",
+                    "View newsletter, course and webinar registrations together.",
                 ],
                 products: [
                     "Products",
@@ -881,12 +884,12 @@
                     const data = await api(
                         "adminSnapshot",
                         $("product").value,
-                        $("course").value,
                     );
                     if (sequence !== state.sequence) return;
                     state.data = data;
                     options($("product"), data.products, data.productId);
-                    options($("course"), data.courses, data.courseId);
+
+                    updateRegistrationEvents();
                     for (const key of [
                         "accounts",
                         "active",
@@ -903,13 +906,13 @@
                         "Updated " +
                         date(data.generatedAt) +
                         ". Offline access can remain valid for up to seven days after revocation or deletion.";
-                    render();
+                    render(true);
                     status("", true);
                 } catch (error) {
                     if (sequence !== state.sequence) return;
                     if (state.data) {
                         $("product").value = state.data.productId;
-                        $("course").value = state.data.courseId;
+
                     }
                     status(
                         (error.message || "Could not load the workspace.") +
@@ -943,9 +946,18 @@
                     "",
                 );
             }
+            function updateRegistrationEvents() {
+                const kind = $("registration-kind").value;
+                const data = state.data;
+                const items = kind === "Course" ? data?.courses : kind === "Webinar" ? data?.webinars : [];
+                options($("course"), [{id: "", name: "All events"}, ...(items || [])], $("course").value);
+            }
             function rows() {
                 if (!state.data) return [];
-                return state.data[state.page] || [];
+                const list = state.data[state.page] || [];
+                if (state.page !== "registrations") return list;
+                const kind = $("registration-kind").value, event = $("course").value;
+                return list.filter(row => (!kind || row.kind === kind) && (!event || row.eventId === event));
             }
             function render(resetFilter = false) {
                 const page = state.page,
@@ -962,12 +974,19 @@
                 $("subtitle").textContent = pages[page][1];
                 $("overview").hidden = page !== "overview";
                 $("listing").hidden = page === "overview";
-                $("course-label").hidden = page !== "registrations";
+                const registrations = page === "registrations";
+                const kind = $("registration-kind").value;
+                $("product-context").hidden = registrations;
+                $("workspace-stats").hidden = registrations;
+                $("registration-kind-label").hidden = !registrations;
+                $("course-label").hidden = !registrations || !["Course", "Webinar"].includes(kind);
                 $("list-title").textContent = pages[page][0];
+                const webinar = registrations && kind === "Webinar" && $("course").value.startsWith("webinar:");
                 const create = {
                     products: "Add product",
                     courses: "New cohort",
                     vouchers: "Create vouchers",
+                    registrations: webinar ? "Add registration" : "",
                 }[page];
                 $("create").hidden = !create;
                 $("create").disabled = state.loading || !state.data;
@@ -1021,7 +1040,7 @@
                         "Device",
                         "",
                     ],
-                    licenses: ["Account", "Duration", "Status", "Expires", ""],
+                    licenses: ["Account", "Product", "Source", "Starts", "Ends", "Status", ""],
                     vouchers: [
                         "Assignment / campaign",
                         "Duration",
@@ -1036,13 +1055,7 @@
                         "Linked benefit",
                         "",
                     ],
-                    registrations: [
-                        "Participant",
-                        "Fee (toman)",
-                        "Status",
-                        "Confirmation email",
-                        "",
-                    ],
+                    registrations: ["Participant", "Type", "Event", "Registered", "Status", "", ""],
                     products: ["Product", "Status", "Storage", ""],
                 }[page];
                 const header = el("tr");
@@ -1120,9 +1133,18 @@
                                 "Ref " +
                                 row.id.slice(0, 10),
                         );
-                        cell(row.months + " months");
-                        badge(row.state);
-                        cell(date(row.endsAt || row.redeemBy));
+                        if (page === "licenses") {
+                            cell(data.products.find(item => item.id === data.productId)?.name || data.productId);
+                            cell(row.source);
+                            cell(date(row.startsAt));
+                            cell(date(row.endsAt));
+                            badge(row.state);
+                        } else {
+                            cell(row.months + " months");
+                            badge(row.state);
+                            cell(date(row.redeemBy));
+                        }
+                        if (!row.table) { cell(""); $("tbody").append(tr); return; }
                         action("Revoke", () =>
                             confirmAction(
                                 "Revoke this grant?",
@@ -1172,18 +1194,20 @@
                         );
                         action("Edit", () => courseDialog(row));
                     }
-                    if (page === "registrations") {
-                        cell(row.name, row.email);
-                        cell(Number(row.fee).toLocaleString("en-GB"));
+                    if (registrations) {
+                        cell(row.name || "—", row.email);
+                        cell(row.kind);
+                        cell(row.eventName || "—");
+                        cell(date(row.submittedAt));
                         badge(row.status);
-                        cell(
-                            row.confirmation === "accepted"
-                                ? "Provider accepted"
-                                : row.confirmation === "unknown"
-                                  ? "Needs delivery review"
-                                  : "Not sent",
-                        );
-                        action("Review", () => registrationDialog(row));
+                        if (row.kind === "Webinar") {
+                            action("Change status", () => webinarRegistrationDialog(row));
+                            action("Delete", () => webinarRegistrationDialog(row, true));
+                        } else {
+                            if (row.kind === "Course") action("Review", () => registrationDialog(row));
+                            else cell("");
+                            cell("");
+                        }
                     }
                     $("tbody").append(tr);
                 });
@@ -1621,6 +1645,43 @@
                     status(error.message, true);
                 }
             }
+
+            function webinarRegistrationDialog(row, remove = false) {
+                const eventKey = row?.eventId || $("course").value;
+                const eventId = eventKey.slice("webinar:".length);
+                let name, email, phone, statusInput;
+                showDialog(
+                    remove ? "Delete webinar registration" : row ? "Change webinar status" : "Add webinar registration",
+                    remove ? "This permanently removes the registration and invalidates its link." :
+                        "Saving sends no email. Marking a registration confirmed is a manual override.",
+                    () => api("adminManageWebinarRegistration", {
+                        eventId, action: remove ? "delete" : row ? "status" : "add",
+                        id: row?.id, revision: row?.revision,
+                        confirmEmail: remove ? email.value : "",
+                        fullName: name?.value, email: email?.value, phone: phone?.value,
+                        status: statusInput?.value,
+                    }),
+                    remove ? "Delete permanently" : "Save",
+                    remove,
+                );
+                const grid = fields();
+                if (remove) {
+                    email = field(grid, "Type " + row.email, "", "email");
+                    email.required = true;
+                    return;
+                }
+                if (row) note([row.name, row.email, row.phone, row.confirmation || "No confirmation email recorded"].filter(Boolean).join(" · "));
+                else {
+                    name = field(grid, "Full name in Persian", "");
+                    email = field(grid, "Email", "", "email");
+                    phone = field(grid, "Phone number", "", "tel");
+                    name.required = email.required = phone.required = true;
+                }
+                statusInput = field(grid, "Status", row?.status || "pending", "text", [
+                    {id: "pending", name: "Pending"},
+                    {id: "confirmed", name: "Confirmed"},
+                ]);
+            }
             function registrationDialog(row) {
                 const pending = row.status === "در انتظار بررسی";
                 let decision, noteInput;
@@ -1630,7 +1691,7 @@
                     pending
                         ? () =>
                               api("adminReviewRegistration", {
-                                  courseId: state.data.courseId,
+                                  courseId: row.eventId,
                                   id: row.id,
                                   revision: row.revision,
                                   decision: decision.value,
@@ -1744,9 +1805,14 @@
                 state.pageIndex = 0;
                 load();
             };
+            $("registration-kind").onchange = () => {
+                updateRegistrationEvents();
+                state.pageIndex = 0;
+                render(true);
+            };
             $("course").onchange = () => {
                 state.pageIndex = 0;
-                load();
+                render(true);
             };
             $("search").oninput = () => {
                 state.pageIndex = 0;
@@ -1774,6 +1840,7 @@
                     products: productDialog,
                     courses: courseDialog,
                     vouchers: voucherDialog,
+                    registrations: () => webinarRegistrationDialog(),
                 })[state.page]();
             document
                 .querySelectorAll("[data-page]")

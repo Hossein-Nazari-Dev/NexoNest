@@ -9,7 +9,7 @@ function openAdminConsole() {
     );
 }
 
-function adminSnapshot(productId, courseId) {
+function adminSnapshot(productId) {
     licenseAdmin_();
     return licenseWithProduct_(productId || "nexosolve", () => {
         const now = Date.now(),
@@ -61,6 +61,7 @@ function adminSnapshot(productId, courseId) {
             table,
             email: emails[row.value.account || row.value.assignedAccount] || "",
             months: row.value.months,
+            startsAt: row.value.startsAt || 0,
             endsAt: row.value.endsAt || 0,
             redeemBy: row.value.redeemBy || 0,
             courseId: row.value.courseId || "",
@@ -81,34 +82,45 @@ function adminSnapshot(productId, courseId) {
               return Object.assign({}, course, { registrationCount: sheet ? Math.max(0, sheet.getLastRow() - 1) : 0,
                 registrationEnabled: course.state === 'open' && (course.id !== 'workshop-2026-10' || PropertiesService.getScriptProperties().getProperty('WORKSHOP_ENABLED') === 'true') });
             }) : [];
-        const selectedCourse =
-            courses.find((course) => course.id === courseId) || courses[0];
-        const registrations = selectedCourse
-            ? adminRegistrationRows_(selectedCourse).map((row) => ({
-                  id: String(row.values[0]),
-                  name: String(row.values[2]),
-                  email: String(row.values[3]),
-                  type: String(row.values[8]),
-                  fee: row.values[9],
-                  receipt: adminReceiptUrl_(row.values[16]),
-                  status: String(row.values[17]),
-                  note: String(row.values[20]),
-                  confirmation: String(row.values[22]),
-                  revision: licenseHash_(JSON.stringify(row.values)),
-              }))
-            : [];
+        const webinars = adminWebinars_();
+        const registrations = [
+            ...adminNewsletterRegistrations_(),
+            ...webinars.flatMap(event => adminWebinarRows_(event.id.slice(ADMIN_WEBINAR_PREFIX.length)).map(({values}) => ({
+                id: String(values[0]), name: String(values[3]), email: String(values[2]),
+                kind: "Webinar", eventId: event.id, eventName: event.name.replace(/^Webinar · /, ""),
+                submittedAt: adminTimestamp_(values[7]), phone: String(values[14]), status: String(values[5]),
+                confirmation: String(values[9]), revision: licenseHash_(JSON.stringify(values)),
+            }))),
+            ...courses.flatMap(course => adminRegistrationRows_(course).map(({values}) => ({
+                id: String(values[0]), name: String(values[2]), email: String(values[3]),
+                kind: "Course", eventId: course.id, eventName: course.name,
+                submittedAt: adminTimestamp_(values[1]), fee: values[9], receipt: adminReceiptUrl_(values[16]),
+                status: String(values[17]), note: String(values[20]), confirmation: String(values[22]),
+                revision: licenseHash_(JSON.stringify(values)),
+            }))),
+        ].sort((a, b) => b.submittedAt - a.submittedAt);
         return {
             products: licenseProducts_(),
             productId: licenseProduct_(),
             accounts: safeAccounts,
             licenses: grants
                 .filter((row) => row.value.product === licenseProduct_())
-                .map((row) => safeGrant(row, "Licenses")),
+                .map((row) => ({...safeGrant(row, "Licenses"), source: "Direct grant"}))
+                .concat(vouchers
+                    .filter(row => row.value.product === licenseProduct_() && row.value.account)
+                    .map(row => ({...safeGrant(row, "Vouchers"), source: "Voucher"})))
+                .concat(accounts.filter(({value}) => value.trialEnd > 0 && (!value.trialStart || value.trialEnd > value.trialStart))
+                    .map(({value}) => ({
+                        id: value.id, email: value.email, startsAt: value.trialStart || 0,
+                        endsAt: value.trialEnd, source: "Trial",
+                        state: value.disabled ? "Disabled" : value.trialEnd > now ? "Active" : "Expired",
+                    })))
+                .sort((a, b) => b.startsAt - a.startsAt),
             vouchers: vouchers
-                .filter((row) => row.value.product === licenseProduct_())
+                .filter((row) => row.value.product === licenseProduct_() && !row.value.account)
                 .map((row) => safeGrant(row, "Vouchers")),
             courses,
-            courseId: selectedCourse ? selectedCourse.id : "",
+            webinars,
             registrations,
             generatedAt: now,
             stats: {
@@ -124,7 +136,7 @@ function adminSnapshot(productId, courseId) {
                         row.value.redeemBy > now,
                 ).length,
                 pending: registrations.filter(
-                    (row) => row.status === "در انتظار بررسی",
+                    (row) => row.status === "pending" || row.status === "در انتظار بررسی",
                 ).length,
             },
         };
@@ -489,4 +501,102 @@ function adminReviewRegistration(request) {
     } finally {
         lock.releaseLock();
     }
+}
+
+const ADMIN_WEBINAR_PREFIX = "webinar:";
+
+function adminWebinars_() {
+    const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName("WebinarEvents");
+    if (!sheet || sheet.getLastRow() < 2) return [];
+    return sheet.getRange(2, 1, sheet.getLastRow() - 1, 3).getDisplayValues()
+        .filter(([id]) => /^[a-z0-9-]{1,80}$/.test(id))
+        .map(([id, titleFa, titleEn]) => ({
+            id: ADMIN_WEBINAR_PREFIX + id, name: "Webinar · " + (titleEn || titleFa || id)
+        }));
+}
+
+function adminWebinarRows_(eventId) {
+    const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName("WebinarRegistrations");
+    if (!sheet || sheet.getLastRow() < 2) return [];
+    return webinarTable_().getRange(2, 1, sheet.getLastRow() - 1, WEBINAR_HEADERS.length)
+        .getValues().map((values, i) => ({row: i + 2, values}))
+        .filter(({values}) => values[1] === eventId);
+}
+
+function adminManageWebinarRegistration(request) {
+    licenseAdmin_();
+    const {eventId, action, id, revision, status} = request;
+    if (!["add", "status", "delete"].includes(action) ||
+        (action !== "delete" && !["pending", "confirmed"].includes(status)))
+        throw new Error("Select a valid registration action and status.");
+    const lock = LockService.getScriptLock();
+    lock.waitLock(10000);
+    try {
+        if (!adminWebinars_().some(event => event.id === ADMIN_WEBINAR_PREFIX + eventId))
+            throw new Error("The selected webinar no longer exists.");
+        if (!webinarEvent_(eventId)) throw new Error("The selected webinar no longer exists.");
+        const rows = adminWebinarRows_(eventId);
+        if (action === "add") {
+            const name = String(request.fullName || "").trim();
+            const phone = String(request.phone || "").trim();
+            const address = String(request.email || "").trim();
+            if (!webinarValidContact_(name, address, phone))
+                throw new Error("Enter a Persian full name, a valid email and a phone number with 7 to 15 digits.");
+            const email = email_(address);
+            if (rows.some(({values}) => String(values[2]).toLowerCase() === email))
+                throw new Error("This email is already registered for this webinar.");
+            const sheet = webinarTable_();
+            const row = sheet.getLastRow() + 1;
+            const now = new Date();
+            sheet.getRange(row, 15).setNumberFormat("@");
+            sheet.getRange(row, 1, 1, WEBINAR_HEADERS.length).setValues([[
+                "web_" + Utilities.getUuid(), eventId, sheetText_(email), sheetText_(name), "",
+                status, "", now, status === "confirmed" ? now : "", "", "", "", false, "", sheetText_(phone), ""
+            ]]);
+        } else {
+            const item = rows.find(({values}) => String(values[0]) === id);
+            if (!item || licenseHash_(JSON.stringify(item.values)) !== revision)
+                throw new Error("This registration changed. Refresh before continuing.");
+            const sheet = webinarTable_();
+            if (action === "delete") {
+                if (String(request.confirmEmail || "").trim().toLowerCase() !== String(item.values[2]).toLowerCase())
+                    throw new Error("Type the participant email to confirm permanent deletion.");
+                sheet.deleteRow(item.row);
+            } else if (status !== item.values[5]) {
+                // Clear the existing challenge so a previous link cannot reverse the decision.
+                sheet.getRange(item.row, 6, 1, 4).setValues([[
+                    status, "", item.values[7], status === "confirmed" ? new Date() : ""
+                ]]);
+            }
+        }
+        SpreadsheetApp.flush();
+        return {message: "Webinar registration updated. No email was sent."};
+    } finally {
+        lock.releaseLock();
+    }
+}
+
+function webinarValidContact_(name, address, phone) {
+    return !(address.length > 254 || address.indexOf('@') > 64 || !/^[A-Za-z0-9!#$%&'*+=?^_~\/\x60\x7b\x7c\x7d\-]+(?:\.[A-Za-z0-9!#$%&'*+=?^_~\/\x60\x7b\x7c\x7d\-]+)*@[A-Za-z0-9](?:[A-Za-z0-9\-]{0,61}[A-Za-z0-9])?(?:\.[A-Za-z0-9](?:[A-Za-z0-9\-]{0,61}[A-Za-z0-9])?)*\.(?:[A-Za-z]{2,63}|xn--[A-Za-z0-9](?:[A-Za-z0-9\-]{0,57}[A-Za-z0-9])?)$/.test(address) ||
+        name.length > 120 || !/^[آ-غف-هیيکكگچپژهۀ]+(?:‌[آ-غف-هیيکكگچپژهۀ]+)*(?: +[آ-غف-هیيکكگچپژهۀ]+(?:‌[آ-غف-هیيکكگچپژهۀ]+)*)+$/.test(name) ||
+        !/^(?:[0-9]{7,15}|\+[1-9][0-9]{6,14})$/.test(phone));
+}
+
+function adminNewsletterRegistrations_() {
+    const book = SpreadsheetApp.getActiveSpreadsheet();
+    const read = (name, columns) => {
+        const sheet = book.getSheetByName(name);
+        const count = sheet ? sheet.getLastRow() - 1 : 0;
+        return count > 0 ? sheet.getRange(2, 1, count, columns).getValues() : [];
+    };
+    const names = new Map(read(USERS, 4).map(row => [String(row[0]), String(row[3])]));
+    return read(NEWSLETTER, 6).filter(row => row[0] && row[2]).map(row => ({
+        id: String(row[0]), name: names.get(String(row[1])) || "", email: String(row[2]),
+        kind: "Newsletter", eventId: "", eventName: "", submittedAt: adminTimestamp_(row[4]),
+        status: String(row[5]),
+    }));
+}
+
+function adminTimestamp_(value) {
+    return value ? new Date(value).getTime() || 0 : 0;
 }

@@ -238,8 +238,7 @@ appends missing profile/choice/contact headers to an exact legacy ten- or fourte
 schema; existing records/IDs/tokens/statuses remain. Unexpected schemas fail closed.
 The profile selects are optional and server-validated. The browser and webinar
 POST handler validate the full name, ASCII email with a dotted domain, and
-required Iranian phone number before registration. Phone accepts ASCII digits
-in the local 11-digit format or +98 followed by 10 digits, without separators.
+required phone number before registration. Public and admin inputs accept 7–15\nASCII digits without separators. International numbers may start with + followed\nby a nonzero digit. Validation checks format and does not verify ownership.
 Address ownership is verified by the confirmation link.
 The form shows Persian field-level feedback during editing and on blur, clears
 it as soon as the input is valid, and focuses the first invalid field on submit.
@@ -255,6 +254,30 @@ Event consent webinar-prereg-v1 covers this event's confirmation and notices. Th
 unchecked optional newsletter choice is separate: after accepted event registration,
 the client calls the unchanged newsletter_subscribe route with consent=true only
 when checked. Existing newsletter double opt-in and unsubscribe remain authoritative.
+The owner console presents a single newest-first Registrations list for newsletter,
+course and webinar records. The type and event filters are independent of the
+selected product. Newsletter names are joined by user ID, and newsletter rows
+are read-only in this console. Course review and webinar actions remain scoped
+to the event on each row. The Licenses view presents direct grants, redeemed
+vouchers and account trials with source and access dates. Voucher Generator
+creates and copies codes and lists unredeemed vouchers for the selected product.
+The existing Accounts and Courses screens retain their maintenance actions.
+On 2026-11-27 the bound Apps Script project and existing deployment were
+updated to version 27. The previous public deployment was version 26. The two
+admin modules matched the tested source. The production webinar module kept its
+existing registration behavior with one change: a pending row without a
+challenge can request confirmation through the public registration flow. The
+owner console loaded successfully from the bound sheet and displayed the unified
+registration filters and records. No mutation or email delivery was exercised.
+
+Webinar actions operate by event and registration ID under the registration lock.
+Manual adds reject duplicate email per event and do not record attendee consent.
+An owner can mark rows pending or confirmed without sending mail. Status changes
+invalidate prior confirmation links. Pending rows without a link can obtain one
+via the public form. Updates and deletion require the current row revision;
+permanent deletion also requires typing the participant email. The admin snapshot
+omits confirmation tokens.
+
 The webinar row records the submitted preference, not newsletter membership status.
 A newsletter error cannot undo or misreport the event result; UI explains the
 remaining user action. No automatic account, license, payment or seat is created.
@@ -270,7 +293,7 @@ Sending the webinar access link to confirmed registrants is a separate operation
 step. The current review uses mocked storage and mail through the dispatcher;
 production inbox delivery and live record creation have not been verified.
 
-The graphic confirmation uses a table layout, public raster ecosystem illustration,
+The webinar confirmation email uses a cream and forest-green table layout,
 bold Persian/English titles, self-hosted Vazir Regular/Bold (v30.1.0, SIL OFL),
 Tahoma/Arial fallbacks, a large confirmation action and
 plain-text alternative. Body type is 18px/36px, the Persian heading 30px/48px
@@ -280,6 +303,15 @@ Web fonts are progressive enhancement: clients that strip font-face still get in
 sizes/spacing and Tahoma/Arial. An MSO-only rule avoids Outlook custom-font fallback
 issues. Do not claim universal Vazir rendering or rasterize actionable email text.
 The licensed font files live in assets/fonts and are served by the existing site.
+On 2026-11-27 Apps Script confirmed version 26 on the existing deployment.
+Version 25 is the rollback target. The live update used the existing production
+Webinars.gs and changed only its email and confirmation result presentation.
+Local registration validation and persistence changes were outside this release.
+The public route returned the new Persian invalid-link title for a malformed
+challenge. No valid registration was submitted and no test email was sent.
+
+The webinar confirmation route renders its own RTL Persian result for confirmed,
+invalid, expired and retry states. Other services retain their shared result page.
 Desktop and 390/320px local previews loaded Vazir without horizontal overflow.
 Typography activation: version 21 was published on 2026-11-13 on the same
 existing deployment; the UI confirmed deployment successfully updated. Version 20
@@ -2494,7 +2526,7 @@ Automatic realtime prose maintenance is not guaranteed by a Markdown file.
 
 SHA-256 of 298 application/configuration/integration/tool/asset files:
 
-`36831e74fade5a07dc254a818774124295735a6095eac189a1c6fce041d0205f`
+`3e03db80e49ff5a886043c51e88a5b78733bdf7758bb2d0930902414eab3ceef`
 
 Includes current working-tree bytes, including local backend changes and media.
 Excludes this guide, root README/AGENTS, hidden internals and scratch directories.
@@ -3172,13 +3204,13 @@ All non-hidden, non-scratch repository files are listed. Inventory inclusion doe
 | [data/projects-brief.json](data/projects-brief.json) | 14797 |
 | [data/projects-jsons/curvadapt.json](data/projects-jsons/curvadapt.json) | 5705 |
 | [data/projects-jsons/tectotrack.json](data/projects-jsons/tectotrack.json) | 3026 |
-| [events/index.html](events/index.html) | 9481 |
+| [events/index.html](events/index.html) | 9569 |
 | [files/CV.pdf](files/CV.pdf) | 319151 |
 | [files/Portfolio_Academic.pdf](files/Portfolio_Academic.pdf) | 131441 |
 | [index.html](index.html) | 3666 |
 | [integrations/google-apps-script/ADMIN.md](integrations/google-apps-script/ADMIN.md) | 8751 |
-| [integrations/google-apps-script/AdminConsole.gs](integrations/google-apps-script/AdminConsole.gs) | 19794 |
-| [integrations/google-apps-script/AdminConsoleView.html](integrations/google-apps-script/AdminConsoleView.html) | 70549 |
+| [integrations/google-apps-script/AdminConsole.gs](integrations/google-apps-script/AdminConsole.gs) | 26441 |
+| [integrations/google-apps-script/AdminConsoleView.html](integrations/google-apps-script/AdminConsoleView.html) | 74805 |
 | [integrations/google-apps-script/Code.gs](integrations/google-apps-script/Code.gs) | 23085 |
 | [integrations/google-apps-script/GameClubEmail.gs](integrations/google-apps-script/GameClubEmail.gs) | 29481 |
 | [integrations/google-apps-script/LICENSE_GATEWAY.md](integrations/google-apps-script/LICENSE_GATEWAY.md) | 8619 |
@@ -3193,12 +3225,12 @@ All non-hidden, non-scratch repository files are listed. Inventory inclusion doe
 | [integrations/google-apps-script/NewsletterDelivery.gs](integrations/google-apps-script/NewsletterDelivery.gs) | 2283 |
 | [integrations/google-apps-script/PublicEmail.gs](integrations/google-apps-script/PublicEmail.gs) | 6501 |
 | [integrations/google-apps-script/README.md](integrations/google-apps-script/README.md) | 15239 |
-| [integrations/google-apps-script/Webinars.gs](integrations/google-apps-script/Webinars.gs) | 13884 |
+| [integrations/google-apps-script/Webinars.gs](integrations/google-apps-script/Webinars.gs) | 15128 |
 | [integrations/google-apps-script/Workshop-README.md](integrations/google-apps-script/Workshop-README.md) | 9123 |
 | [integrations/google-apps-script/Workshop.gs](integrations/google-apps-script/Workshop.gs) | 15955 |
 | [integrations/google-apps-script/WorkshopCatalog.gs](integrations/google-apps-script/WorkshopCatalog.gs) | 5036 |
 | [js/data.js](js/data.js) | 3899 |
-| [js/events.js](js/events.js) | 6976 |
+| [js/events.js](js/events.js) | 6994 |
 | [js/filter.js](js/filter.js) | 4088 |
 | [js/journey.js](js/journey.js) | 30140 |
 | [js/modal.js](js/modal.js) | 5945 |
@@ -3255,7 +3287,7 @@ All non-hidden, non-scratch repository files are listed. Inventory inclusion doe
 | [scripts/test-project-video.cjs](scripts/test-project-video.cjs) | 3409 |
 | [scripts/test-public-email.cjs](scripts/test-public-email.cjs) | 13085 |
 | [scripts/test-seo-browser.cjs](scripts/test-seo-browser.cjs) | 6608 |
-| [scripts/test-webinar.cjs](scripts/test-webinar.cjs) | 7545 |
+| [scripts/test-webinar.cjs](scripts/test-webinar.cjs) | 11367 |
 | [scripts/test-workshop-browser.cjs](scripts/test-workshop-browser.cjs) | 6283 |
 | [scripts/test-workshop.cjs](scripts/test-workshop.cjs) | 10118 |
 | [scripts/update-project-guide.cjs](scripts/update-project-guide.cjs) | 8140 |
