@@ -190,13 +190,25 @@ operational workbook for events. This audit did not publish a new Apps Script ve
 
 `events/index.html` is the single editable NexoNest Events destination at
 https://nexonest.com/events/. The current event is Introduction to Sustainable
-Development in the Built Environment, presented by Hossein Nazari. Page and story
-use Upcoming Event without a scheduled date. Required name/email/event-email consent controls carry visible asterisks; contact,
-education, activity and familiarity stay optional. Both language titles are bold; body,
-labels and form controls use larger readable type. The approved ecosystem cover
-is reused. Public copy is limited to event information, choices, actions and result
+Development in the Built Environment, presented by Hossein Nazari. The page shows the webinar on December 3, 2026, from 17:00 to 18:00 Tehran time,
+with presenter Hossein Nazari, session chair Sepehr Doroudi and the two partners. The registration page pairs a
+cream and forest-green introduction with a dedicated registration card.
+The event page centers the middle band of webinar-poster.jpg across the main
+layout, with higher image contrast, a soft edge mask and lower opacity on narrow
+screens. The opaque registration panel keeps the form legible. The crop excludes the original poster text and share
+previews use the existing story artwork.
+The page calls the flow registration and tells visitors to confirm their email
+because the webinar access link will be sent to confirmed addresses.
+The combined full-name field requires at least two Persian-script words and
+supports compounds with a zero-width non-joiner. Its hint and inline error use the same conversational Persian wording. Phone, email and event-email
+consent are also required. Education, occupation and familiarity are optional. Public copy is limited to event information, choices, actions and result
 states; do not expose storage/provider names, integration details or production
 commentary in pages, emails or promotional materials.
+
+The event overview presents a short topic summary followed by separate audience
+and learning-objective lists. It covers intergenerational responsibility, the
+environmental, social and economic dimensions of sustainability, life-cycle
+impacts, and examples from the AIA Framework for Design Excellence.
 
 The page owns current public copy and event ID; css/events.css and js/events.js
 own responsive presentation and transport. Story and email images live in
@@ -224,8 +236,19 @@ ConsentVersion, Status, Token, SubmittedAt, ConfirmedAt, MailState, Occupation,
 SustainabilityFamiliarity, NewsletterOptIn, NewsletterRequestedAt, Phone, EducationLevel. The migration
 appends missing profile/choice/contact headers to an exact legacy ten- or fourteen-column
 schema; existing records/IDs/tokens/statuses remain. Unexpected schemas fail closed.
-The profile selects, phone and education are optional and server-validated. Phone
-digits normalize from Persian/Arabic to Latin; the stored phone is formula-safe. Names and email are
+The profile selects are optional and server-validated. The browser and webinar
+POST handler validate the full name, ASCII email with a dotted domain, and
+required Iranian phone number before registration. Phone accepts ASCII digits
+in the local 11-digit format or +98 followed by 10 digits, without separators.
+Address ownership is verified by the confirmation link.
+The form shows Persian field-level feedback during editing and on blur, clears
+it as soon as the input is valid, and focuses the first invalid field on submit.
+Live regions announce inline errors, and native constraints remain as a fallback
+when the page script is unavailable. Invalid requests are also rejected by the
+backend. Existing records remain readable
+and confirmation links continue to work without revalidating historical fields.
+The phone cell uses plain
+text formatting on write to preserve leading zeroes; numbers are formula-safe. Names and email are
 validated and formula-safe. Email is unique per event under the shared script lock.
 
 Event consent webinar-prereg-v1 covers this event's confirmation and notices. The
@@ -242,6 +265,10 @@ same unexpired challenge/SubmittedAt under normal limits; it does not invalidate
 already delivered link. Confirmed retries stay confirmed. Expired requests renew
 in place. MailState sending/sent/unknown describes sender API outcome, not delivery.
 No automatic retry follows an ambiguous send. User inputs survive uncertain transport.
+The confirmation email verifies the address; it does not contain the meeting link.
+Sending the webinar access link to confirmed registrants is a separate operational
+step. The current review uses mocked storage and mail through the dispatcher;
+production inbox delivery and live record creation have not been verified.
 
 The graphic confirmation uses a table layout, public raster ecosystem illustration,
 bold Persian/English titles, self-hosted Vazir Regular/Bold (v30.1.0, SIL OFL),
@@ -2465,9 +2492,9 @@ Automatic realtime prose maintenance is not guaranteed by a Markdown file.
 <!-- generated-reference:start -->
 ### Source snapshot
 
-SHA-256 of 297 application/configuration/integration/tool/asset files:
+SHA-256 of 298 application/configuration/integration/tool/asset files:
 
-`fb80104051f10fb2be7b137ec2c9fd99f1032234a17103c7f1697c0344249ad1`
+`36831e74fade5a07dc254a818774124295735a6095eac189a1c6fce041d0205f`
 
 Includes current working-tree bytes, including local backend changes and media.
 Excludes this guide, root README/AGENTS, hidden internals and scratch directories.
@@ -3120,12 +3147,13 @@ All non-hidden, non-scratch repository files are listed. Inventory inclusion doe
 | [assets/webinars/sustainable-development/cover.svg](assets/webinars/sustainable-development/cover.svg) | 338465 |
 | [assets/webinars/sustainable-development/email-cover.png](assets/webinars/sustainable-development/email-cover.png) | 38300 |
 | [assets/webinars/sustainable-development/story.png](assets/webinars/sustainable-development/story.png) | 127897 |
+| [assets/webinars/sustainable-development/webinar-poster.jpg](assets/webinars/sustainable-development/webinar-poster.jpg) | 198238 |
 | [css/base.css](css/base.css) | 650 |
 | [css/component-wiki.css](css/component-wiki.css) | 5474 |
 | [css/components.css](css/components.css) | 12251 |
 | [css/curvadapt-wiki.css](css/curvadapt-wiki.css) | 108 |
 | [css/design-suite.css](css/design-suite.css) | 8673 |
-| [css/events.css](css/events.css) | 4918 |
+| [css/events.css](css/events.css) | 8324 |
 | [css/home.css](css/home.css) | 5344 |
 | [css/layout.css](css/layout.css) | 4531 |
 | [css/newsletter.css](css/newsletter.css) | 12740 |
@@ -3144,7 +3172,7 @@ All non-hidden, non-scratch repository files are listed. Inventory inclusion doe
 | [data/projects-brief.json](data/projects-brief.json) | 14797 |
 | [data/projects-jsons/curvadapt.json](data/projects-jsons/curvadapt.json) | 5705 |
 | [data/projects-jsons/tectotrack.json](data/projects-jsons/tectotrack.json) | 3026 |
-| [events/index.html](events/index.html) | 6914 |
+| [events/index.html](events/index.html) | 9481 |
 | [files/CV.pdf](files/CV.pdf) | 319151 |
 | [files/Portfolio_Academic.pdf](files/Portfolio_Academic.pdf) | 131441 |
 | [index.html](index.html) | 3666 |
@@ -3165,12 +3193,12 @@ All non-hidden, non-scratch repository files are listed. Inventory inclusion doe
 | [integrations/google-apps-script/NewsletterDelivery.gs](integrations/google-apps-script/NewsletterDelivery.gs) | 2283 |
 | [integrations/google-apps-script/PublicEmail.gs](integrations/google-apps-script/PublicEmail.gs) | 6501 |
 | [integrations/google-apps-script/README.md](integrations/google-apps-script/README.md) | 15239 |
-| [integrations/google-apps-script/Webinars.gs](integrations/google-apps-script/Webinars.gs) | 12948 |
+| [integrations/google-apps-script/Webinars.gs](integrations/google-apps-script/Webinars.gs) | 13884 |
 | [integrations/google-apps-script/Workshop-README.md](integrations/google-apps-script/Workshop-README.md) | 9123 |
 | [integrations/google-apps-script/Workshop.gs](integrations/google-apps-script/Workshop.gs) | 15955 |
 | [integrations/google-apps-script/WorkshopCatalog.gs](integrations/google-apps-script/WorkshopCatalog.gs) | 5036 |
 | [js/data.js](js/data.js) | 3899 |
-| [js/events.js](js/events.js) | 4922 |
+| [js/events.js](js/events.js) | 6976 |
 | [js/filter.js](js/filter.js) | 4088 |
 | [js/journey.js](js/journey.js) | 30140 |
 | [js/modal.js](js/modal.js) | 5945 |
@@ -3227,7 +3255,7 @@ All non-hidden, non-scratch repository files are listed. Inventory inclusion doe
 | [scripts/test-project-video.cjs](scripts/test-project-video.cjs) | 3409 |
 | [scripts/test-public-email.cjs](scripts/test-public-email.cjs) | 13085 |
 | [scripts/test-seo-browser.cjs](scripts/test-seo-browser.cjs) | 6608 |
-| [scripts/test-webinar.cjs](scripts/test-webinar.cjs) | 6267 |
+| [scripts/test-webinar.cjs](scripts/test-webinar.cjs) | 7545 |
 | [scripts/test-workshop-browser.cjs](scripts/test-workshop-browser.cjs) | 6283 |
 | [scripts/test-workshop.cjs](scripts/test-workshop.cjs) | 10118 |
 | [scripts/update-project-guide.cjs](scripts/update-project-guide.cjs) | 8140 |

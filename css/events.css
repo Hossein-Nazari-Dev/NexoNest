@@ -7,3 +7,112 @@
 body{font-size:19px;line-height:1.95;-webkit-font-smoothing:antialiased}h1{font-weight:700;line-height:1.5}h2{font-weight:700}.english{font-family:Arial,Vazirmatn,sans-serif;font-weight:700;font-size:21px;line-height:1.6;color:#10123c}.registration>p{font-size:18px;line-height:1.95}form>label{font-size:17px;font-weight:700}input:not([type=checkbox]),select{font-size:19px;min-height:54px}.consent{font-size:16px;font-weight:400;line-height:1.9}.profile-fields{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0 8px}.profile-fields>div{min-width:0}.profile-fields label{display:block;font-size:16px;font-weight:700;margin-bottom:8px}.profile-fields label span{font-size:12px;font-weight:400;color:#596761;margin-right:6px}select{width:100%;min-width:0;max-width:100%;border:1px solid #8fa99e;background:#fff9;border-radius:0;padding:10px;font-family:Vazirmatn,Arial,sans-serif;color:#10123c}.newsletter-choice{border-top:1px solid #bfd5ce;padding-top:18px}.newsletter-choice small{display:block;font-size:13px;color:#596761;margin-top:4px}.privacy{font-size:14px}select:focus-visible{outline:3px solid #547f9e;outline-offset:4px}@media(max-width:620px){.profile-fields{grid-template-columns:1fr}.english{font-size:20px}}
 
 .required-mark{color:#943d3d;font-weight:700;font-size:1em;margin-inline-start:3px}
+
+/* Match the webinar poster's cream and forest-green palette. */
+:root {
+  --bg: #f5eee3;
+  --ink: #173b2b;
+  --green: #21513b;
+  --line: #d4ccbb;
+  --muted: #4a5c50;
+}
+body { background-image: none; }
+header { min-height: 76px; }
+main { position: relative; isolation: isolate; gap: clamp(24px, 5vw, 76px); padding-block: clamp(28px, 5vw, 64px); }
+.intro { min-width: 0; background: transparent; }
+.intro h1 { margin-top: 16px; }
+.intro .english { padding-bottom: 18px; margin-bottom: 0; }
+.intro .english::after {
+  content: "";
+  display: block;
+  width: 56px;
+  height: 3px;
+  margin: 16px 0 0 auto;
+  background: var(--green);
+}
+.tag { background: var(--ink); border-color: var(--ink); border-radius: 4px; color: white; }
+.eyebrow { letter-spacing: normal; font-size: 15px; margin-block: 18px 6px; }
+h1 { letter-spacing: normal; font-size: clamp(36px, 5vw, 64px); line-height: 1.25; }
+.subtitle { font-size: clamp(21px, 2.5vw, 29px); margin-block: 8px; }
+.english { color: var(--green); font-size: clamp(15px, 2vw, 20px); }
+.event-details {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 20px;
+  margin-block: 22px 0;
+  padding-block: 18px;
+  border-block: 1px solid var(--line);
+}
+.event-time { grid-column: 1 / -1; }
+.event-details dt { color: var(--muted); font-size: 14px; }
+.event-details dd { margin: 0; font-size: 17px; font-weight: 700; }
+.event-time span { display: inline-block; }
+.partners { font-size: 15px; color: var(--muted); }
+main > .event-art {
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  top: clamp(60px, 10vw, 120px);
+  width: min(100%, 810px);
+  transform: translateX(-50%);
+  max-width: none;
+  aspect-ratio: 1024 / 750;
+  margin: 0;
+  pointer-events: none;
+  opacity: .23;
+  filter: contrast(1.16) saturate(.8);
+  background: url("../assets/webinars/sustainable-development/webinar-poster.jpg") center 65% / 100% auto no-repeat;
+  mask-image: radial-gradient(ellipse closest-side, #000 68%, transparent);
+}
+@media (max-width: 850px) {
+  main > .event-art { opacity: .17; top: 96px; }
+}
+.registration {
+  position: static;
+  padding: clamp(18px, 3.5vw, 38px);
+  background: #fffaf2;
+  border: 1px solid var(--line);
+  border-block-start: 4px solid var(--green);
+  border-radius: 5px;
+}
+.registration > h2 { margin-bottom: 14px; }
+.registration > .registration-note {
+  padding: 12px 16px;
+  background: #e8ebdb;
+  border-inline-start: 3px solid var(--green);
+  font-size: 16px;
+}
+.field-hint { margin: 0 0 8px; color: var(--muted); font-size: 14px; }
+input:not([type=checkbox]), select {
+  background: #fffdf9;
+  color: var(--ink);
+  border-color: #969b87;
+  border-radius: 8px;
+}
+button { border-radius: 8px; }
+.newsletter-choice { border-color: var(--line); }
+
+form .field-error {
+  width: fit-content;
+  max-width: 100%;
+  margin: 8px 0 0;
+  padding: 6px 10px;
+  border-inline-start: 2px solid #b56e53;
+  border-radius: 5px;
+  background: #faebe3;
+  color: #783e2e;
+  font-size: 14px;
+  line-height: 1.7;
+}
+form .field-error:empty { margin: 0; padding: 0; border: 0; }
+form input[aria-invalid="true"]:not([type=checkbox]) { border-color: #b56e53; }
+
+.event-scope section + section { margin-block-start: 20px; }
+.event-scope h2 {
+  margin: 0 0 6px;
+  color: var(--ink);
+  font-size: 20px;
+}
+.event-scope p, .event-scope ul { margin: 0; }
+.event-scope ul { padding-inline-start: 22px; }
+.event-scope li::marker { color: var(--green); }

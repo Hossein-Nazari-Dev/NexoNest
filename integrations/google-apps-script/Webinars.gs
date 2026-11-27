@@ -52,16 +52,24 @@ function webinarPost_(event) {
     if (typeof data.eventId !== 'string' || !/^[a-z0-9-]{1,80}$/.test(data.eventId)) throw new Error('Invalid event.');
     const webinar=webinarEvent_(data.eventId);
     if (!webinar || webinar.status !== 'upcoming' || data.consentVersion !== webinar.consentVersion || data.consent !== true) throw new Error('Invalid event or consent.');
-    const email = email_(data.email);
-    if (typeof data.fullName !== 'string' || !data.fullName.trim() || data.fullName.length > 120) throw new Error('Invalid name.');
+    const address = typeof data.email === 'string' ? data.email.trim() : '';
+    if (address.length > 254 || address.indexOf('@') > 64 || !/^[A-Za-z0-9!#$%&'*+=?^_~\/\x60\x7b\x7c\x7d\-]+(?:\.[A-Za-z0-9!#$%&'*+=?^_~\/\x60\x7b\x7c\x7d\-]+)*@[A-Za-z0-9](?:[A-Za-z0-9\-]{0,61}[A-Za-z0-9])?(?:\.[A-Za-z0-9](?:[A-Za-z0-9\-]{0,61}[A-Za-z0-9])?)*\.(?:[A-Za-z]{2,63}|xn--[A-Za-z0-9](?:[A-Za-z0-9\-]{0,57}[A-Za-z0-9])?)$/.test(address)) {
+      return json_({ok:false,error:'ایمیل را با حروف و ارقام انگلیسی و به شکل name@example.com وارد کنید.'});
+    }
+    const email = email_(address);
+    const name = typeof data.fullName === 'string' ? data.fullName.trim() : '';
+    if (data.fullName?.length > 120 || !/^[آ-غف-هیيکكگچپژهۀ]+(?:‌[آ-غف-هیيکكگچپژهۀ]+)*(?: +[آ-غف-هیيکكگچپژهۀ]+(?:‌[آ-غف-هیيکكگچپژهۀ]+)*)+$/.test(name)) {
+      return json_({ok:false,error:'نام و نام خانوادگی را با حروف فارسی وارد کنید.'});
+    }
     const occupation=data.occupation || '', familiarity=data.sustainabilityFamiliarity || '';
     if (!['','architect','student','researcher','other'].includes(occupation) || !['','new','some','experienced'].includes(familiarity)) throw new Error('Invalid profile choices.');
     if (data.newsletterConsent != null && typeof data.newsletterConsent !== 'boolean') throw new Error('Invalid newsletter choice.');
-    if (data.phone != null && typeof data.phone !== 'string') throw new Error('Invalid phone.');
-    const phone=String(data.phone || '').trim().replace(/[۰-۹]/g,c=>String(c.charCodeAt(0)-1776)).replace(/[٠-٩]/g,c=>String(c.charCodeAt(0)-1632));
+    const phone = typeof data.phone === 'string' ? data.phone.trim() : '';
     const education=data.educationLevel || '';
-    if (phone.length>32 || !/^[+()0-9 \-]*$/.test(phone) || !['','diploma','associate','bachelor','master','doctorate','other'].includes(education)) throw new Error('Invalid optional profile.');
-    const name = data.fullName.trim();
+    if (!/^(?:0|\+98)[1-9][0-9]{9}$/.test(phone)) {
+      return json_({ok:false,error:'شماره تماس ایران را با ارقام انگلیسی وارد کنید. نمونه: 09123456789 یا +989123456789'});
+    }
+    if (!['','diploma','associate','bachelor','master','doctorate','other'].includes(education)) throw new Error('Invalid optional profile.');
     const table = webinarTable_();
     let row = 0;
     if (table.getLastRow() > 1) {
@@ -70,9 +78,10 @@ function webinarPost_(event) {
       if (match >= 0) row = match + 2;
     }
     let pending;
+    let previousRegistrationId;
     if (row) {
-      table.getRange(row,11,1,6).setValues([[occupation,familiarity,data.newsletterConsent === true,data.newsletterConsent === true ? new Date() : '',sheetText_(phone),education]]);
       const previous = table.getRange(row,1,1,WEBINAR_HEADERS.length).getValues()[0];
+      previousRegistrationId = previous[0];
       if (previous[5] === 'confirmed') return json_({ok:true,status:'already-confirmed'});
       const age = Date.now() - new Date(previous[7]).getTime();
       if (previous[5] === 'pending' && age >= 0 && age < 7*86400000) {
@@ -83,14 +92,17 @@ function webinarPost_(event) {
     reservePublicMail_('webinar',email);
     const token = pending ? pending[6] : Utilities.getUuid() + Utilities.getUuid();
     row = row || table.getLastRow()+1;
-    if (!pending) table.getRange(row,1,1,WEBINAR_HEADERS.length).setValues([[
-      'web_' + Utilities.getUuid(),webinar.id,email,sheetText_(name),webinar.consentVersion,
-      'pending',token,new Date(),'', 'sending',occupation,familiarity,data.newsletterConsent === true,data.newsletterConsent === true ? new Date() : '',sheetText_(phone),education
-    ]]);
+    if (!pending) {
+      table.getRange(row,15).setNumberFormat("@");
+      table.getRange(row,1,1,WEBINAR_HEADERS.length).setValues([[
+        previousRegistrationId || 'web_' + Utilities.getUuid(),webinar.id,email,sheetText_(name),webinar.consentVersion,
+        'pending',token,new Date(),'', 'sending',occupation,familiarity,data.newsletterConsent === true,data.newsletterConsent === true ? new Date() : '',sheetText_(phone),education
+      ]]);
+    }
     table.getRange(row,10).setValue('sending');
     SpreadsheetApp.flush();
     try {
-      MailApp.sendEmail(webinarMessage_(name,email,token,webinar));
+      MailApp.sendEmail(webinarMessage_(pending ? String(pending[3]) : name,email,token,webinar));
       table.getRange(row,10).setValue('sent');
     } catch (error) {
       // Delivery may have happened. Preserve the challenge and do not resend on retry.
@@ -99,7 +111,7 @@ function webinarPost_(event) {
     SpreadsheetApp.flush();
     return json_({ok:true,status:'pending-confirmation',mailState:table.getRange(row,10).getValue()});
   } catch (error) {
-    console.error('Webinar pre-registration failed.');
+    console.error('Webinar registration failed.');
     return json_({ok:false,error:error.publicMessage || 'درخواست ثبت نشد؛ اطلاعات را بررسی کنید یا کمی بعد تلاش کنید.'});
   } finally { lock.releaseLock(); }
 }
@@ -119,11 +131,11 @@ function webinarMessage_(name,email,token,event) {
     '<tr><td class="email-content" dir="rtl" style="padding:32px 36px 36px;text-align:right;font-family:'+font+';font-size:18px;line-height:36px;font-weight:400">'+
     '<h1 class="email-title" style="font-family:'+font+';font-size:30px;line-height:48px;margin:0 0 4px;font-weight:bold">'+safe(event.titleFa)+'</h1><p style="margin:0 0 12px;color:#315e52;font-size:20px;line-height:36px">'+safe(event.subtitleFa)+'</p>'+
     '<p dir="ltr" style="font-family:Arial,sans-serif;font-size:18px;line-height:28px;margin:0 0 36px;font-weight:bold;text-align:right">'+safe(event.titleEn)+'</p>'+
-    '<p style="margin:0 0 16px">سلام '+safe(name)+'،</p><p style="margin:0 0 28px">درخواستت دریافت شد. برای تأیید نشانی ایمیل و تکمیل پیش‌ثبت‌نام، دکمهٔ زیر را بزن.</p>'+
-    '<table role="presentation" cellspacing="0" cellpadding="0"><tr><td bgcolor="#10123c" style="padding:14px 24px"><a href="'+safe(url)+'" style="font-family:'+font+';font-size:18px;line-height:30px;font-weight:bold;color:#ffffff;text-decoration:none;display:inline-block">تأیید پیش‌ثبت‌نام ←</a></td></tr></table>'+
+    '<p style="margin:0 0 16px">سلام '+safe(name)+'،</p><p style="margin:0 0 28px">درخواستت دریافت شد. برای تأیید نشانی ایمیل و تکمیل ثبت‌نام، دکمهٔ زیر را بزن.</p>'+
+    '<table role="presentation" cellspacing="0" cellpadding="0"><tr><td bgcolor="#10123c" style="padding:14px 24px"><a href="'+safe(url)+'" style="font-family:'+font+';font-size:18px;line-height:30px;font-weight:bold;color:#ffffff;text-decoration:none;display:inline-block">تأیید ثبت‌نام ←</a></td></tr></table>'+
     '<p style="margin:32px 0 16px;padding-top:24px;border-top:1px solid #bfd5ce;font-size:17px;line-height:34px">جزئیات برگزاری را پس از نهایی‌شدن با ایمیل اطلاع می‌دهیم.</p><p style="font-size:15px;line-height:30px;color:#596761;margin:0">این لینک هفت روز اعتبار دارد. اگر این درخواست را نفرستاده‌ای، ایمیل را نادیده بگیر.</p>'+
     '<p dir="ltr" style="font-family:Arial,sans-serif;font-size:12px;line-height:20px;color:#596761;text-align:left;margin:32px 0 0">NEXONEST · EVENTS</p></td></tr></table></td></tr></table></body></html>';
-  return {to:email,name:'NexoNest',subject:'تأیید پیش‌ثبت‌نام وبینار | '+event.titleFa,body:'سلام '+name+'\nبرای تأیید پیش‌ثبت‌نام «'+title+'» این لینک را باز کنید:\n'+url+'\nاین لینک هفت روز اعتبار دارد. جزئیات برگزاری پس از نهایی‌شدن با ایمیل اطلاع داده می‌شود.',htmlBody:html};
+  return {to:email,name:'NexoNest',subject:'تأیید ثبت‌نام وبینار | '+event.titleFa,body:'سلام '+name+'\nبرای تأیید ثبت‌نام «'+title+'» این لینک را باز کنید:\n'+url+'\nاین لینک هفت روز اعتبار دارد. جزئیات برگزاری پس از نهایی‌شدن با ایمیل اطلاع داده می‌شود.',htmlBody:html};
 }
 
 function webinarConfirm_(token) {
@@ -137,14 +149,14 @@ function webinarConfirm_(token) {
     const record = table.getRange(row,1,1,WEBINAR_HEADERS.length).getValues()[0];
     const event=webinarEvent_(String(record[1]));
     if (!event) return page_('Link not found','Invalid event.',false);
-    if (record[5] === 'confirmed') return page_('Pre-registration confirmed','Your email is already confirmed. Event details will be emailed when available.',true);
+    if (record[5] === 'confirmed') return page_('Registration confirmed','Your email is already confirmed. The webinar link will be sent to your confirmed email address.',true);
     const age = Date.now() - new Date(record[7]).getTime();
-    if (!Number.isFinite(age) || age < 0 || age >= 7*86400000) return page_('Link expired','Return to nexonest.com/events/?event=sustainable-development-introduction and pre-register again.',false);
-    table.getRange(row,6).setValue('confirmed');
-    table.getRange(row,9).setValue(new Date());
+    if (!Number.isFinite(age) || age < 0 || age >= 7*86400000) return page_('Link expired','Return to nexonest.com/events/?event=sustainable-development-introduction and register again.',false);
+    if (record[5] !== 'pending') return page_('Link not found','Please check the link in your webinar email.',false);
+    table.getRange(row,6,1,4).setValues([['confirmed',record[6],record[7],new Date()]]);
     SpreadsheetApp.flush();
-    return page_('Pre-registration confirmed','Your email is confirmed for '+event.titleEn+'. Event details will be emailed when available.',true);
+    return page_('Registration confirmed','Your email is confirmed for '+event.titleEn+'. The webinar link will be sent to your confirmed email address.',true);
   } catch (error) {
-    return page_('Please try again','We could not confirm your pre-registration. Open the same link again later.',false);
+    return page_('Please try again','We could not confirm your registration. Open the same link again later.',false);
   } finally { lock.releaseLock(); }
 }
