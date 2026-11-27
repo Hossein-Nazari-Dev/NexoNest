@@ -30,9 +30,9 @@
   "p_climora": {
     "id": "p_climora",
     "title": "ClimaNest",
-    "url": "projects-pages/climora.html",
+    "url": "projects-pages/climanest.html",
     "product": {
-      "editorialId": "climora",
+      "editorialId": "climanest",
       "release": "development-preview",
       "platforms": [
         "Windows"
@@ -40,7 +40,7 @@
       "compatibility": "Local desktop preview; no public installer. Native Windows acceptance remains unverified.",
       "primaryAction": {
         "label": "Read the preview guide",
-        "url": "projects-pages/climora.html#getting-started",
+        "url": "projects-pages/climanest.html#getting-started",
         "kind": "guide"
       },
       "verifiedOn": "2026-11-08",

@@ -10,7 +10,7 @@ const context = vm.createContext({ window: {}, URL });
 vm.runInContext(fs.readFileSync(path.join(root, 'js/product-status.js'), 'utf8'), context);
 const status = context.window.NexoNestProductStatus;
 const expectations = {
-  p_climora: { editorialId: 'climora', release: 'development-preview', platform: 'Windows', action: 'Read the preview guide', path: 'projects-pages/climora.html#getting-started' },
+  p_climora: { editorialId: 'climanest', release: 'development-preview', platform: 'Windows', action: 'Read the preview guide', path: 'projects-pages/climanest.html#getting-started' },
   p_curvadapt: { editorialId: 'curvadapt', release: 'in-development', platform: 'Rhino', action: 'Explore the plugin', path: 'projects-pages/curvAdapt.html' },
   p_nexorhino: { editorialId: 'nexorhino', release: 'public-release', platform: 'VS Code', action: 'Read installation guidance', path: 'projects-pages/nexoRhino.html#release-1-1' }
 };

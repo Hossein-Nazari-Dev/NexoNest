@@ -1,5 +1,5 @@
 const PROJECT_PAGE_ORDER = [
-  "climora",
+  "climanest",
   "tectotrack",
   "curvadapt",
   "reframing-genericity",
@@ -165,7 +165,7 @@ const PROJECT_PAGE_DATA = {
     }
   ]
 },
-  climora: {
+  climanest: {
   "page": "18",
   "title": "ClimaNest",
   "shortTitle": "ClimaNest",
@@ -185,7 +185,7 @@ const PROJECT_PAGE_DATA = {
     "Local projects"
   ],
   "question": "How can reading a climate inform decisions across buildings, landscapes and urban spaces?",
-  "response": "Read weather patterns, compare variables and examine solar exposure, then review 49 source-linked design responses against the available evidence and project constraints. Collect selected study views into a local PDF report with their assumptions and limitations.",
+  "response": "Start with a weather station or EPW file, read hourly climate patterns, and test solar exposure. Use the strategy atlas to trace which weather conditions support a design response and which decisions need more project information.",
   "proof": [
     [
       "EPW",
@@ -200,7 +200,7 @@ const PROJECT_PAGE_DATA = {
       "window and shading studies"
     ],
     [
-      "49",
+      "75",
       "source-linked design responses"
     ]
   ],
@@ -217,6 +217,153 @@ const PROJECT_PAGE_DATA = {
         "text": "ClimaNest is a development preview. This is its product overview and user guide; no public installer is provided here."
       },
       "id": "section-1"
+    },
+    {
+      "id": "development",
+      "title": "Design strategies: evidence and constraints",
+      "kind": "split",
+      "text": [
+        "The strategy atlas contains 75 source-linked responses across three primary scales: 43 for architecture, 17 for landscape and 15 for urban design. Inspect mechanisms, alternate responses and references, then save a shortlist for the project.",
+        "The decision tree links responses to the selected weather, season, hours and design-use assumptions. A match percentage describes the share of eligible weather observations that meets a rule. Context-only responses, such as fan or moisture-control review, require additional project information and carry no climate score.",
+        "The psychrometric strategy view shows how selected opportunities overlap. Overlapping hours count once in the combined view. Diagrams explain design mechanisms; performance or sizing requires project-specific analysis."
+      ],
+      "aside": {
+        "label": "Read the climate. Design with insight.",
+        "text": "A design question determines which evidence is useful. A climate chart supports reasoning; it does not replace a project-specific performance assessment."
+      }
+    },
+    {
+      "id": "strategy-atlas-sample",
+      "title": "Explore the strategy atlas",
+      "kind": "figure",
+      "image": "../assets/images/projects/climanest/strategy-atlas-courtyard.png",
+      "alt": "ClimaNest strategy atlas with shaded courtyard selected and its design mechanism visible.",
+      "caption": "The atlas brings the mechanism, applicable conditions and evidence together for a shaded courtyard.",
+      "width": 1440,
+      "height": 960
+    },
+    {
+      "id": "strategy-courtyard",
+      "title": "Shaded courtyard",
+      "kind": "figure",
+      "image": "../assets/images/projects/climanest/strategy-shaded-courtyard.png",
+      "alt": "ClimaNest shaded courtyard diagram illustrating protected areas and sun exposure.",
+      "caption": "Place shade around the courtyard where people gather or circulate, then test sun exposure and airflow for the actual enclosure.",
+      "width": 620,
+      "height": 228
+    },
+    {
+      "id": "strategy-wing-walls",
+      "title": "Wing walls for cross-ventilation",
+      "kind": "figure",
+      "image": "../assets/images/projects/climanest/strategy-wind-wingwalls.png",
+      "alt": "ClimaNest schematic of airflow around wing walls and facade openings.",
+      "caption": "Wing walls can redirect a prevailing breeze toward an opening. Check wind direction, facade exposure and the available airflow path.",
+      "width": 620,
+      "height": 228
+    },
+    {
+      "id": "strategy-staged-evaporation",
+      "title": "Staged evaporative cooling",
+      "kind": "figure",
+      "image": "../assets/images/projects/climanest/strategy-staged-evaporation.png",
+      "alt": "ClimaNest diagram showing the stages of evaporative cooling.",
+      "caption": "Dry-air hours can support evaporation. Review water availability, humidity limits and the feasibility of each stage.",
+      "width": 620,
+      "height": 228
+    },
+    {
+      "id": "analysis-comparison",
+      "title": "Analysis and comparison",
+      "kind": "cards",
+      "items": [
+        [
+          "Climate charts",
+          "Read hourly records through heatmaps, time series, daily summaries and monthly views. Soil-temperature headers remain monthly values rather than invented hourly data."
+        ],
+        [
+          "Compare variables",
+          "Put up to four compatible numeric variables in one hourly, daily or monthly view. At most two units use explicitly labelled axes."
+        ],
+        [
+          "Psychrometrics",
+          "Read humidity-ratio distributions and an optional indoor PMV reference region with editable assumptions."
+        ],
+        [
+          "Solar study",
+          "Explore the sun path, test shadows from simple massing, and study window overhangs and fins using a shading mask, section and isometric view. Compare priorities for blocking warm sun and admitting cold sun."
+        ]
+      ]
+    },
+    {
+      "id": "screen-temperature-heatmap",
+      "title": "Climate charts",
+      "kind": "figure",
+      "image": "../assets/images/projects/climanest/current-climate-charts.png",
+      "alt": "ClimaNest climate charts workspace with weather variable and period controls.",
+      "caption": "Read weather patterns at hourly, daily or monthly scales using the same selected weather file.",
+      "width": 1440,
+      "height": 960
+    },
+    {
+      "id": "screen-psychrometric",
+      "title": "Psychrometric distribution",
+      "kind": "figure",
+      "image": "../assets/images/projects/climanest/current-psychrometric.png",
+      "alt": "Dedicated ClimaNest psychrometric chart with weather observations and comfort-reference controls.",
+      "caption": "Explore temperature and humidity together. The optional PMV region uses explicitly selected indoor reference assumptions.",
+      "width": 1440,
+      "height": 960
+    },
+    {
+      "id": "screen-shading-mask",
+      "title": "Shading design",
+      "kind": "figure",
+      "image": "../assets/images/projects/climanest/current-shading.png",
+      "alt": "ClimaNest solar study with a shading mask, window geometry and design-priority controls.",
+      "caption": "Test how window geometry, overhangs and fins change direct sun exposure on a facade.",
+      "width": 1440,
+      "height": 960
+    },
+    {
+      "id": "screen-monthly-temperature",
+      "title": "Monthly temperature summary",
+      "kind": "figure",
+      "image": "../assets/images/projects/climanest/climanest-monthly-temperature.jpg?v=20261103-shelter-icon",
+      "alt": "Monthly mean dry-bulb temperature calculated from valid selected hourly observations, with the current weather source visible.",
+      "caption": "Earlier ClimaNest preview. Monthly means for the Tehran-Khomeini EPW study; this is a weather-data summary, not a building simulation.",
+      "width": 1440,
+      "height": 960
+    },
+    {
+      "id": "screen-variable-comparison",
+      "title": "Temperature and humidity in comparison",
+      "kind": "figure",
+      "image": "../assets/images/projects/climanest/climanest-variable-comparison.jpg?v=20261103-shelter-icon",
+      "alt": "Daily dry-bulb and dew-point temperatures on the left Celsius axis, with relative humidity on the independent right percentage axis.",
+      "caption": "Earlier ClimaNest preview. Three series with explicitly labelled units, shown in the comparison workspace.",
+      "width": 1440,
+      "height": 960
+    },
+    {
+      "id": "screen-shading-section",
+      "title": "Sun shading: section view",
+      "kind": "figure",
+      "image": "../assets/images/projects/climanest/climanest-shading-section.jpg?v=20261103-shelter-icon",
+      "alt": "Window section with overhang, opening and sill dimensions, a reference solar beam and seasonal floor-reach readouts.",
+      "caption": "Earlier ClimaNest preview. Example interface with a locked camera and live geometry. Dimensions are example inputs; floor reach uses the stated ideal shading assumptions.",
+      "width": 1440,
+      "height": 960
+    },
+    {
+      "id": "screen-shading-isometric",
+      "title": "Sun shading: isometric view",
+      "kind": "figure",
+      "image": "../assets/images/projects/climanest/climanest-shading-isometric.jpg?v=20261103-shelter-icon",
+      "alt": "Isometric view of the example window, overhang, wall and floor, alongside the same editable shading inputs.",
+      "caption": "Earlier ClimaNest preview. A second view of the example window and overhang.",
+      "width": 1440,
+      "height": 960
     },
     {
       "id": "getting-started",
@@ -236,12 +383,31 @@ const PROJECT_PAGE_DATA = {
         [
           "03",
           "Explore the workspace",
-          "Move freely between Project brief, Climate summary, Climatic charts, Solar study, Design strategies and Report. Set project constraints and screening thresholds explicitly; use the contextual inspector for chart inputs."
+          "Move between Project brief, Climate summary, Climatic charts, Psychrometric chart, Solar study and Design strategies. Set the study period, project constraints and screening thresholds before comparing results."
         ],
         [
           "04",
           "Refine and share",
-          "Review the selected period, input coverage and strategy constraints. Export SVG or PNG, or use Add to report to capture views for a local PDF. Valid study changes save in order; a failed save is shown with a retry action."
+          "Review the selected hours, input coverage and strategy constraints. Compare compatible saved study states and export individual figures as SVG or PNG. Valid changes save automatically; the project shows a retry action if a save fails."
+        ]
+      ]
+    },
+    {
+      "id": "design-direction",
+      "title": "Architecture, landscape and urban design",
+      "kind": "cards",
+      "items": [
+        [
+          "Architecture",
+          "Climate patterns and solar geometry provide a starting point for questions about orientation, openings and shading."
+        ],
+        [
+          "Landscape",
+          "Seasonal and daily patterns frame questions about exposure, outdoor-space use and the timing of activities."
+        ],
+        [
+          "Urban design",
+          "Climate evidence can inform questions about spatial structure and networks of open spaces. Site-specific microclimate analysis requires additional models and data."
         ]
       ]
     },
@@ -290,16 +456,12 @@ const PROJECT_PAGE_DATA = {
           "Export editable vector figures or raster images, with source, units, period and method metadata. Use Ctrl+Shift+C to copy the current chart."
         ],
         [
-          "Collected PDF report",
-          "Add to report captures the current period, conditions, settings, linked views and weather identity. Arrange up to 30 entries, edit titles and commentary, and export a local PDF with a cover. Later analysis edits do not update captured entries. The collection and cover persist in the .cli project; Complete study remains an alternative report mode."
+          "Saved study states",
+          "Save compatible analysis settings and compare states within the same weather study. A .cli project keeps the weather and supported settings together."
         ],
         [
           "Project library",
           "Recent projects can be pinned. In Windows, Delete asks for confirmation and moves owned project files to the Recycle Bin; original source EPW files are preserved."
-        ],
-        [
-          "Browser preview boundary",
-          "The browser preview stores its studies separately. It does not provide native Windows Save As, folder reveal or Recycle Bin behavior."
         ]
       ]
     },
@@ -346,145 +508,19 @@ const PROJECT_PAGE_DATA = {
       "note": "Use the visible controls for project actions and exports. Text fields retain their standard editing controls."
     },
     {
-      "title": "About ClimaNest",
-      "kind": "honesty",
-      "label": "Version 0.1.0 · Development preview",
-      "text": "Designed and developed by Hossein Nazari / NexoNest. Climate analysis, the design-strategy workspace and collected reports are implemented locally. This development preview has no public installer here; implementation does not establish validated building performance or energy savings.",
-      "id": "section-7"
-    },
-    {
-      "id": "analysis-comparison",
-      "title": "Analysis and comparison",
-      "kind": "cards",
-      "items": [
-        [
-          "Climate charts",
-          "Read hourly records through heatmaps, time series, daily summaries and monthly views. Soil-temperature headers remain monthly values rather than invented hourly data."
-        ],
-        [
-          "Compare variables",
-          "Put up to four compatible numeric variables in one hourly, daily or monthly view. At most two units use explicitly labelled axes."
-        ],
-        [
-          "Psychrometrics",
-          "Read humidity-ratio distributions and an optional indoor PMV reference region with editable assumptions."
-        ],
-        [
-          "Sun shading",
-          "Inspect the relationship between solar direction, a facade opening, an overhang and side fins through section, isometric and shading-mask views."
-        ]
-      ]
-    },
-    {
-      "id": "screen-temperature-heatmap",
-      "title": "Annual temperature heatmap",
-      "kind": "figure",
-      "image": "../assets/images/projects/climanest/climanest-temperature-heatmap.jpg?v=20261103-shelter-icon",
-      "alt": "Dry-bulb temperature across the year, with hours on the vertical axis, dates across the horizontal axis and the temperature scale below.",
-      "caption": "Browser preview of ClimaNest using Tehran-Khomeini EPW TMYx 2011–2025: 8,760 valid hourly observations.",
-      "width": 1440,
-      "height": 960
-    },
-    {
-      "id": "screen-monthly-temperature",
-      "title": "Monthly temperature summary",
-      "kind": "figure",
-      "image": "../assets/images/projects/climanest/climanest-monthly-temperature.jpg?v=20261103-shelter-icon",
-      "alt": "Monthly mean dry-bulb temperature calculated from valid selected hourly observations, with the current weather source visible.",
-      "caption": "Monthly means for the same Tehran-Khomeini EPW study; this is a weather-data summary, not a building simulation.",
-      "width": 1440,
-      "height": 960
-    },
-    {
-      "id": "screen-variable-comparison",
-      "title": "Temperature and humidity in comparison",
-      "kind": "figure",
-      "image": "../assets/images/projects/climanest/climanest-variable-comparison.jpg?v=20261103-shelter-icon",
-      "alt": "Daily dry-bulb and dew-point temperatures on the left Celsius axis, with relative humidity on the independent right percentage axis.",
-      "caption": "Three series with explicitly labelled units, shown in the current comparison interface.",
-      "width": 1440,
-      "height": 960
-    },
-    {
-      "id": "screen-psychrometric",
-      "title": "Psychrometric distribution",
-      "kind": "figure",
-      "image": "../assets/images/projects/climanest/climanest-psychrometric.jpg?v=20261103-shelter-icon",
-      "alt": "Hourly weather plotted on the psychrometric chart alongside editable PMV reference assumptions in the left panel.",
-      "caption": "The dashed PMV region is an indoor reference over outdoor EPW data; it is not an outdoor-comfort or building-performance result.",
-      "width": 1440,
-      "height": 960
-    },
-    {
-      "id": "screen-shading-mask",
-      "title": "Sun shading: mask and reference geometry",
-      "kind": "figure",
-      "image": "../assets/images/projects/climanest/climanest-shading-mask.jpg?v=20261103-shelter-icon",
-      "alt": "Solar directions plotted with the shading mask, window section, isometric geometry and reference-date readouts.",
-      "caption": "Example south-facing opening at Tehran-Khomeini: 1.5 × 1.5 m window, 0.9 m sill, 0.15 m head gap and approximately 0.95 m overhang.",
-      "width": 1440,
-      "height": 960
-    },
-    {
-      "id": "screen-shading-section",
-      "title": "Sun shading: section view",
-      "kind": "figure",
-      "image": "../assets/images/projects/climanest/climanest-shading-section.jpg?v=20261103-shelter-icon",
-      "alt": "Window section with overhang, opening and sill dimensions, a reference solar beam and seasonal floor-reach readouts.",
-      "caption": "Current interface with a locked camera and live geometry. Dimensions are example inputs; floor reach uses the stated ideal shading assumptions.",
-      "width": 1440,
-      "height": 960
-    },
-    {
-      "id": "screen-shading-isometric",
-      "title": "Sun shading: isometric view",
-      "kind": "figure",
-      "image": "../assets/images/projects/climanest/climanest-shading-isometric.jpg?v=20261103-shelter-icon",
-      "alt": "Isometric view of the example window, overhang, wall and floor, alongside the same editable shading inputs.",
-      "caption": "A second view of the same example design, not a different validated project.",
-      "width": 1440,
-      "height": 960
-    },
-    {
-      "id": "design-direction",
-      "title": "Architecture, landscape and urban design",
-      "kind": "cards",
-      "items": [
-        [
-          "Architecture",
-          "Climate patterns and solar geometry provide a starting point for questions about orientation, openings and shading."
-        ],
-        [
-          "Landscape",
-          "Seasonal and daily patterns frame questions about exposure, outdoor-space use and the timing of activities."
-        ],
-        [
-          "Urban design",
-          "Climate evidence can inform questions about spatial structure and networks of open spaces. Site-specific microclimate analysis requires additional models and data."
-        ]
-      ]
-    },
-    {
-      "id": "development",
-      "title": "Design strategies: evidence and constraints",
-      "kind": "split",
-      "text": [
-        "The implemented Design strategies workspace offers Read the climate, Explore responses and Selected solutions. Its searchable library contains 49 source-linked responses: 20 for Architecture, 15 for Landscape and 14 for Urban design. Review related alternatives, schematic mechanisms, evidence, constraints, unknowns and references before adding a response to the project's saved selection.",
-        "The screens provide qualitative evidence and constraint checks. Climatic-potential percentages count matching observations among valid observations, with a 90% joint-input coverage requirement; night-purge screens count paired days. These percentages are not comfort improvement, effectiveness or energy savings and must not be added across strategies. Editable screening thresholds are product assumptions rather than values validated by the linked references.",
-        "Mechanism diagrams and optional motion explain possible responses; they are not simulated flows or dimensioned construction details. Use project-specific building, landscape or microclimate models to assess a proposal. Selected strategy evidence and study views can be captured in the report without turning them into performance predictions."
-      ],
-      "aside": {
-        "label": "Read the climate. Design with insight.",
-        "text": "A design question determines which evidence is useful. A climate chart supports reasoning; it does not replace a project-specific performance assessment."
-      }
-    },
-    {
       "id": "visual-identity",
       "title": "Read the climate. Design with insight.",
       "kind": "figure",
       "image": "../assets/images/projects/climanest/climanest-introduction-en.png?v=20261103-shelter-icon",
       "alt": "ClimaNest's open-C logo and climate-data ribbon above a building, landscape trees and urban blocks",
       "caption": "ClimaNest brand illustration across architecture, landscape and urban design. The ribbon is conceptual artwork, not a numerical simulation result."
+    },
+    {
+      "title": "About ClimaNest",
+      "kind": "honesty",
+      "label": "Version 0.1.0 · Development preview",
+      "text": "Designed and developed by Hossein Nazari / NexoNest. The development preview is a Windows desktop application. No public installer is provided here.",
+      "id": "section-7"
     }
   ]
 },
@@ -2917,7 +2953,7 @@ function renderProjectPage(projectId) {
     "@type": "CreativeWork",
     "name": project.title,
     "description": description,
-    "url": `https://nexonest.com/projects-pages/${({"reframing-genericity":"reframingGenericity.html", "building-alignment":"buildingAlignment.html", "design-suite":"nexonestDesignSuite.html", "abm-bootcamp":"abmBootcamp.html", "sustainable-design":"sustainableDevelopment.html", "code-junkyard":"codeJunkyard.html", "code-junkyard-session-00":"codeJunkyardSession00.html", climora:"climora.html", tectotrack:"techtoTrack.html", curvadapt:"curvAdapt.html", nexobreak:"nexoBreak.html", nexosolve:"nexoSolve.html", nexopider:"nexoPider.html", octomass:"octoMass.html", octoland:"octoLand.html", octocity:"octoCity.html", geofactory:"geoFactory.html", printerra:"prinTerra.html", nexorhino:"nexoRhino.html"})[projectId]}`,
+    "url": `https://nexonest.com/projects-pages/${({"reframing-genericity":"reframingGenericity.html", "building-alignment":"buildingAlignment.html", "design-suite":"nexonestDesignSuite.html", "abm-bootcamp":"abmBootcamp.html", "sustainable-design":"sustainableDevelopment.html", "code-junkyard":"codeJunkyard.html", "code-junkyard-session-00":"codeJunkyardSession00.html", climanest:"climanest.html", tectotrack:"techtoTrack.html", curvadapt:"curvAdapt.html", nexobreak:"nexoBreak.html", nexosolve:"nexoSolve.html", nexopider:"nexoPider.html", octomass:"octoMass.html", octoland:"octoLand.html", octocity:"octoCity.html", geofactory:"geoFactory.html", printerra:"prinTerra.html", nexorhino:"nexoRhino.html"})[projectId]}`,
     "author": {"@type":"Person", "name":"Hossein Nazari" },
     "isPartOf": {"@type":"WebSite", "name":"NexoNest", "url":"https://nexonest.com/"}
   };
@@ -3007,7 +3043,7 @@ function renderProjectPage(projectId) {
   const previous = PROJECT_PAGE_DATA[PROJECT_PAGE_ORDER[(orderIndex - 1 + PROJECT_PAGE_ORDER.length) % PROJECT_PAGE_ORDER.length]];
   const next = PROJECT_PAGE_DATA[PROJECT_PAGE_ORDER[(orderIndex + 1) % PROJECT_PAGE_ORDER.length]];
   const pageFor = id => ({
-    climora: "climora.html",
+    climanest: "climanest.html",
     tectotrack: "techtoTrack.html",
     curvadapt: "curvAdapt.html",
     "reframing-genericity": "reframingGenericity.html",

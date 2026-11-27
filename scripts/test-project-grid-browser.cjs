@@ -33,11 +33,9 @@ for(const [group,ids] of Object.entries(productGroups)) {
 }
 const climanest = catalog.projects.find(item=>item.id==='p_climora');
 assert.equal(climanest.title,'ClimaNest');
-assert.equal(climanest.url,'projects-pages/climora.html');
-assert.match(climanest.excerpt,/Development preview/);
-assert.match(climanest.excerpt,/49 source-linked design responses/);
-assert.match(climanest.excerpt,/collected PDF reports/);
-assert.match(climanest.excerpt,/No public installer/);
+assert.equal(climanest.url,'projects-pages/climanest.html');
+assert.match(climanest.excerpt,/development preview/i);
+assert.match(climanest.excerpt,/75 design responses/);
 const out=path.join(root, 'tmp', 'podcast-check');
 fs.mkdirSync(out, {recursive:true});
 const server=http.createServer((req,res)=>{
@@ -92,7 +90,7 @@ await page.locator('[data-id="p_climora"]').click();
 assert.equal(await page.locator('#popup-title').innerText(),'ClimaNest');
 assert.match(await page.locator('#popup-categories').innerText(),/Data Analytics/);
 assert.match(await page.locator('#popup-categories').innerText(),/Windows Apps/);
-assert.match(await page.locator('#popup-excerpt').innerText(),/Development preview/);
+assert.match(await page.locator('#popup-excerpt').innerText(),/development preview/i);
 assert.match(await page.locator('#popup-excerpt').innerText(),/No public installer/);
 await page.locator('#popup-close').click();
 await page.waitForFunction(()=>getComputedStyle(document.querySelector('#popup-overlay')).opacity==='0');

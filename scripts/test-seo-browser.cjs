@@ -40,17 +40,18 @@ const server = http.createServer((req, res) => {
       const data = await page.locator('#projectStructuredData').textContent();
       assert.equal(JSON.parse(data).url, `https://nexonest.com/projects-pages/${file}`);
       assert.equal(await plain.locator('meta[name="description"]').getAttribute('content'), await page.locator('meta[name="description"]').getAttribute('content'), file);
-      if (['climora.html', 'curvAdapt.html', 'nexoRhino.html'].includes(file)) {
+      if (['climanest.html', 'curvAdapt.html', 'nexoRhino.html'].includes(file)) {
         assert.equal(await page.locator('[data-product-status]').count(), 1, file);
         assert.equal(await plain.locator('[data-product-status]').textContent(), await page.locator('[data-product-status]').textContent(), file);
       }
-      if (file === 'climora.html') {
+      if (file === 'climanest.html') {
         for (const view of [plain, page]) {
           const text = await view.locator('#projectPageRoot').textContent();
-          assert.match(text, /49 source-linked responses/);
+          assert.match(text, /75 source-linked responses/);
           assert.match(text, /full annual EPW reference/);
           assert.match(text, /filters mask observations without rescaling/);
-          assert.match(text, /up to 30 entries/);
+          assert.match(text, /Saved study states/);
+          assert.doesNotMatch(text, /Collected PDF report|Add to report/);
           assert.match(text, /Development preview/);
           assert.match(text, /no public installer/i);
           for (const id of ['getting-started', 'palette-legend', 'project-files', 'methods', 'shortcuts', 'development'])
@@ -59,14 +60,21 @@ const server = http.createServer((req, res) => {
       }
     }
     assert.deepEqual(errors, [], 'Editorial pages must have no runtime errors');
+    await page.goto(`${base}/projects-pages/climanest.html#development`);
+    assert.equal(await page.locator('#development').count(), 1);
+    for (const id of ['strategy-atlas-sample', 'strategy-courtyard', 'strategy-wing-walls', 'strategy-staged-evaporation']) {
+      const image = page.locator(`#${id} img`);
+      await image.scrollIntoViewIfNeeded();
+      await image.evaluate(element => element.decode());
+    }
     const observations = [];
     await plain.goto(`${base}/nexonest.html`);
     assert.equal(await plain.locator('#project-directory a').count(), 20);
-    assert.equal(await plain.locator('#project-directory a[href="projects-pages/climora.html"]').textContent(), 'ClimaNest');
+    assert.equal(await plain.locator('#project-directory a[href="projects-pages/climanest.html"]').textContent(), 'ClimaNest');
     for (const width of [1440,820,390,320]) {
       await page.setViewportSize({width,height:900});
       await plain.setViewportSize({width,height:900});
-      for (const file of ['index.html','nexonest.html','portfolio.html','newsletter.html','projects-pages/climora.html']) {
+      for (const file of ['index.html','nexonest.html','portfolio.html','newsletter.html','projects-pages/climanest.html']) {
         await page.goto(`${base}/${file}`);
         await page.waitForTimeout(350);
         const overflow = await page.evaluate(() => document.documentElement.scrollWidth > innerWidth);
@@ -74,15 +82,15 @@ const server = http.createServer((req, res) => {
         observations.push({file,width,overflow});
         await page.screenshot({path:path.join(out, `${width}-${file.replaceAll('/','-')}.png`),fullPage:false});
       }
-      await plain.goto(`${base}/projects-pages/climora.html`);
+      await plain.goto(`${base}/projects-pages/climanest.html`);
       assert.equal(await plain.evaluate(() => document.documentElement.scrollWidth > innerWidth), false, `Static ClimaNest at ${width}px`);
       await plain.screenshot({path:path.join(out, `${width}-climanest-no-js.png`),fullPage:false});
     }
     await live.route('**/js/product-status.js*', route => route.abort());
-    await page.goto(`${base}/projects-pages/climora.html`);
+    await page.goto(`${base}/projects-pages/climanest.html`);
     assert.equal(await page.locator('[data-product-status]').count(), 1, 'Missing helper preserves generated product facts');
     assert.match(await page.locator('[data-product-status]').textContent(), /Development preview/);
-    assert.equal(await page.locator('.product-primary-action').getAttribute('href'), '../projects-pages/climora.html#getting-started');
+    assert.equal(await page.locator('.product-primary-action').getAttribute('href'), '../projects-pages/climanest.html#getting-started');
     assert.deepEqual(errors, []);
     console.log(JSON.stringify({projects:files.length,browserErrors:errors,observations},null,2));
   } finally {

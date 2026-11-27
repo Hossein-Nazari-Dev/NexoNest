@@ -64,16 +64,16 @@
   "id": "p_climora",
   "title": "ClimaNest",
   "product": {
-    "editorialId": "climora",
+    "editorialId": "climanest",
     "release": "development-preview",
     "platforms": ["Windows"],
     "compatibility": "Local desktop preview; no public installer. Native Windows acceptance remains unverified.",
-    "primaryAction": { "label": "Read the preview guide", "url": "projects-pages/climora.html#getting-started", "kind": "guide" },
+    "primaryAction": { "label": "Read the preview guide", "url": "projects-pages/climanest.html#getting-started", "kind": "guide" },
     "verifiedOn": "2026-11-08",
     "evidence": { "kind": "repository", "reference": "climatic tools README.md and current strategy/reporting sources; NexoNest js/project-page.js" }
   },
-  "excerpt": "Development preview for local Windows climate analysis, solar studies, 49 source-linked design responses and collected PDF reports. No public installer is available here.",
-  "url": "projects-pages/climora.html",
+  "excerpt": "Windows development preview for weather-data exploration, solar and shading studies, and 75 design responses across buildings, landscapes and urban spaces. No public installer is available here.",
+  "url": "projects-pages/climanest.html",
   "icon": "assets/icons/climanest.svg?v=20261103-shelter-icon",
   "categories": [
     "products"

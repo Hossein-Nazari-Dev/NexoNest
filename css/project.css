@@ -1774,7 +1774,8 @@ body[data-project="printerra"] .pdf-spread[data-cover="true"] canvas:first-child
 .project-figure img[width][height] { height: auto; }
 
 /* Real section heights keep deep links stable across this screenshot sequence. */
-body[data-project="climora"] .content-section { content-visibility: visible; contain-intrinsic-size: none; }
+body[data-project="climanest"] .content-section { content-visibility: visible; contain-intrinsic-size: none; }
+body[data-project="climanest"] section[id^="strategy-"]:not(#strategy-atlas-sample) .project-figure { max-width: 620px; }
 /* Component names and supplied high-resolution artwork remain readable on mobile. */
 .component-group + .component-group { margin-top: 32px; }
 .component-group > h3 { margin-bottom: 16px; color: var(--c-accent-dark); }

@@ -9,11 +9,38 @@ tags:
   - developer-handoff
   - documentation
 created: 2026-10-09
-reviewed: 2026-11-18
+reviewed: 2026-11-27
 status: maintained
 ---
 
 # NexoNest - Architecture and Developer Handoff
+
+## ClimaNest canonical page and strategy examples - 2026-11-27
+
+The canonical page is [ClimaNest](projects-pages/climanest.html), with
+editorial/body ID `climanest`. Catalogue links, the directory, structured data and
+the sitemap point to it. The previous route was retired at the owner's request.
+Bookmarks and desktop builds using the previous URL need the new address. The
+catalogue record key `p_climora` and licensing ID `climora` are compatibility
+contracts. Existing editorial section IDs remain valid at the canonical URL.
+
+`js/project-page.js` owns the editorial page and `data/projects-brief.json`
+owns catalogue copy and release facts. The local climatic tools source and its
+November 18 project map document 75 responses (43 architecture, 17 landscape,
+15 urban), weather-scoped decision evidence and unscored context reviews.
+Current guidance covers station/EPW import, charts, psychrometrics, solar and
+shading studies, saved states and individual figure export. PDF collection and
+two-EPW comparison are inactive in the reviewed workspace; legacy saved data
+remain readable by the application. The listing is a Windows development preview.
+
+Seven images under `assets/images/projects/climanest/` come from the application's
+`.cache/visual-review/after/` captures: current climate charts, dedicated
+psychrometrics, shading design, a courtyard atlas view, and original mechanism
+diagrams for courtyard shade, wind wing walls and staged evaporative cooling.
+Four earlier screenshots retain their existing deep links and carry earlier-preview
+captions. Weather matches and mechanism illustrations support screening and
+require project-specific analysis for performance claims. Desktop packages and
+production deployment are outside this website update.
 
 ## NexoPider product preview — 2026-11-18
 
@@ -828,7 +855,7 @@ this new page has not been deployed. These checks do not establish publication.
 
 ## Climora product and guide — 2026-10-25
 
-Added the development-preview product and user guide at [Climora](projects-pages/climora.html),
+Added the development-preview product and user guide at Climora at `projects-pages/climora.html` (historical route),
 with catalogue ID p_climora, editorial ID climora and Products / Data Analytics / Windows Apps membership.
 Content belongs to js/project-page.js; generated HTML, canonical URL and sitemap follow the existing SEO workflow.
 At this historical checkpoint the SVG logo used an open C, hourly bands and a rising green sun. The 2026-10-29 refresh above supersedes that mark.
@@ -2438,9 +2465,9 @@ Automatic realtime prose maintenance is not guaranteed by a Markdown file.
 <!-- generated-reference:start -->
 ### Source snapshot
 
-SHA-256 of 290 application/configuration/integration/tool/asset files:
+SHA-256 of 297 application/configuration/integration/tool/asset files:
 
-`ec12092fc14f7b836a91880d11ef0359f57b32b10d0df1b19d151e22127ce98c`
+`fb80104051f10fb2be7b137ec2c9fd99f1032234a17103c7f1697c0344249ad1`
 
 Includes current working-tree bytes, including local backend changes and media.
 Excludes this guide, root README/AGENTS, hidden internals and scratch directories.
@@ -2451,7 +2478,7 @@ This is a content fingerprint, not a Git commit or deployment identifier.
 | Catalogue ID | Editorial ID | Page | Categories / subcategories |
 | --- | --- | --- | --- |
 | p_nexopider | nexopider | [projects-pages/nexoPider.html](projects-pages/nexoPider.html) | products / grasshopper-plugins |
-| p_climora | climora | [projects-pages/climora.html](projects-pages/climora.html) | products / data-analytics, windows-apps |
+| p_climora | climanest | [projects-pages/climanest.html](projects-pages/climanest.html) | products / data-analytics, windows-apps |
 | p_archicast_season_01 | Standalone podcast season | [archicast/season-01.html](archicast/season-01.html) | podcast / archicast-season-01 |
 | p_computational_thinking_workshop_1 | Standalone registration | [CTworkshop01.html](CTworkshop01.html) | events, education / workshop |
 | p_nexosolve | nexosolve | [projects-pages/nexoSolve.html](projects-pages/nexoSolve.html) | products / grasshopper-plugins, windows-apps |
@@ -2472,7 +2499,7 @@ This is a content fingerprint, not a Git commit or deployment identifier.
 | p_code_junkyard | code-junkyard | [projects-pages/codeJunkyard.html](projects-pages/codeJunkyard.html) | education / code-junkyard, programming, comp-geo |
 | p_code_junkyard_session_00 | code-junkyard-session-00 | [projects-pages/codeJunkyardSession00.html](projects-pages/codeJunkyardSession00.html) | education / code-junkyard, programming, comp-geo |
 
-Editorial navigation order: `climora` → `tectotrack` → `curvadapt` → `reframing-genericity` → `building-alignment` → `design-suite` → `nexobreak` → `nexosolve` → `nexopider` → `octomass` → `octoland` → `octocity` → `geofactory` → `printerra` → `abm-bootcamp` → `sustainable-design` → `code-junkyard` → `code-junkyard-session-00` → `nexorhino`.
+Editorial navigation order: `climanest` → `tectotrack` → `curvadapt` → `reframing-genericity` → `building-alignment` → `design-suite` → `nexobreak` → `nexosolve` → `nexopider` → `octomass` → `octoland` → `octocity` → `geofactory` → `printerra` → `abm-bootcamp` → `sustainable-design` → `code-junkyard` → `code-junkyard-session-00` → `nexorhino`.
 
 ### Every editorial project and section
 
@@ -2502,7 +2529,7 @@ Source key: `nexopider`; shell: [projects-pages/nexoPider.html](projects-pages/n
 
 #### ClimaNest
 
-Source key: `climora`; shell: [projects-pages/climora.html](projects-pages/climora.html); printed page label: `18`.
+Source key: `climanest`; shell: [projects-pages/climanest.html](projects-pages/climanest.html); printed page label: `18`.
 
 **Published content status:** Development preview.
 
@@ -2515,23 +2542,27 @@ Source key: `climora`; shell: [projects-pages/climora.html](projects-pages/climo
 | Section | Renderer kind |
 | --- | --- |
 | A workspace around the evidence | `split` |
+| Design strategies: evidence and constraints | `split` |
+| Explore the strategy atlas | `figure` |
+| Shaded courtyard | `figure` |
+| Wing walls for cross-ventilation | `figure` |
+| Staged evaporative cooling | `figure` |
+| Analysis and comparison | `cards` |
+| Climate charts | `figure` |
+| Psychrometric distribution | `figure` |
+| Shading design | `figure` |
+| Monthly temperature summary | `figure` |
+| Temperature and humidity in comparison | `figure` |
+| Sun shading: section view | `figure` |
+| Sun shading: isometric view | `figure` |
 | Getting started | `steps` |
+| Architecture, landscape and urban design | `cards` |
 | Palette, period and legend | `table` |
 | Project files and figure output | `cards` |
 | Methods and limitations | `split` |
 | Keyboard and interaction | `table` |
-| About ClimaNest | `honesty` |
-| Analysis and comparison | `cards` |
-| Annual temperature heatmap | `figure` |
-| Monthly temperature summary | `figure` |
-| Temperature and humidity in comparison | `figure` |
-| Psychrometric distribution | `figure` |
-| Sun shading: mask and reference geometry | `figure` |
-| Sun shading: section view | `figure` |
-| Sun shading: isometric view | `figure` |
-| Architecture, landscape and urban design | `cards` |
-| Design strategies: evidence and constraints | `split` |
 | Read the climate. Design with insight. | `figure` |
+| About ClimaNest | `honesty` |
 
 #### Reframing Genericity in Design
 
@@ -2983,6 +3014,13 @@ All non-hidden, non-scratch repository files are listed. Inventory inclusion doe
 | [assets/images/projects/climanest/climanest-shading-section.jpg](assets/images/projects/climanest/climanest-shading-section.jpg) | 112148 |
 | [assets/images/projects/climanest/climanest-temperature-heatmap.jpg](assets/images/projects/climanest/climanest-temperature-heatmap.jpg) | 195239 |
 | [assets/images/projects/climanest/climanest-variable-comparison.jpg](assets/images/projects/climanest/climanest-variable-comparison.jpg) | 169534 |
+| [assets/images/projects/climanest/current-climate-charts.png](assets/images/projects/climanest/current-climate-charts.png) | 124008 |
+| [assets/images/projects/climanest/current-psychrometric.png](assets/images/projects/climanest/current-psychrometric.png) | 137799 |
+| [assets/images/projects/climanest/current-shading.png](assets/images/projects/climanest/current-shading.png) | 195264 |
+| [assets/images/projects/climanest/strategy-atlas-courtyard.png](assets/images/projects/climanest/strategy-atlas-courtyard.png) | 164804 |
+| [assets/images/projects/climanest/strategy-shaded-courtyard.png](assets/images/projects/climanest/strategy-shaded-courtyard.png) | 35240 |
+| [assets/images/projects/climanest/strategy-staged-evaporation.png](assets/images/projects/climanest/strategy-staged-evaporation.png) | 9253 |
+| [assets/images/projects/climanest/strategy-wind-wingwalls.png](assets/images/projects/climanest/strategy-wind-wingwalls.png) | 14685 |
 | [assets/images/projects/climora/climora-introduction-en.png](assets/images/projects/climora/climora-introduction-en.png) | 1972634 |
 | [assets/images/projects/climora/climora-monthly-temperature.jpg](assets/images/projects/climora/climora-monthly-temperature.jpg) | 75317 |
 | [assets/images/projects/climora/climora-psychrometric.jpg](assets/images/projects/climora/climora-psychrometric.jpg) | 111808 |
@@ -3098,12 +3136,12 @@ All non-hidden, non-scratch repository files are listed. Inventory inclusion doe
 | [css/portfolio-v2.css](css/portfolio-v2.css) | 38038 |
 | [css/portfolio.css](css/portfolio.css) | 50287 |
 | [css/product-status.css](css/product-status.css) | 923 |
-| [css/project.css](css/project.css) | 52836 |
+| [css/project.css](css/project.css) | 52961 |
 | [css/tokens.css](css/tokens.css) | 2693 |
 | [css/ux.css](css/ux.css) | 1930 |
 | [css/workshop.css](css/workshop.css) | 11555 |
 | [curvadapt-wiki.html](curvadapt-wiki.html) | 33334 |
-| [data/projects-brief.json](data/projects-brief.json) | 14767 |
+| [data/projects-brief.json](data/projects-brief.json) | 14797 |
 | [data/projects-jsons/curvadapt.json](data/projects-jsons/curvadapt.json) | 5705 |
 | [data/projects-jsons/tectotrack.json](data/projects-jsons/tectotrack.json) | 3026 |
 | [events/index.html](events/index.html) | 6914 |
@@ -3141,9 +3179,9 @@ All non-hidden, non-scratch repository files are listed. Inventory inclusion doe
 | [js/nexorhino-learning.js](js/nexorhino-learning.js) | 2494 |
 | [js/podcast.js](js/podcast.js) | 605 |
 | [js/portfolio.js](js/portfolio.js) | 25404 |
-| [js/product-status.js](js/product-status.js) | 7647 |
+| [js/product-status.js](js/product-status.js) | 7653 |
 | [js/project-navigation.js](js/project-navigation.js) | 5870 |
-| [js/project-page.js](js/project-page.js) | 162869 |
+| [js/project-page.js](js/project-page.js) | 163308 |
 | [js/project-renderer.js](js/project-renderer.js) | 17760 |
 | [js/render.js](js/render.js) | 7370 |
 | [js/state.js](js/state.js) | 3441 |
@@ -3151,14 +3189,14 @@ All non-hidden, non-scratch repository files are listed. Inventory inclusion doe
 | [js/workshop.js](js/workshop.js) | 7329 |
 | [licenses/nexorhino.html](licenses/nexorhino.html) | 5564 |
 | [newsletter.html](newsletter.html) | 13235 |
-| [nexonest.html](nexonest.html) | 9835 |
+| [nexonest.html](nexonest.html) | 9829 |
 | [nexorhino/geometry.html](nexorhino/geometry.html) | 3384755 |
 | [nexosolve-wiki.html](nexosolve-wiki.html) | 16779 |
 | [portfolio.html](portfolio.html) | 39246 |
 | [project-template.html](project-template.html) | 7556 |
 | [projects-pages/abmBootcamp.html](projects-pages/abmBootcamp.html) | 24720 |
 | [projects-pages/buildingAlignment.html](projects-pages/buildingAlignment.html) | 12183 |
-| [projects-pages/climora.html](projects-pages/climora.html) | 27447 |
+| [projects-pages/climanest.html](projects-pages/climanest.html) | 29022 |
 | [projects-pages/codeJunkyard.html](projects-pages/codeJunkyard.html) | 9523 |
 | [projects-pages/codeJunkyardSession00.html](projects-pages/codeJunkyardSession00.html) | 9202 |
 | [projects-pages/curvAdapt.html](projects-pages/curvAdapt.html) | 22947 |
@@ -3183,18 +3221,18 @@ All non-hidden, non-scratch repository files are listed. Inventory inclusion doe
 | [scripts/test-podcast-browser.cjs](scripts/test-podcast-browser.cjs) | 4846 |
 | [scripts/test-popup-browser.cjs](scripts/test-popup-browser.cjs) | 2865 |
 | [scripts/test-portfolio-browser.cjs](scripts/test-portfolio-browser.cjs) | 4412 |
-| [scripts/test-product-status.cjs](scripts/test-product-status.cjs) | 7778 |
-| [scripts/test-project-grid-browser.cjs](scripts/test-project-grid-browser.cjs) | 7895 |
+| [scripts/test-product-status.cjs](scripts/test-product-status.cjs) | 7782 |
+| [scripts/test-project-grid-browser.cjs](scripts/test-project-grid-browser.cjs) | 7771 |
 | [scripts/test-project-video-browser.cjs](scripts/test-project-video-browser.cjs) | 4513 |
 | [scripts/test-project-video.cjs](scripts/test-project-video.cjs) | 3409 |
 | [scripts/test-public-email.cjs](scripts/test-public-email.cjs) | 13085 |
-| [scripts/test-seo-browser.cjs](scripts/test-seo-browser.cjs) | 6097 |
+| [scripts/test-seo-browser.cjs](scripts/test-seo-browser.cjs) | 6608 |
 | [scripts/test-webinar.cjs](scripts/test-webinar.cjs) | 6267 |
 | [scripts/test-workshop-browser.cjs](scripts/test-workshop-browser.cjs) | 6283 |
 | [scripts/test-workshop.cjs](scripts/test-workshop.cjs) | 10118 |
 | [scripts/update-project-guide.cjs](scripts/update-project-guide.cjs) | 8140 |
 | [scripts/update-seo.cjs](scripts/update-seo.cjs) | 9078 |
-| [sitemap.xml](sitemap.xml) | 2208 |
+| [sitemap.xml](sitemap.xml) | 2210 |
 
 Root handoff files excluded from the fingerprint: [README.md](README.md), [AGENTS.md](AGENTS.md), [PROJECT_GUIDE.md](PROJECT_GUIDE.md).
 <!-- generated-reference:end -->
