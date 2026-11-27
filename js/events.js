@@ -12,6 +12,11 @@
     phone: ['شماره تماست رو وارد کن.', 'شماره رو با ۷ تا ۱۵ رقم انگلیسی و بدون فاصله بنویس. برای شمارهٔ بین‌المللی، کد کشور رو با + شروع کن.'],
     consent: ['برای ادامه، دریافت ایمیل‌های همین وبینار رو تأیید کن.']
   };
+  const allowedWhileTyping = {
+    fullName: /^[آ-غف-هیيکكگچپژهۀ‌ ]*$/,
+    email: /^[A-Za-z0-9!#$%&'*+=?^_~\/\x60\x7b\x7c\x7d.@-]*$/,
+    phone: /^\+?[0-9]*$/
+  };
   const validationFields = Object.entries(validationMessages).map(([name, messages]) => {
     const field = form.elements[name];
     const feedback = document.createElement('p');
@@ -23,21 +28,25 @@
     const description = field.getAttribute('aria-describedby');
     field.setAttribute('aria-describedby', [description, feedback.id].filter(Boolean).join(' '));
 
-    const validate = () => {
-      const message = field.validity.valid ? '' : messages[field.validity.valueMissing ? 0 : 1];
+    const showError = message => {
       if (feedback.textContent !== message) feedback.textContent = message;
       if (message) field.setAttribute('aria-invalid', 'true');
       else field.removeAttribute('aria-invalid');
       return !message;
     };
 
+    const validateTyping = () => {
+      const allowed = allowedWhileTyping[name];
+      showError(allowed && !allowed.test(field.value) ? messages[1] : '');
+    };
     field.addEventListener('input', event => {
-      if (!event.isComposing) validate();
+      if (!event.isComposing) validateTyping();
     });
-    field.addEventListener('compositionend', validate);
-    field.addEventListener('change', validate);
-    field.addEventListener('blur', validate);
-    return {field, validate};
+    field.addEventListener('compositionend', validateTyping);
+    field.addEventListener('change', validateTyping);
+    return {field, validate: () => showError(
+      field.validity.valid ? '' : messages[field.validity.valueMissing ? 0 : 1]
+    )};
   });
   form.noValidate = true;
   form.addEventListener('submit',async event=>{

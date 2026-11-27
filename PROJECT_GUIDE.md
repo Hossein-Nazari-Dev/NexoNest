@@ -240,8 +240,9 @@ The profile selects are optional and server-validated. The browser and webinar
 POST handler validate the full name, ASCII email with a dotted domain, and
 required phone number before registration. Public and admin inputs accept 7–15\nASCII digits without separators. International numbers may start with + followed\nby a nonzero digit. Validation checks format and does not verify ownership.
 Address ownership is verified by the confirmation link.
-The form shows Persian field-level feedback during editing and on blur, clears
-it as soon as the input is valid, and focuses the first invalid field on submit.
+While editing, the form shows Persian feedback only for disallowed characters or
+a misplaced phone plus sign, then clears it immediately when corrected. Required
+fields and complete formats are checked on submit, which focuses the first error.
 Live regions announce inline errors, and native constraints remain as a fallback
 when the page script is unavailable. Invalid requests are also rejected by the
 backend. Existing records remain readable
@@ -301,8 +302,11 @@ plain-text alternative. Body type is 18px/36px, the Persian heading 30px/48px
 (27px/44px on narrow screens), helper text 15px/30px, and content padding 36px
 (24px on mobile). Persian text has no letter spacing. The full sender poster is served from
 assets/webinars/sustainable-development/confirmation-poster.jpg. The event page
-uses the Persian title without a written ezafe over the final heh. These changes
-are staged for preview and have not been deployed.
+uses the Persian title without a written ezafe over the final heh. The approved confirmation email was deployed in Apps Script version 28 on
+2026-11-27, with version 27 available for rollback. Only the live email template
+changed. The email uses a public commit-pinned poster URL verified in a browser;
+the canonical site asset URL could not be verified during release. No live test
+email was sent.
 Web fonts are progressive enhancement: clients that strip font-face still get inline
 sizes/spacing and Tahoma/Arial. An MSO-only rule avoids Outlook custom-font fallback
 issues. Do not claim universal Vazir rendering or rasterize actionable email text.
@@ -2530,7 +2534,7 @@ Automatic realtime prose maintenance is not guaranteed by a Markdown file.
 
 SHA-256 of 299 application/configuration/integration/tool/asset files:
 
-`b6cac35d210d03942fae2f4f5c2ac365d9d478c10f1874ff3598424666f824da`
+`36384f7d69106fef02c0686c01926839829c74a6a19eb867589ffcab218e5a09`
 
 Includes current working-tree bytes, including local backend changes and media.
 Excludes this guide, root README/AGENTS, hidden internals and scratch directories.
@@ -3230,12 +3234,12 @@ All non-hidden, non-scratch repository files are listed. Inventory inclusion doe
 | [integrations/google-apps-script/NewsletterDelivery.gs](integrations/google-apps-script/NewsletterDelivery.gs) | 2283 |
 | [integrations/google-apps-script/PublicEmail.gs](integrations/google-apps-script/PublicEmail.gs) | 6501 |
 | [integrations/google-apps-script/README.md](integrations/google-apps-script/README.md) | 15239 |
-| [integrations/google-apps-script/Webinars.gs](integrations/google-apps-script/Webinars.gs) | 15319 |
+| [integrations/google-apps-script/Webinars.gs](integrations/google-apps-script/Webinars.gs) | 15422 |
 | [integrations/google-apps-script/Workshop-README.md](integrations/google-apps-script/Workshop-README.md) | 9123 |
 | [integrations/google-apps-script/Workshop.gs](integrations/google-apps-script/Workshop.gs) | 15955 |
 | [integrations/google-apps-script/WorkshopCatalog.gs](integrations/google-apps-script/WorkshopCatalog.gs) | 5036 |
 | [js/data.js](js/data.js) | 3899 |
-| [js/events.js](js/events.js) | 6994 |
+| [js/events.js](js/events.js) | 7325 |
 | [js/filter.js](js/filter.js) | 4088 |
 | [js/journey.js](js/journey.js) | 30140 |
 | [js/modal.js](js/modal.js) | 5945 |
