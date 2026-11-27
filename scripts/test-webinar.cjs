@@ -47,7 +47,7 @@ check(post(data).status==='already-confirmed');check(tables.WebinarRegistrations
 for (const email of ['نام@example.com', 'name@دامنه.com', 'a@localhost', 'a..b@example.com', 'a@-example.com', 'a@example.c']) check(post({...data,email}).ok===false);
 const previousMailCount=mail.length,previousToken=tables.WebinarRegistrations.rows[2][6];
 check(post({...data,email:'uncertain@example.org',resend:true}).mailState==='sent');check(mail.length===previousMailCount+1);check(tables.WebinarRegistrations.rows[2][6]===previousToken);
-check(mail[mail.length-1].htmlBody.includes('border-top:4px solid #21513b'));check(mail[mail.length-1].htmlBody.includes('font-size:18px'));check(mail[mail.length-1].htmlBody.includes('font-weight:bold'));
+check(mail[mail.length-1].htmlBody.includes('border-top:4px solid #21513b'));check(mail[mail.length-1].htmlBody.includes('font-size:18px'));check(mail[mail.length-1].htmlBody.includes('font-weight:bold'));check(mail[mail.length-1].htmlBody.includes('confirmation-poster.jpg'));check(mail[mail.length-1].htmlBody.includes('Vazirmatn-Regular.ttf'));
 
 check(post({...data,phone:'۰۹۱۲۳۴۵۶۷۸۹',educationLevel:'master'}).ok===false);
 check(tables.WebinarRegistrations.rows[1][14]==='09123456789');check(tables.WebinarRegistrations.rows[1][15]==='');

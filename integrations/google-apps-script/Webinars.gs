@@ -120,19 +120,20 @@ function webinarMessage_(name,email,token,event) {
   const url=ScriptApp.getService().getUrl()+'?webinarConfirm='+encodeURIComponent(token);
   const safe=value=>escape_(String(value));
   const title=event.titleFa+' '+event.subtitleFa;
-  const font='Vazir,Tahoma,Arial,sans-serif';
-  const html='<!doctype html><html lang="fa"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'+
-    '<style>@font-face{font-family:Vazir;font-style:normal;font-weight:400;src:url(https://nexonest.com/assets/fonts/Vazir-Regular.woff2) format("woff2")}@font-face{font-family:Vazir;font-style:normal;font-weight:700;src:url(https://nexonest.com/assets/fonts/Vazir-Bold.woff2) format("woff2")}@media screen and (max-width:480px){.email-content{padding:28px 24px 32px!important}.email-title{font-size:27px!important;line-height:44px!important}}</style>'+
+  const font='Vazirmatn,Tahoma,Arial,sans-serif';
+  const html='<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'+
+    '<style>@font-face{font-family:Vazirmatn;font-style:normal;font-weight:400;src:url(https://nexonest.com/assets/fonts/Vazirmatn-Regular.ttf) format("truetype")}@font-face{font-family:Vazirmatn;font-style:normal;font-weight:700;src:url(https://nexonest.com/assets/fonts/Vazirmatn-Bold.ttf) format("truetype")}@media screen and (max-width:480px){.email-content{padding:28px 24px 32px!important}.email-title{font-size:27px!important;line-height:44px!important}}</style>'+
     '<!--[if mso]><style>body,table,td,p,a,h1{font-family:Tahoma,Arial,sans-serif!important}</style><![endif]--></head>'+
     '<body style="margin:0;background:#f5eee3;-webkit-text-size-adjust:100%;font-family:'+font+'"><table role="presentation" width="100%" cellspacing="0" cellpadding="0"><tr><td align="center" style="padding:24px 12px">'+
     '<table role="presentation" width="600" cellspacing="0" cellpadding="0" style="width:100%;max-width:600px;border:1px solid #d4ccbb;border-top:4px solid #21513b;background:#fffaf2;color:#173b2b;font-family:'+font+'">'+
-    '<tr><td style="padding:28px 30px 16px;font-size:13px;letter-spacing:2px;color:#21513b" dir="ltr">NEXONEST <span style="float:right;font-size:11px">تأیید ثبت‌نام</span></td></tr>'+
+    '<tr><td style="padding:28px 30px 16px;font-size:13px;letter-spacing:2px;color:#21513b" dir="ltr">NEXONEST <span dir="rtl" lang="fa" style="float:right;font-size:14px;letter-spacing:0">تأیید ثبت‌نام</span></td></tr>'+
         '<tr><td class="email-content" dir="rtl" style="padding:32px 36px 36px;text-align:right;font-family:'+font+';font-size:18px;line-height:36px;font-weight:400">'+
     '<h1 class="email-title" style="font-family:'+font+';font-size:30px;line-height:48px;margin:0 0 4px;font-weight:bold">'+safe(event.titleFa)+'</h1><p style="margin:0 0 12px;color:#21513b;font-size:20px;line-height:36px">'+safe(event.subtitleFa)+'</p>'+
-    '<p dir="ltr" style="font-family:Arial,sans-serif;font-size:18px;line-height:28px;margin:0 0 36px;font-weight:bold;text-align:right">'+safe(event.titleEn)+'</p>'+
-    '<p style="margin:0 0 16px">سلام '+safe(name)+'،</p><p style="margin:0 0 28px">درخواستت دریافت شد. برای تأیید نشانی ایمیل و تکمیل ثبت‌نام، دکمهٔ زیر را بزن.</p>'+
+
+    '<p style="margin:0 0 16px">سلام '+safe(name)+'،</p><p style="margin:0 0 22px">درخواستت دریافت شد. برای تأیید نشانی ایمیل و تکمیل ثبت‌نام، دکمهٔ زیر را بزن.</p>'+
     '<table role="presentation" cellspacing="0" cellpadding="0"><tr><td bgcolor="#173b2b" style="padding:14px 24px"><a href="'+safe(url)+'" style="font-family:'+font+';font-size:18px;line-height:30px;font-weight:bold;color:#ffffff;text-decoration:none;display:inline-block">تأیید ثبت‌نام ←</a></td></tr></table>'+
-    '<p style="margin:32px 0 16px;padding-top:24px;border-top:1px solid #d4ccbb;font-size:17px;line-height:34px">جزئیات برگزاری را پس از نهایی‌شدن با ایمیل اطلاع می‌دهیم.</p><p style="font-size:15px;line-height:30px;color:#4a5c50;margin:0">این لینک هفت روز اعتبار دارد. اگر این درخواست را نفرستاده‌ای، ایمیل را نادیده بگیر.</p>'+
+    '<p style="margin:32px 0 16px;padding-top:24px;border-top:1px solid #d4ccbb;font-size:17px;line-height:34px">لینک ورود به وبینار به همین ایمیل ارسال می‌شود.</p><p style="font-size:15px;line-height:30px;color:#4a5c50;margin:0">این لینک هفت روز اعتبار دارد. اگر این درخواست را نفرستاده‌ای، ایمیل را نادیده بگیر.</p>'+
+    '<img src="https://nexonest.com/assets/webinars/sustainable-development/confirmation-poster.jpg" width="528" alt="پوستر وبینار مقدماتی توسعه پایدار در محیط ساخته‌شده" style="display:block;width:100%;max-width:528px;height:auto;margin:24px auto 0;border:0">'+
     '<p dir="ltr" style="font-family:Arial,sans-serif;font-size:12px;line-height:20px;color:#4a5c50;text-align:left;margin:32px 0 0">NEXONEST · EVENTS</p></td></tr></table></td></tr></table></body></html>';
   return {to:email,name:'NexoNest',subject:'تأیید ثبت‌نام وبینار | '+event.titleFa,body:'سلام '+name+'\nبرای تأیید ثبت‌نام «'+title+'» این لینک را باز کنید:\n'+url+'\nاین لینک هفت روز اعتبار دارد. جزئیات برگزاری پس از نهایی‌شدن با ایمیل اطلاع داده می‌شود.',htmlBody:html};
 }

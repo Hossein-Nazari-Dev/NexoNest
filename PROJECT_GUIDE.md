@@ -294,11 +294,15 @@ step. The current review uses mocked storage and mail through the dispatcher;
 production inbox delivery and live record creation have not been verified.
 
 The webinar confirmation email uses a cream and forest-green table layout,
-bold Persian/English titles, self-hosted Vazir Regular/Bold (v30.1.0, SIL OFL),
+a bold Persian heading, the event poster below the confirmation action, and
+self-hosted Vazirmatn Regular/Bold (SIL OFL),
 Tahoma/Arial fallbacks, a large confirmation action and
 plain-text alternative. Body type is 18px/36px, the Persian heading 30px/48px
 (27px/44px on narrow screens), helper text 15px/30px, and content padding 36px
-(24px on mobile). Persian text has no letter spacing; English headings use Arial.
+(24px on mobile). Persian text has no letter spacing. The full sender poster is served from
+assets/webinars/sustainable-development/confirmation-poster.jpg. The event page
+uses the Persian title without a written ezafe over the final heh. These changes
+are staged for preview and have not been deployed.
 Web fonts are progressive enhancement: clients that strip font-face still get inline
 sizes/spacing and Tahoma/Arial. An MSO-only rule avoids Outlook custom-font fallback
 issues. Do not claim universal Vazir rendering or rasterize actionable email text.
@@ -2524,9 +2528,9 @@ Automatic realtime prose maintenance is not guaranteed by a Markdown file.
 <!-- generated-reference:start -->
 ### Source snapshot
 
-SHA-256 of 298 application/configuration/integration/tool/asset files:
+SHA-256 of 299 application/configuration/integration/tool/asset files:
 
-`3e03db80e49ff5a886043c51e88a5b78733bdf7758bb2d0930902414eab3ceef`
+`b6cac35d210d03942fae2f4f5c2ac365d9d478c10f1874ff3598424666f824da`
 
 Includes current working-tree bytes, including local backend changes and media.
 Excludes this guide, root README/AGENTS, hidden internals and scratch directories.
@@ -3176,6 +3180,7 @@ All non-hidden, non-scratch repository files are listed. Inventory inclusion doe
 | [assets/videos/nexosolve/finite-study.webm](assets/videos/nexosolve/finite-study.webm) | 602403 |
 | [assets/videos/printerra/fifthtry1.mp4](assets/videos/printerra/fifthtry1.mp4) | 2984991 |
 | [assets/videos/printerra/seventhtry1.mp4](assets/videos/printerra/seventhtry1.mp4) | 15987813 |
+| [assets/webinars/sustainable-development/confirmation-poster.jpg](assets/webinars/sustainable-development/confirmation-poster.jpg) | 226720 |
 | [assets/webinars/sustainable-development/cover.svg](assets/webinars/sustainable-development/cover.svg) | 338465 |
 | [assets/webinars/sustainable-development/email-cover.png](assets/webinars/sustainable-development/email-cover.png) | 38300 |
 | [assets/webinars/sustainable-development/story.png](assets/webinars/sustainable-development/story.png) | 127897 |
@@ -3204,7 +3209,7 @@ All non-hidden, non-scratch repository files are listed. Inventory inclusion doe
 | [data/projects-brief.json](data/projects-brief.json) | 14797 |
 | [data/projects-jsons/curvadapt.json](data/projects-jsons/curvadapt.json) | 5705 |
 | [data/projects-jsons/tectotrack.json](data/projects-jsons/tectotrack.json) | 3026 |
-| [events/index.html](events/index.html) | 9569 |
+| [events/index.html](events/index.html) | 9551 |
 | [files/CV.pdf](files/CV.pdf) | 319151 |
 | [files/Portfolio_Academic.pdf](files/Portfolio_Academic.pdf) | 131441 |
 | [index.html](index.html) | 3666 |
@@ -3225,7 +3230,7 @@ All non-hidden, non-scratch repository files are listed. Inventory inclusion doe
 | [integrations/google-apps-script/NewsletterDelivery.gs](integrations/google-apps-script/NewsletterDelivery.gs) | 2283 |
 | [integrations/google-apps-script/PublicEmail.gs](integrations/google-apps-script/PublicEmail.gs) | 6501 |
 | [integrations/google-apps-script/README.md](integrations/google-apps-script/README.md) | 15239 |
-| [integrations/google-apps-script/Webinars.gs](integrations/google-apps-script/Webinars.gs) | 15128 |
+| [integrations/google-apps-script/Webinars.gs](integrations/google-apps-script/Webinars.gs) | 15319 |
 | [integrations/google-apps-script/Workshop-README.md](integrations/google-apps-script/Workshop-README.md) | 9123 |
 | [integrations/google-apps-script/Workshop.gs](integrations/google-apps-script/Workshop.gs) | 15955 |
 | [integrations/google-apps-script/WorkshopCatalog.gs](integrations/google-apps-script/WorkshopCatalog.gs) | 5036 |
@@ -3287,7 +3292,7 @@ All non-hidden, non-scratch repository files are listed. Inventory inclusion doe
 | [scripts/test-project-video.cjs](scripts/test-project-video.cjs) | 3409 |
 | [scripts/test-public-email.cjs](scripts/test-public-email.cjs) | 13085 |
 | [scripts/test-seo-browser.cjs](scripts/test-seo-browser.cjs) | 6608 |
-| [scripts/test-webinar.cjs](scripts/test-webinar.cjs) | 11367 |
+| [scripts/test-webinar.cjs](scripts/test-webinar.cjs) | 11509 |
 | [scripts/test-workshop-browser.cjs](scripts/test-workshop-browser.cjs) | 6283 |
 | [scripts/test-workshop.cjs](scripts/test-workshop.cjs) | 10118 |
 | [scripts/update-project-guide.cjs](scripts/update-project-guide.cjs) | 8140 |
