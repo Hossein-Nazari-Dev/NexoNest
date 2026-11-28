@@ -116,3 +116,25 @@ form input[aria-invalid="true"]:not([type=checkbox]) { border-color: #b56e53; }
 .event-scope p, .event-scope ul { margin: 0; }
 .event-scope ul { padding-inline-start: 22px; }
 .event-scope li::marker { color: var(--green); }
+
+.telegram-support {
+  position: fixed;
+  z-index: 10;
+  inset-inline-end: max(16px, env(safe-area-inset-left));
+  inset-block-end: max(16px, env(safe-area-inset-bottom));
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 14px;
+  border-radius: 24px;
+  background: #17668c;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 3px 12px #173b2b35;
+}
+.telegram-support:hover { background: #114d6c; }
+.telegram-support:focus-visible { outline: 3px solid #114d6c; outline-offset: 3px; }
+body { padding-block-end: calc(64px + env(safe-area-inset-bottom)); }
