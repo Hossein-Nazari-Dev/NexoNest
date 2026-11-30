@@ -578,7 +578,7 @@ function adminManageWebinarRegistration(request) {
 
 function webinarValidContact_(name, address, phone) {
     return !(address.length > 254 || address.indexOf('@') > 64 || !/^[A-Za-z0-9!#$%&'*+=?^_~\/\x60\x7b\x7c\x7d\-]+(?:\.[A-Za-z0-9!#$%&'*+=?^_~\/\x60\x7b\x7c\x7d\-]+)*@[A-Za-z0-9](?:[A-Za-z0-9\-]{0,61}[A-Za-z0-9])?(?:\.[A-Za-z0-9](?:[A-Za-z0-9\-]{0,61}[A-Za-z0-9])?)*\.(?:[A-Za-z]{2,63}|xn--[A-Za-z0-9](?:[A-Za-z0-9\-]{0,57}[A-Za-z0-9])?)$/.test(address) ||
-        name.length > 120 || !/^[آ-غف-هیيکكگچپژهۀ]+(?:‌[آ-غف-هیيکكگچپژهۀ]+)*(?: +[آ-غف-هیيکكگچپژهۀ]+(?:‌[آ-غف-هیيکكگچپژهۀ]+)*)+$/.test(name) ||
+        name.length > 120 || !/^[ء-غف-ویيکكگچپژۀ]+(?:‌[ء-غف-ویيکكگچپژۀ]+)*(?: +[ء-غف-ویيکكگچپژۀ]+(?:‌[ء-غف-ویيکكگچپژۀ]+)*)+$/.test(name) ||
         !/^(?:[0-9]{7,15}|\+[1-9][0-9]{6,14})$/.test(phone));
 }
 

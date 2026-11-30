@@ -9,7 +9,7 @@ tags:
   - developer-handoff
   - documentation
 created: 2026-10-09
-reviewed: 2026-11-28
+reviewed: 2026-11-30
 status: maintained
 ---
 
@@ -200,7 +200,9 @@ previews use the existing story artwork.
 The page calls the flow registration and tells visitors to confirm their email
 because the webinar access link will be sent to confirmed addresses.
 The combined full-name field requires at least two Persian-script words and
-supports compounds with a zero-width non-joiner. Its hint and inline error use the same conversational Persian wording. Phone, email and event-email
+supports compounds with a zero-width non-joiner. The browser, public handler
+and admin validator accept all Persian letters, including vav, as well as hamza
+and the Arabic forms of kaf and yeh. Its hint and inline error use the same conversational Persian wording. Phone, email and event-email
 consent are also required. Education, occupation and familiarity are optional. Public copy is limited to event information, choices, actions and result
 states; do not expose storage/provider names, integration details or production
 commentary in pages, emails or promotional materials.
@@ -2538,7 +2540,7 @@ Automatic realtime prose maintenance is not guaranteed by a Markdown file.
 
 SHA-256 of 299 application/configuration/integration/tool/asset files:
 
-`a0ccf3c71b65261332ec82dc944eb530752b4a0a118cb47a4ee7737fbf5620cb`
+`3d73ec3b3cd29051372dcb2f131e374a1e01d109581c26e5b31c95b7e424ba96`
 
 Includes current working-tree bytes, including local backend changes and media.
 Excludes this guide, root README/AGENTS, hidden internals and scratch directories.
@@ -3217,12 +3219,12 @@ All non-hidden, non-scratch repository files are listed. Inventory inclusion doe
 | [data/projects-brief.json](data/projects-brief.json) | 14797 |
 | [data/projects-jsons/curvadapt.json](data/projects-jsons/curvadapt.json) | 5705 |
 | [data/projects-jsons/tectotrack.json](data/projects-jsons/tectotrack.json) | 3026 |
-| [events/index.html](events/index.html) | 9753 |
+| [events/index.html](events/index.html) | 9744 |
 | [files/CV.pdf](files/CV.pdf) | 319151 |
 | [files/Portfolio_Academic.pdf](files/Portfolio_Academic.pdf) | 131441 |
 | [index.html](index.html) | 3666 |
 | [integrations/google-apps-script/ADMIN.md](integrations/google-apps-script/ADMIN.md) | 8751 |
-| [integrations/google-apps-script/AdminConsole.gs](integrations/google-apps-script/AdminConsole.gs) | 26441 |
+| [integrations/google-apps-script/AdminConsole.gs](integrations/google-apps-script/AdminConsole.gs) | 26433 |
 | [integrations/google-apps-script/AdminConsoleView.html](integrations/google-apps-script/AdminConsoleView.html) | 74805 |
 | [integrations/google-apps-script/Code.gs](integrations/google-apps-script/Code.gs) | 23085 |
 | [integrations/google-apps-script/GameClubEmail.gs](integrations/google-apps-script/GameClubEmail.gs) | 29481 |
@@ -3238,12 +3240,12 @@ All non-hidden, non-scratch repository files are listed. Inventory inclusion doe
 | [integrations/google-apps-script/NewsletterDelivery.gs](integrations/google-apps-script/NewsletterDelivery.gs) | 2283 |
 | [integrations/google-apps-script/PublicEmail.gs](integrations/google-apps-script/PublicEmail.gs) | 6501 |
 | [integrations/google-apps-script/README.md](integrations/google-apps-script/README.md) | 15239 |
-| [integrations/google-apps-script/Webinars.gs](integrations/google-apps-script/Webinars.gs) | 15422 |
+| [integrations/google-apps-script/Webinars.gs](integrations/google-apps-script/Webinars.gs) | 15414 |
 | [integrations/google-apps-script/Workshop-README.md](integrations/google-apps-script/Workshop-README.md) | 9123 |
 | [integrations/google-apps-script/Workshop.gs](integrations/google-apps-script/Workshop.gs) | 15955 |
 | [integrations/google-apps-script/WorkshopCatalog.gs](integrations/google-apps-script/WorkshopCatalog.gs) | 5036 |
 | [js/data.js](js/data.js) | 3899 |
-| [js/events.js](js/events.js) | 7325 |
+| [js/events.js](js/events.js) | 7323 |
 | [js/filter.js](js/filter.js) | 4088 |
 | [js/journey.js](js/journey.js) | 30140 |
 | [js/modal.js](js/modal.js) | 5945 |
@@ -3300,7 +3302,7 @@ All non-hidden, non-scratch repository files are listed. Inventory inclusion doe
 | [scripts/test-project-video.cjs](scripts/test-project-video.cjs) | 3409 |
 | [scripts/test-public-email.cjs](scripts/test-public-email.cjs) | 13085 |
 | [scripts/test-seo-browser.cjs](scripts/test-seo-browser.cjs) | 6608 |
-| [scripts/test-webinar.cjs](scripts/test-webinar.cjs) | 11509 |
+| [scripts/test-webinar.cjs](scripts/test-webinar.cjs) | 11510 |
 | [scripts/test-workshop-browser.cjs](scripts/test-workshop-browser.cjs) | 6283 |
 | [scripts/test-workshop.cjs](scripts/test-workshop.cjs) | 10118 |
 | [scripts/update-project-guide.cjs](scripts/update-project-guide.cjs) | 8140 |

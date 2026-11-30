@@ -6,7 +6,7 @@ class Sheet{constructor(){this.rows=[];}getLastRow(){return this.rows.length;}de
 let reservations=0,quotaFailure=false;
 const ctx=vm.createContext({console:{error(){}},Date:MockDate,LockService:{getScriptLock:()=>({tryLock:()=>!locked,releaseLock(){}})},SpreadsheetApp:{getActiveSpreadsheet:()=>({getSheetByName:n=>tables[n],insertSheet:n=>(tables[n]=new Sheet())}),flush(){}},Utilities:{getUuid:crypto.randomUUID},MailApp:{sendEmail:m=>{mail.push(m);if(fail)throw Error('uncertain');}},ScriptApp:{getService:()=>({getUrl:()=> 'https://script.example/exec'})},reservePublicMail_:()=>{if(quotaFailure)throw Error('quota');reservations++;},json_:o=>JSON.parse(JSON.stringify(o)),page_:(title,message,success)=>({title,message,success}),email_:v=>{if(typeof v!=='string'||!/^\S+@\S+\.\S+$/.test(v))throw Error('email');return v.trim().toLowerCase();},sheetText_:v=>/^[=+@\-\t\r]/.test(v)?"'"+v:v,escape_:v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),findRow_:(t,c,v)=>t.rows.findIndex((r,i)=>i>0&&r[c-1]===v)+1});
 vm.runInContext(fs.readFileSync(path.join(site,'integrations/google-apps-script/Webinars.gs'),'utf8'),ctx);
-const data={eventId:'sustainable-development-introduction',consentVersion:'webinar-prereg-v1',fullName:'علی نیک‌نام',phone:'09123456789',email:'test@example.org',consent:true};
+const data={eventId:'sustainable-development-introduction',consentVersion:'webinar-prereg-v1',fullName:'زینب غلامپور',phone:'09123456789',email:'test@example.org',consent:true};
 vm.runInContext(fs.readFileSync(path.join(site,'integrations/google-apps-script/Code.gs'),'utf8'),ctx);
 ctx.json_=o=>JSON.parse(JSON.stringify(o));
 ctx.page_=(title,message,success)=>({title,message,success});
