@@ -295,6 +295,20 @@
             .table-wrap {
                 overflow: auto;
             }
+            .table-scroll-top { overflow-x: auto; overflow-y: hidden; }
+            .table-scroll-top > div { height: 1px; }
+            .registration-table :is(th, td):first-child {
+                position: sticky;
+                left: 0;
+                z-index: 1;
+                background: var(--surface);
+                white-space: normal;
+                overflow-wrap: anywhere;
+                min-width: 150px;
+                max-width: 220px;
+                box-shadow: 1px 0 var(--line);
+            }
+            .registration-table th:first-child, .registration-table tr:hover td:first-child { background: var(--soft); }
             table {
                 width: 100%;
                 border-collapse: collapse;
@@ -746,7 +760,8 @@
                             </button>
                         </div>
                     </div>
-                    <div class="table-wrap">
+                    <div id="table-scroll-top" class="table-scroll-top" tabindex="0" role="region" aria-label="Scroll table horizontally" hidden><div></div></div>
+                    <div class="table-wrap" id="table-wrap">
                         <table>
                             <thead id="thead"></thead>
                             <tbody id="tbody"></tbody>
@@ -1030,6 +1045,9 @@
                 $("previous").disabled = state.pageIndex === 0;
                 $("next").disabled =
                     (state.pageIndex + 1) * size >= list.length;
+                const selectedEvent = registrations && Boolean($("course").value);
+                const table = $("table-wrap").querySelector("table");
+                table.classList.toggle("registration-table", registrations);
                 const columns = {
                     accounts: [
                         "Select",
@@ -1055,7 +1073,7 @@
                         "Linked benefit",
                         "",
                     ],
-                    registrations: ["Participant", "Type", "Event", "Registered", "Status", "", ""],
+                    registrations: ["Participant", ...(kind ? [] : ["Type"]), ...(selectedEvent ? [] : ["Event"]), "Registered", "Status", "", ""],
                     products: ["Product", "Status", "Storage", ""],
                 }[page];
                 const header = el("tr");
@@ -1201,7 +1219,7 @@
                         cell(date(row.submittedAt));
                         badge(row.status);
                         if (row.kind === "Webinar") {
-                            action("Change status", () => webinarRegistrationDialog(row));
+                            action("Edit", () => webinarRegistrationDialog(row));
                             action("Delete", () => webinarRegistrationDialog(row, true));
                         } else {
                             if (row.kind === "Course") action("Review", () => registrationDialog(row));
@@ -1651,11 +1669,11 @@
                 const eventId = eventKey.slice("webinar:".length);
                 let name, email, phone, statusInput;
                 showDialog(
-                    remove ? "Delete webinar registration" : row ? "Change webinar status" : "Add webinar registration",
+                    remove ? "Delete webinar registration" : row ? "Edit webinar registration" : "Add webinar registration",
                     remove ? "This permanently removes the registration and invalidates its link." :
-                        "Saving sends no email. Marking a registration confirmed is a manual override.",
+                        "Saving sends no email. Changing the email sets the registration to pending and invalidates its old confirmation link.",
                     () => api("adminManageWebinarRegistration", {
-                        eventId, action: remove ? "delete" : row ? "status" : "add",
+                        eventId, action: remove ? "delete" : row ? "edit" : "add",
                         id: row?.id, revision: row?.revision,
                         confirmEmail: remove ? email.value : "",
                         fullName: name?.value, email: email?.value, phone: phone?.value,
@@ -1670,13 +1688,11 @@
                     email.required = true;
                     return;
                 }
-                if (row) note([row.name, row.email, row.phone, row.confirmation || "No confirmation email recorded"].filter(Boolean).join(" · "));
-                else {
-                    name = field(grid, "Full name in Persian", "");
-                    email = field(grid, "Email", "", "email");
-                    phone = field(grid, "Phone number", "", "tel");
-                    name.required = email.required = phone.required = true;
-                }
+                if (row) note(row.confirmation || "No confirmation email recorded");
+                name = field(grid, "Full name in Persian", row?.name || "");
+                email = field(grid, "Email", row?.email || "", "email");
+                phone = field(grid, "Phone number", row?.phone || "", "tel");
+                name.required = email.required = phone.required = true;
                 statusInput = field(grid, "Status", row?.status || "pending", "text", [
                     {id: "pending", name: "Pending"},
                     {id: "confirmed", name: "Confirmed"},
@@ -1799,6 +1815,19 @@
             $("cancel").onclick = () => {
                 if (!state.busy) $("dialog").close();
             };
+            const tableWrap = $("table-wrap");
+            const topScroll = $("table-scroll-top");
+            const tableElement = tableWrap.querySelector("table");
+            const syncTableWidth = () => {
+                topScroll.hidden = tableWrap.scrollWidth <= tableWrap.clientWidth;
+                topScroll.firstElementChild.style.width = tableWrap.scrollWidth + "px";
+                topScroll.scrollLeft = tableWrap.scrollLeft;
+            };
+            const tableObserver = new ResizeObserver(syncTableWidth);
+            tableObserver.observe(tableWrap);
+            tableObserver.observe(tableElement);
+            topScroll.addEventListener("scroll", () => { tableWrap.scrollLeft = topScroll.scrollLeft; });
+            tableWrap.addEventListener("scroll", () => { topScroll.scrollLeft = tableWrap.scrollLeft; });
             $("refresh").onclick = load;
             $("product").onchange = () => {
                 state.selected.clear();

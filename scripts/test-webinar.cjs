@@ -26,7 +26,7 @@ check(mail.length===3);
 check(tables.WebinarRegistrations.rows[2][0]===expiredRow[0]);
 check(tables.WebinarRegistrations.rows[2][6]!==expiredRow[6]);
 check(!confirm(expiredRow[6]).success);
-for (const fullName of ['=FORMULA', 'Test User', 'علی', 'علی Smith', 'علی ۲']) check(post({...data,fullName}).ok === false);
+for (const fullName of ['=FORMULA', 'Test User', 'علی Smith', 'علی ۲']) check(post({...data,fullName}).ok === false);
 for (const phone of [undefined, '', '   ', '+() -', '۰۹۱۲۳۴۵۶۷۸۹', '٠٩١٢٣٤٥٦٧٨٩', '123456', '1234567890123456', '+0123456789', '++447911123456', '0912 345 6789']) check(post({...data,phone}).ok === false);
 check(post({...data,phone:'+447911123456',email:'international@example.org'}).ok);
 check(tables.WebinarRegistrations.rows[3][14] === "'+447911123456");
@@ -71,7 +71,15 @@ const manage=(action,extra={})=>{
 };
 check(post(manual).mailState==='sent');
 const manualToken=tables.WebinarRegistrations.rows.at(-1)[6];
+manage('edit',{status:'pending',fullName:'زينب',email:manual.email,phone:'+447911123456'});
+check(tables.WebinarRegistrations.rows.at(-1)[3]==='زينب');
+check(tables.WebinarRegistrations.rows.at(-1)[6]===manualToken);
+assert.throws(()=>manage('edit',{status:'confirmed',fullName:'زينب',email:data.email,phone:manual.phone}),/already registered/);
 manage('status',{status:'confirmed'});
+manage('edit',{status:'confirmed',fullName:'زينب',email:'changed@example.org',phone:manual.phone});
+check(tables.WebinarRegistrations.rows.at(-1)[5]==='pending');
+check(tables.WebinarRegistrations.rows.at(-1)[8]==='');
+manual.email='changed@example.org';
 check(!confirm(manualToken).success);
 assert.throws(()=>manage('delete',{confirmEmail:'wrong@example.org'}),/confirm permanent/);
 manage('delete',{confirmEmail:manual.email});
@@ -114,4 +122,7 @@ check(snapshot.registrations.some(row=>row.kind==='Webinar' && row.eventId==='we
 check(snapshot.licenses.some(row=>row.id==='redeemed' && row.source==='Voucher' && row.startsAt===now-1000));
 check(snapshot.licenses.some(row=>row.source==='Trial'));
 check(snapshot.vouchers.length===1 && snapshot.vouchers[0].id==='available');
+for (const fullName of ['زینب', 'زينب', 'كاظم', 'زَيْنَب', 'علی‌رضا']) {
+  check(post({...data,fullName}).ok === true);
+}
 console.log(JSON.stringify({checks:count,mail:'mock only',result:'passed'}));

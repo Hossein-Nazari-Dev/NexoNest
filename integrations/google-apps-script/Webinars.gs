@@ -58,7 +58,7 @@ function webinarPost_(event) {
     }
     const email = email_(address);
     const name = typeof data.fullName === 'string' ? data.fullName.trim() : '';
-    if (data.fullName?.length > 120 || !/^[ء-غف-ویيکكگچپژۀ]+(?:‌[ء-غف-ویيکكگچپژۀ]+)*(?: +[ء-غف-ویيکكگچپژۀ]+(?:‌[ء-غف-ویيکكگچپژۀ]+)*)+$/.test(name)) {
+    if (data.fullName?.length > 120 || !/^(?:(?=\p{Script_Extensions=Arabic})\p{L})(?:(?=\p{Script_Extensions=Arabic})[\p{L}\p{M}]|[ ‌‍])*$/u.test(name)) {
       return json_({ok:false,error:'نام و نام خانوادگی را با حروف فارسی وارد کنید.'});
     }
     const occupation=data.occupation || '', familiarity=data.sustainabilityFamiliarity || '';

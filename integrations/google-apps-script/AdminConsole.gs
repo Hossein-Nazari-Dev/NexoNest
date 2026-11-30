@@ -526,7 +526,7 @@ function adminWebinarRows_(eventId) {
 function adminManageWebinarRegistration(request) {
     licenseAdmin_();
     const {eventId, action, id, revision, status} = request;
-    if (!["add", "status", "delete"].includes(action) ||
+    if (!["add", "edit", "status", "delete"].includes(action) ||
         (action !== "delete" && !["pending", "confirmed"].includes(status)))
         throw new Error("Select a valid registration action and status.");
     const lock = LockService.getScriptLock();
@@ -536,15 +536,20 @@ function adminManageWebinarRegistration(request) {
             throw new Error("The selected webinar no longer exists.");
         if (!webinarEvent_(eventId)) throw new Error("The selected webinar no longer exists.");
         const rows = adminWebinarRows_(eventId);
-        if (action === "add") {
+        let contact;
+        if (action === "add" || action === "edit") {
             const name = String(request.fullName || "").trim();
             const phone = String(request.phone || "").trim();
             const address = String(request.email || "").trim();
             if (!webinarValidContact_(name, address, phone))
                 throw new Error("Enter a Persian full name, a valid email and a phone number with 7 to 15 digits.");
             const email = email_(address);
-            if (rows.some(({values}) => String(values[2]).toLowerCase() === email))
+            if (rows.some(({values}) => String(values[0]) !== id && String(values[2]).toLowerCase() === email))
                 throw new Error("This email is already registered for this webinar.");
+            contact = {name, email, phone};
+        }
+        if (action === "add") {
+            const {name, email, phone} = contact;
             const sheet = webinarTable_();
             const row = sheet.getLastRow() + 1;
             const now = new Date();
@@ -562,6 +567,21 @@ function adminManageWebinarRegistration(request) {
                 if (String(request.confirmEmail || "").trim().toLowerCase() !== String(item.values[2]).toLowerCase())
                     throw new Error("Type the participant email to confirm permanent deletion.");
                 sheet.deleteRow(item.row);
+            } else if (action === "edit") {
+                const {name, email, phone} = contact;
+                const values = item.values.slice();
+                const addressChanged = email !== String(values[2]).toLowerCase();
+                values[2] = sheetText_(email);
+                values[3] = sheetText_(name);
+                values[14] = sheetText_(phone);
+                if (addressChanged || status !== values[5]) {
+                    values[5] = addressChanged ? "pending" : status;
+                    values[6] = "";
+                    values[8] = values[5] === "confirmed" ? new Date() : "";
+                    if (addressChanged) values[9] = "";
+                }
+                sheet.getRange(item.row, 15).setNumberFormat("@");
+                sheet.getRange(item.row, 1, 1, WEBINAR_HEADERS.length).setValues([values]);
             } else if (status !== item.values[5]) {
                 // Clear the existing challenge so a previous link cannot reverse the decision.
                 sheet.getRange(item.row, 6, 1, 4).setValues([[
@@ -578,7 +598,7 @@ function adminManageWebinarRegistration(request) {
 
 function webinarValidContact_(name, address, phone) {
     return !(address.length > 254 || address.indexOf('@') > 64 || !/^[A-Za-z0-9!#$%&'*+=?^_~\/\x60\x7b\x7c\x7d\-]+(?:\.[A-Za-z0-9!#$%&'*+=?^_~\/\x60\x7b\x7c\x7d\-]+)*@[A-Za-z0-9](?:[A-Za-z0-9\-]{0,61}[A-Za-z0-9])?(?:\.[A-Za-z0-9](?:[A-Za-z0-9\-]{0,61}[A-Za-z0-9])?)*\.(?:[A-Za-z]{2,63}|xn--[A-Za-z0-9](?:[A-Za-z0-9\-]{0,57}[A-Za-z0-9])?)$/.test(address) ||
-        name.length > 120 || !/^[ء-غف-ویيکكگچپژۀ]+(?:‌[ء-غف-ویيکكگچپژۀ]+)*(?: +[ء-غف-ویيکكگچپژۀ]+(?:‌[ء-غف-ویيکكگچپژۀ]+)*)+$/.test(name) ||
+        name.length > 120 || !/^(?:(?=\p{Script_Extensions=Arabic})\p{L})(?:(?=\p{Script_Extensions=Arabic})[\p{L}\p{M}]|[ ‌‍])*$/u.test(name) ||
         !/^(?:[0-9]{7,15}|\+[1-9][0-9]{6,14})$/.test(phone));
 }
 

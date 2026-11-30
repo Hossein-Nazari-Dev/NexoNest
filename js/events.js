@@ -13,7 +13,7 @@
     consent: ['برای ادامه، دریافت ایمیل‌های همین وبینار رو تأیید کن.']
   };
   const allowedWhileTyping = {
-    fullName: /^[ء-غف-ویيکكگچپژۀ‌ ]*$/,
+    fullName: /^(?:(?=\p{Script_Extensions=Arabic})[\p{L}\p{M}]|[ ‌‍])*$/u,
     email: /^[A-Za-z0-9!#$%&'*+=?^_~\/\x60\x7b\x7c\x7d.@-]*$/,
     phone: /^\+?[0-9]*$/
   };
