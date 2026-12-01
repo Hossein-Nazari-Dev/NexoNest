@@ -114,14 +114,18 @@ test('expired newsletter token is renewed in place', () => {
   assert.notEqual(record()[14], old);
   assert.match(ctx.doGet({parameter: {confirm: old}}), /Link not found/);
 });
-test('per-mailbox cap, global cap and reserved quota stop new mail', () => {
-  for (let i = 0; i < 3; i++) {assert.equal(post(signup).ok, true); clock += 60001;}
-  assert.equal(post(signup).ok, false);
+test('public email uses available Google quota without application daily caps', () => {
   properties.PUBLIC_EMAIL_DAILY_LIMIT = '3';
-  assert.equal(post({...signup, email: 'other@example.com'}).ok, false);
-  clock += 86400001; quota = 20;
-  assert.equal(post({...signup, email: 'other@example.com'}).ok, false);
-  assert.equal(sent.length, 3);
+  properties.NEWSLETTER_EMAIL_RESERVE = '20';
+  quota = 1;
+  for (let i = 0; i < 4; i++) {
+    assert.equal(post(signup).ok, true);
+    clock += 60001;
+  }
+  assert.equal(post({...signup, email: 'other@example.com'}).ok, true);
+  quota = 0;
+  assert.equal(post({...signup, email: 'new@example.com'}).ok, false);
+  assert.equal(sent.length, 5);
 });
 test('uncertain mail outcome retains pending token and prevents immediate resend', () => {
   mailFailure = true;
@@ -206,21 +210,12 @@ test('minimal signup preserves an existing product display name and validates op
   assert.equal(sent.length, 1);
 });
 
-test('public counters use fixed 24-hour windows with explicit boundary bursts', () => {
-  const start = clock;
-  properties.PUBLIC_EMAIL_DAILY_LIMIT = '3';
+test('legacy counters preserve the one-minute mailbox cooldown', () => {
   ctx.reservePublicMail_('newsletter', 'boundary@example.com');
-  clock = start + 86400000 - 60001;
-  ctx.reservePublicMail_('newsletter', 'boundary@example.com');
-  clock += 60000;
-  ctx.reservePublicMail_('newsletter', 'boundary@example.com');
-  assert.throws(() => ctx.reservePublicMail_('newsletter', 'other@example.com'));
-  assert.equal(ctx.publicEmailState_('mail:global').startedAt, start);
+  clock += 59999;
+  assert.throws(() => ctx.reservePublicMail_('newsletter', 'boundary@example.com'), /one minute/);
   clock++;
   ctx.reservePublicMail_('newsletter', 'boundary@example.com');
-  assert.equal(ctx.publicEmailState_('mail:global').startedAt, clock);
-  assert.equal(ctx.publicEmailState_('mail:global').count, 1);
-  assert.throws(() => ctx.reservePublicMail_('newsletter', 'boundary@example.com'));
-  assert.equal(sent.length, 0);
+  assert.equal(ctx.publicEmailState_('mail:global'), null);
 });
 console.log(`${count} public email checks passed. No external calls or real email.`);

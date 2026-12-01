@@ -3,8 +3,8 @@ function openAdminConsole() {
     licenseAdmin_();
     SpreadsheetApp.getUi().showModalDialog(
         HtmlService.createHtmlOutputFromFile("AdminConsoleView")
-            .setWidth(1240)
-            .setHeight(820),
+            .setWidth(1440)
+            .setHeight(900),
         "NexoNest Management",
     );
 }
@@ -89,7 +89,8 @@ function adminSnapshot(productId) {
                 id: String(values[0]), name: String(values[3]), email: String(values[2]),
                 kind: "Webinar", eventId: event.id, eventName: event.name.replace(/^Webinar · /, ""),
                 submittedAt: adminTimestamp_(values[7]), phone: String(values[14]), status: String(values[5]),
-                confirmation: String(values[9]), revision: licenseHash_(JSON.stringify(values)),
+                confirmation: String(values[9]), newsletterOptIn: values[12] === true,
+                revision: licenseHash_(JSON.stringify(values)),
             }))),
             ...courses.flatMap(course => adminRegistrationRows_(course).map(({values}) => ({
                 id: String(values[0]), name: String(values[2]), email: String(values[3]),

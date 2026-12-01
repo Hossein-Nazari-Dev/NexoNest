@@ -90,15 +90,11 @@ Local tests use fake mail and simulate accepted/lost/ambiguous outcomes. Live re
 PublicEmail.gs must be added before deploying Code.gs. Workshop.gs remains an
 additional companion for the workshop route. Preserve the existing URL/owner and
 all tables. PublicEmailState is created lazily; it stores hashed mailbox counters
-and hashed Game Club codes. Defaults: three mail reservations per mailbox/purpose and 30 total public
-reservations (`PUBLIC_EMAIL_DAILY_LIMIT`) in independent fixed 24-hour windows.
-Each window starts at its counter's first reservation (`startedAt`); it is neither
-a sliding window nor a calendar day. Within a mailbox window, reservations are at
-least 60 seconds apart. Expiry resets its count and cooldown, so sends can cluster
-across a boundary; this is intentionally not a strict rolling-day guarantee.
-`NEWSLETTER_EMAIL_RESERVE=20` separately preserves the MailApp remaining quota.
-These application limits do not describe Google's quota reset or network defense.
-This documentation correction does not reset or migrate any counter/history. Unknown sends consume an attempt. No auto resend.
+and hashed Game Club codes. Webinar, newsletter confirmation and Game Club
+mail use the available MailApp quota. Each mailbox and purpose has 60 seconds
+between send attempts, including attempts with an uncertain outcome.
+Older mailbox counters supply the last-attempt timestamp. Campaigns and
+licensing apply their own controls.
 
 NexoBreak clients must implement nexobreak_request_code (email), then
 nexobreak_join (email, displayName, consent=true, code). Codes last ten minutes,

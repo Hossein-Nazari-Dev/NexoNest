@@ -20,30 +20,17 @@ function publicEmailError_(message) {
 }
 
 function reservePublicMail_(purpose, email) {
-  const now = Date.now(), day = 86400000;
-  const props = PropertiesService.getScriptProperties();
-  const reserve = Number(props.getProperty('NEWSLETTER_EMAIL_RESERVE') || '20');
-  const maximum = Number(props.getProperty('PUBLIC_EMAIL_DAILY_LIMIT') || '30');
-  if (!Number.isInteger(reserve) || reserve < 0 || !Number.isInteger(maximum) || maximum < 1)
-    throw new Error('Invalid public mail configuration.');
+  const now = Date.now();
   const mailboxEmail = /@(gmail|googlemail)\.com$/.test(email) ?
     email.split('@')[0].split('+')[0].replace(/\./g, '') + '@gmail.com' : email;
   const key = 'mail:' + purpose + ':' + hash_(mailboxEmail);
-  // Independent fixed 24-hour windows start at each counter's first reservation.
-  // Expiry resets the count and cooldown, permitting a burst across the boundary.
-  const fresh = () => ({ startedAt: now, lastAt: 0, count: 0 });
-  let mailbox = publicEmailState_(key), global = publicEmailState_('mail:global');
-  if (!mailbox || now - mailbox.startedAt >= day) mailbox = fresh();
-  if (!global || now - global.startedAt >= day) global = fresh();
-  if (mailbox.count >= 3 || (mailbox.count && now - mailbox.lastAt < 60000))
-    publicEmailError_('Please wait at least one minute between emails. Up to three requests are allowed per day.');
-  if (global.count >= maximum || MailApp.getRemainingDailyQuota() <= reserve)
+  const mailbox = publicEmailState_(key);
+  if (mailbox && now - mailbox.lastAt < 60000)
+    publicEmailError_('Please wait at least one minute between emails.');
+  if (MailApp.getRemainingDailyQuota() <= 0)
     publicEmailError_('Email requests are temporarily unavailable. Please try later.');
-  // Reserve before sending. An uncertain send consumes capacity; no automatic retry.
-  mailbox.count++; mailbox.lastAt = now;
-  global.count++; global.lastAt = now;
-  publicEmailState_('mail:global', global);
-  publicEmailState_(key, mailbox);
+  // Record the attempt before sending so an uncertain result still has a cooldown.
+  publicEmailState_(key, {lastAt: now});
   SpreadsheetApp.flush();
 }
 

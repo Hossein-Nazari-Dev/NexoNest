@@ -121,7 +121,7 @@
             }
             .shell {
                 display: grid;
-                grid-template-columns: 216px minmax(0, 1fr);
+                grid-template-columns: 168px minmax(0, 1fr);
                 min-height: 100vh;
             }
             aside {
@@ -130,10 +130,10 @@
                 height: 100vh;
                 background: var(--surface);
                 border-right: 1px solid var(--line);
-                padding: 28px 16px;
+                padding: 20px 10px;
                 display: flex;
                 flex-direction: column;
-                gap: 24px;
+                gap: 16px;
             }
             .brand {
                 padding: 0 12px;
@@ -188,7 +188,7 @@
                 justify-content: space-between;
                 align-items: center;
                 gap: 16px;
-                margin-bottom: 28px;
+                margin-bottom: 16px;
             }
             .context {
                 display: flex;
@@ -309,6 +309,25 @@
                 box-shadow: 1px 0 var(--line);
             }
             .registration-table th:first-child, .registration-table tr:hover td:first-child { background: var(--soft); }
+            .registration-table :is(th, td) { padding: 10px 12px; }
+            .registration-table td:nth-child(n + 2) { overflow-wrap: anywhere; }
+            .registration-table .registration-event { max-width: 220px; white-space: normal; }
+            .registration-table td .sub { margin-top: 3px; }
+            .registration-table .row-action { padding: 6px 10px; }
+            #registration-summary { flex-basis: 100%; margin: 0; color: var(--muted); font-size: 12px; }
+            #listing.registration-list :is(.toolbar, .panel-head) {
+                padding: 10px 12px;
+                justify-content: flex-start;
+                gap: 8px 12px;
+                flex-wrap: wrap;
+            }
+            #listing.registration-list .panel-head:has(> :not([hidden])) { display: flex; }
+            #listing.registration-list .panel-head:not(:has(> :not([hidden]))) { display: none; }
+            #listing.registration-list .panel-head label { min-width: 0; }
+            #listing.registration-list #course-label { flex: 1 1 240px; max-width: 480px; }
+            #listing.registration-list .toolbar .count { margin-left: 0; }
+            .registration-page .topbar { justify-content: flex-end; margin-bottom: 8px; }
+            .registration-page .page-heading { margin-bottom: 12px; }
             table {
                 width: 100%;
                 border-collapse: collapse;
@@ -549,7 +568,7 @@
             }
             @media (max-width: 960px) {
                 .shell {
-                    grid-template-columns: 180px minmax(0, 1fr);
+                    grid-template-columns: 148px minmax(0, 1fr);
                 }
                 main {
                     padding: 24px;
@@ -589,7 +608,7 @@
                 }
                 .nav {
                     display: flex;
-                    overflow: auto;
+                    flex-wrap: wrap;
                 }
                 .nav button {
                     white-space: nowrap;
@@ -625,6 +644,11 @@
                 .stat {
                     padding: 16px;
                 }
+                .registration-table .registration-date { display: none; }
+                .registration-table :is(th, td):first-child { min-width: 0; }
+                .registration-page .page-heading { flex-direction: row; flex-wrap: wrap; gap: 8px; }
+                #listing.registration-list .toolbar input { flex: 1 1 180px; min-width: 0; }
+                #listing.registration-list .toolbar select { max-width: 100%; }
             }
         </style>
     </head>
@@ -732,7 +756,7 @@
                             <select id="registration-kind"><option value="">All types</option><option>Newsletter</option><option>Course</option><option>Webinar</option></select>
                         </label>
                         <label id="course-label" hidden
-                            >Course or webinar
+                            >Event
                             <select
                                 id="course"
                                 aria-label="Selected course or webinar"
@@ -750,6 +774,7 @@
                         ><select id="filter">
                             <option value="">All statuses</option></select
                         ><span class="count" id="count"></span>
+                        <p id="registration-summary" hidden></p>
                     </div>
                     <div class="bulk" id="bulk" hidden>
                         <span id="selection"></span>
@@ -991,12 +1016,20 @@
                 $("listing").hidden = page === "overview";
                 const registrations = page === "registrations";
                 const kind = $("registration-kind").value;
+                document.querySelector("main").classList.toggle("registration-page", registrations);
+                $("listing").classList.toggle("registration-list", registrations);
+                $("list-title").hidden = registrations;
+                $("subtitle").hidden = registrations;
+                $("footnote").hidden = registrations && Boolean(data);
+                $("registration-summary").hidden = true;
+                $("search").placeholder = registrations ? "Search name, email or phone" : "Search name, email or reference.";
                 $("product-context").hidden = registrations;
                 $("workspace-stats").hidden = registrations;
                 $("registration-kind-label").hidden = !registrations;
                 $("course-label").hidden = !registrations || !["Course", "Webinar"].includes(kind);
                 $("list-title").textContent = pages[page][0];
                 const webinar = registrations && kind === "Webinar" && $("course").value.startsWith("webinar:");
+                if (registrations && kind === "Webinar") $("title").textContent = "Webinar registrations";
                 const create = {
                     products: "Add product",
                     courses: "New cohort",
@@ -1007,17 +1040,28 @@
                 $("create").disabled = state.loading || !state.data;
                 $("create").textContent = create || "";
                 if (!data || page === "overview") return;
+                const scopedRows = rows();
+                if (webinar) {
+                    const counts = scopedRows.reduce((result, row) => {
+                        if (row.status === "confirmed") result.confirmed++;
+                        if (row.status === "pending") result.pending++;
+                        return result;
+                    }, { confirmed: 0, pending: 0 });
+                    $("registration-summary").textContent =
+                        `${scopedRows.length} total · ${counts.confirmed} confirmed · ${counts.pending} pending`;
+                    $("registration-summary").hidden = false;
+                }
                 if (resetFilter)
                     setFilter([
                         ...new Set(
-                            rows()
+                            scopedRows
                                 .map((row) => row.status || row.state)
                                 .filter(Boolean),
                         ),
                     ]);
                 const query = $("search").value.trim().toLowerCase(),
                     filter = $("filter").value;
-                let list = rows().filter(
+                const list = scopedRows.filter(
                     (row) =>
                         (!filter || (row.status || row.state) === filter) &&
                         Object.values(row).some((value) =>
@@ -1073,13 +1117,15 @@
                         "Linked benefit",
                         "",
                     ],
-                    registrations: ["Participant", ...(kind ? [] : ["Type"]), ...(selectedEvent ? [] : ["Event"]), "Registered", "Status", "", ""],
+                    registrations: ["Participant", ...(kind ? [] : ["Type"]), ...(selectedEvent ? [] : ["Event"]), "Status", "Registered", "Action"],
                     products: ["Product", "Status", "Storage", ""],
                 }[page];
                 const header = el("tr");
                 columns.forEach((label) => {
                     const th = el("th", label);
                     th.scope = "col";
+                    if (registrations && label === "Registered") th.className = "registration-date";
+                    if (registrations && label === "Event") th.className = "registration-event";
                     header.append(th);
                 });
                 $("thead").replaceChildren(header);
@@ -1213,19 +1259,13 @@
                         action("Edit", () => courseDialog(row));
                     }
                     if (registrations) {
-                        cell(row.name || "—", row.email);
-                        cell(row.kind);
-                        cell(row.eventName || "—");
-                        cell(date(row.submittedAt));
+                        const participant = cell(row.name || "Name not set", row.email);
+                        if (row.email) participant.lastElementChild.dir = "ltr";
+                        if (!kind) cell(row.kind);
+                        if (!selectedEvent) cell(row.eventName || "-").className = "registration-event";
                         badge(row.status);
-                        if (row.kind === "Webinar") {
-                            action("Edit", () => webinarRegistrationDialog(row));
-                            action("Delete", () => webinarRegistrationDialog(row, true));
-                        } else {
-                            if (row.kind === "Course") action("Review", () => registrationDialog(row));
-                            else cell("");
-                            cell("");
-                        }
+                        cell(date(row.submittedAt)).className = "registration-date";
+                        action("Details", () => registrationDetails(row));
                     }
                     $("tbody").append(tr);
                 });
@@ -1235,6 +1275,7 @@
                         ? "No matching records. Clear the search or status filter."
                         : "No records yet. This section will show records for the selected product or course.";
                 updateBulk();
+                syncTableWidth();
             }
             function updateBulk() {
                 $("bulk").hidden =
@@ -1662,6 +1703,45 @@
                 } catch (error) {
                     status(error.message, true);
                 }
+            }
+
+            function registrationDetails(row) {
+                showDialog(row.name || "Registration details", row.email, null);
+                const details = el("dl", undefined, "detail-grid");
+                const values = {
+                    Type: row.kind,
+                    Event: row.eventName,
+                    Status: row.status,
+                    Registered: date(row.submittedAt),
+                };
+                if (row.kind === "Webinar") {
+                    values.Phone = row.phone;
+                    values["Confirmation email"] = row.confirmation || "No send recorded";
+                    values["Newsletter opt-in"] = row.newsletterOptIn ? "Yes" : "No";
+                }
+                for (const [label, value] of Object.entries(values)) {
+                    if (!value) continue;
+                    const item = el("div");
+                    item.append(el("dt", label), el("dd", value));
+                    details.append(item);
+                }
+                $("dialog-body").append(details);
+                const actions = el("div", undefined, "action-grid");
+                if (row.kind === "Webinar") {
+                    const edit = el("button", "Edit registration", "primary");
+                    const remove = el("button", "Delete", "danger");
+                    edit.type = remove.type = "button";
+                    edit.onclick = () => webinarRegistrationDialog(row);
+                    remove.onclick = () => webinarRegistrationDialog(row, true);
+                    actions.append(edit, remove);
+                }
+                if (row.kind === "Course") {
+                    const review = el("button", "Review registration", "primary");
+                    review.type = "button";
+                    review.onclick = () => registrationDialog(row);
+                    actions.append(review);
+                }
+                if (actions.childElementCount) $("dialog-body").append(actions);
             }
 
             function webinarRegistrationDialog(row, remove = false) {

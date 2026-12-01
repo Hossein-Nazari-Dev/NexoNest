@@ -270,7 +270,46 @@ are hidden when their filters identify a single value. Owners can edit webinar
 participant name, email, phone and status under the registration lock and revision
 check. Duplicate addresses per webinar are rejected. Changing the address resets
 confirmation and mail state and invalidates the old link without sending mail.
-These changes are local. The Licenses view presents direct grants, redeemed
+Apps Script confirmed version 29 on 2026-11-30 on the existing web app URL.
+The previous active deployment was version 28. The rollout merged the
+registration changes from commit `93f56cf` into the live AdminConsole.gs and
+AdminConsoleView.html. The live console retains its Iranian phone validation and
+label. The deployed view applies the Type and Event filter conditions to both
+headers and row cells so that columns stay aligned. Webinars.gs was outside
+this update.
+
+Live owner verification used Subscribers > NexoNest Admin > Open management
+console. Selecting Introduction to Sustainable Development hid the Event column
+and Edit opened the populated form. The form was cancelled. The filtered table
+fit the dialog, so horizontal overflow was verified in the all-registrations view.
+The top scrollbar moved the table while the participant column stayed fixed.
+No registration was saved or deleted and no email was sent during verification.
+
+### Registration console layout - 2026-11-30
+
+Apps Script confirmed version 31 on the existing web app URL, replacing
+version 30. The rollout updated only AdminConsole.gs and AdminConsoleView.html.
+The sheet dialog requests 1440 × 900 pixels and Google Sheets constrains the
+available size. The narrower desktop navigation gives the list more room.
+At 680 pixels and below the navigation wraps above the list and the date moves
+out of the table into Details. A selected webinar shows event totals and
+hides repeated event/type columns. The filtered record count is separate.
+
+Details shows the registration time and status for each row. Webinar Details
+also shows the phone, recorded mail state and stored newsletter opt-in. The
+opt-in field reports the choice made at registration. The webinar editor and
+delete confirmation are available from Details. Course records retain Review
+and newsletter records remain read-only. The owner check and existing mutation
+contracts apply. The deployed server retains its Iranian phone rule.
+
+Synthetic browser checks exercised the selected webinar layout at 360, 480,
+680, 1024 and 1440 pixels, along with phone search, status filtering,
+registration details and editor entry. In the live Sheets dialog, Google
+provided a 1024 × 576 viewport. The selected webinar table fit in 775 pixels
+without horizontal overflow. Details and the prefilled Edit form opened
+successfully. Verification made no record changes and sent no email.
+
+The Licenses view presents direct grants, redeemed
 vouchers and account trials with source and access dates. Voucher Generator
 creates and copies codes and lists unredeemed vouchers for the selected product.
 The existing Accounts and Courses screens retain their maintenance actions.
@@ -1919,21 +1958,20 @@ the original consent, demographics, token and seven-day expiry. Expired or cance
 requests renew the existing row with a new consent ID/token rather than deleting it.
 Formula-like user text is escaped before writing newsletter/user/profile cells.
 
-PublicEmail.gs owns public email controls in the separate PublicEmailState sheet
-(Key/JSON). Under the common script lock it reserves capacity before sending:
-three requests per mailbox/purpose (Gmail dot/plus aliases share limits), one-minute
-spacing within the window, and a shared public cap of 30
-(`PUBLIC_EMAIL_DAILY_LIMIT`) in independent fixed 24-hour windows beginning at each
-counter's `startedAt`. Expiry resets count and cooldown, permitting a boundary
-burst. There is no strict rolling-day guarantee or independent requirement for
-one; existing state/history is retained. A MailApp remaining-quota reserve of 20
-(`NEWSLETTER_EMAIL_RESERVE`) is separate from these application counters and
-Google's quota/reset policy. Failed or uncertain sends consume
-an attempt; they are never automatically resent. The cap covers newsletter
-confirmation and Game Club verification, not licensing OTP or workshop mail.
-It bounds mail/storage abuse but does not replace edge rate limiting or CAPTCHA.
-PublicEmailState contains mailbox hashes, fixed-window counters and hashed code state;
-restrict spreadsheet access and include it in operational backups.
+PublicEmail.gs owns email admission for webinar registration, newsletter
+confirmation and Game Club verification. Under the common script lock it checks
+the actual MailApp quota and records a one-minute cooldown per mailbox and
+purpose. Gmail dot and plus aliases share the cooldown. The source update
+removes the shared daily cap, the per-mailbox daily cap and the quota reserve
+from these flows to accommodate event registration peaks. Old counters need
+no migration and are read only for their last-attempt timestamp where applicable.
+At zero Google quota the request fails before sending. Uncertain sends retain
+the cooldown. Campaign delivery and licensing have separate controls.
+PublicEmailState stores hashed mailbox keys and Game Club verification state.
+Google confirmed version 30 on 2026-11-30 at 6:33 PM (deployment UI time)
+on the existing web app URL, replacing version 29. Only reservePublicMail_
+in the live PublicEmail.gs was edited. Editor readback matched the patch.
+Local mock checks passed. No live registration or test email was submitted.
 
 Game Club now requires mailbox verification for every join/restore. The client
 first calls action=nexobreak_request_code with email, then nexobreak_join with
@@ -2543,9 +2581,9 @@ Automatic realtime prose maintenance is not guaranteed by a Markdown file.
 <!-- generated-reference:start -->
 ### Source snapshot
 
-SHA-256 of 299 application/configuration/integration/tool/asset files:
+SHA-256 of 300 application/configuration/integration/tool/asset files:
 
-`1b0f588b6c9ef2b58cde128370d8be556b2fe040470455b41c5394e0589921cd`
+`cbc235660f848c62569f37a668a5b64cd1af211cf0d8d279ba283d31d92b2a16`
 
 Includes current working-tree bytes, including local backend changes and media.
 Excludes this guide, root README/AGENTS, hidden internals and scratch directories.
@@ -3229,8 +3267,8 @@ All non-hidden, non-scratch repository files are listed. Inventory inclusion doe
 | [files/Portfolio_Academic.pdf](files/Portfolio_Academic.pdf) | 131441 |
 | [index.html](index.html) | 3666 |
 | [integrations/google-apps-script/ADMIN.md](integrations/google-apps-script/ADMIN.md) | 8751 |
-| [integrations/google-apps-script/AdminConsole.gs](integrations/google-apps-script/AdminConsole.gs) | 27451 |
-| [integrations/google-apps-script/AdminConsoleView.html](integrations/google-apps-script/AdminConsoleView.html) | 76691 |
+| [integrations/google-apps-script/AdminConsole.gs](integrations/google-apps-script/AdminConsole.gs) | 27507 |
+| [integrations/google-apps-script/AdminConsoleView.html](integrations/google-apps-script/AdminConsoleView.html) | 81800 |
 | [integrations/google-apps-script/Code.gs](integrations/google-apps-script/Code.gs) | 23085 |
 | [integrations/google-apps-script/GameClubEmail.gs](integrations/google-apps-script/GameClubEmail.gs) | 29481 |
 | [integrations/google-apps-script/LICENSE_GATEWAY.md](integrations/google-apps-script/LICENSE_GATEWAY.md) | 8619 |
@@ -3241,10 +3279,10 @@ All non-hidden, non-scratch repository files are listed. Inventory inclusion doe
 | [integrations/google-apps-script/LicensingProducts.gs](integrations/google-apps-script/LicensingProducts.gs) | 5373 |
 | [integrations/google-apps-script/LicensingProfile.gs](integrations/google-apps-script/LicensingProfile.gs) | 2384 |
 | [integrations/google-apps-script/LicensingSheet.gs](integrations/google-apps-script/LicensingSheet.gs) | 9364 |
-| [integrations/google-apps-script/MODULES.md](integrations/google-apps-script/MODULES.md) | 11057 |
+| [integrations/google-apps-script/MODULES.md](integrations/google-apps-script/MODULES.md) | 10587 |
 | [integrations/google-apps-script/NewsletterDelivery.gs](integrations/google-apps-script/NewsletterDelivery.gs) | 2283 |
-| [integrations/google-apps-script/PublicEmail.gs](integrations/google-apps-script/PublicEmail.gs) | 6501 |
-| [integrations/google-apps-script/README.md](integrations/google-apps-script/README.md) | 15239 |
+| [integrations/google-apps-script/PublicEmail.gs](integrations/google-apps-script/PublicEmail.gs) | 5482 |
+| [integrations/google-apps-script/README.md](integrations/google-apps-script/README.md) | 14769 |
 | [integrations/google-apps-script/Webinars.gs](integrations/google-apps-script/Webinars.gs) | 15368 |
 | [integrations/google-apps-script/Workshop-README.md](integrations/google-apps-script/Workshop-README.md) | 9123 |
 | [integrations/google-apps-script/Workshop.gs](integrations/google-apps-script/Workshop.gs) | 15955 |
@@ -3305,7 +3343,7 @@ All non-hidden, non-scratch repository files are listed. Inventory inclusion doe
 | [scripts/test-project-grid-browser.cjs](scripts/test-project-grid-browser.cjs) | 7771 |
 | [scripts/test-project-video-browser.cjs](scripts/test-project-video-browser.cjs) | 4513 |
 | [scripts/test-project-video.cjs](scripts/test-project-video.cjs) | 3409 |
-| [scripts/test-public-email.cjs](scripts/test-public-email.cjs) | 13085 |
+| [scripts/test-public-email.cjs](scripts/test-public-email.cjs) | 12607 |
 | [scripts/test-seo-browser.cjs](scripts/test-seo-browser.cjs) | 6608 |
 | [scripts/test-webinar.cjs](scripts/test-webinar.cjs) | 12266 |
 | [scripts/test-workshop-browser.cjs](scripts/test-workshop-browser.cjs) | 6283 |
@@ -3313,6 +3351,7 @@ All non-hidden, non-scratch repository files are listed. Inventory inclusion doe
 | [scripts/update-project-guide.cjs](scripts/update-project-guide.cjs) | 8140 |
 | [scripts/update-seo.cjs](scripts/update-seo.cjs) | 9078 |
 | [sitemap.xml](sitemap.xml) | 2210 |
+| [work/nexonest-admin-wireframe.html](work/nexonest-admin-wireframe.html) | 4990 |
 
 Root handoff files excluded from the fingerprint: [README.md](README.md), [AGENTS.md](AGENTS.md), [PROJECT_GUIDE.md](PROJECT_GUIDE.md).
 <!-- generated-reference:end -->

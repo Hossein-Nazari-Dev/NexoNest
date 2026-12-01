@@ -1,0 +1,96 @@
+<style>
+#nx-frame {display:grid;gap:12px}
+#nx-frame .nx-layout {display:grid;grid-template-columns:128px minmax(0,1fr);gap:18px}
+#nx-frame .nx-side,#nx-frame .nx-main {display:grid;align-content:start;gap:10px}
+#nx-frame .nx-flex {justify-content:space-between}
+#nx-frame .nx-contact {display:block;overflow-wrap:anywhere}
+#nx-frame dl {display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 12px;margin:0}
+#nx-frame dd {margin:0;overflow-wrap:anywhere}
+@media(max-width:650px) {
+  #nx-frame .nx-layout {grid-template-columns:minmax(0,1fr)}
+  #nx-frame .nx-side {display:flex;flex-wrap:wrap}
+  #nx-frame .nx-date {display:none}
+}
+</style>
+<section id="nx-frame" aria-label="NexoNest management wireframe">
+  <p class="text-small text-muted">NexoNest Management · Sample data</p>
+  <hr>
+  <div class="nx-layout">
+    <aside class="nx-side" aria-label="Proposed navigation">
+      <span>Overview</span><strong>Registrations</strong><span>Accounts</span><span>Licenses</span><span>Vouchers</span><span>Courses</span><span>Products</span>
+    </aside>
+    <section class="nx-main">
+      <div class="viz-row nx-flex"><h2>Webinar registrations</h2><button class="btn btn-primary" disabled>Add registration</button></div>
+      <label class="form-label">Event
+        <select class="form-select" disabled><option>Introduction to Sustainable Development</option></select>
+      </label>
+      <div class="viz-controls">
+        <label class="form-label">Search <input class="form-control" id="nx-search" type="search" placeholder="Name, email or phone"></label>
+        <label class="form-label">Status <select id="nx-status" class="form-select"><option value="">All statuses</option><option>Confirmed</option><option>Pending</option></select></label>
+      </div>
+      <p class="text-small text-muted" id="nx-count" aria-live="polite"></p>
+      <table class="table table-sm">
+        <thead><tr><th scope="col">Participant</th><th scope="col">Status</th><th scope="col" class="nx-date">Registered</th><th scope="col">Action</th></tr></thead>
+        <tbody id="nx-rows"></tbody>
+      </table>
+      <section id="nx-detail" class="card" aria-label="Registration details" hidden>
+        <div class="viz-row nx-flex"><h3 id="nx-name"></h3><button class="btn btn-ghost" id="nx-close">Close</button></div>
+        <dl><dt>Email</dt><dd id="nx-email"></dd><dt>Phone</dt><dd id="nx-phone"></dd><dt>Registered</dt><dd id="nx-date"></dd><dt>Status</dt><dd id="nx-state"></dd><dt>Confirmation email</dt><dd>Sent</dd><dt>Newsletter opt-in</dt><dd>No</dd></dl>
+        <div class="viz-row"><button class="btn" disabled>Edit registration</button><button class="btn btn-ghost" disabled>Delete</button></div>
+      </section>
+    </section>
+  </div>
+</section>
+<script>
+(() => {
+  const root = document.getElementById('nx-frame');
+  const get = name => root.querySelector('#nx-' + name);
+  const records = [
+    ['نگار نمونه','negar@example.com','09120000001','Confirmed','30 Nov · 18:10'],
+    ['آرش نمونه','arash@example.com','09120000002','Pending','30 Nov · 17:42'],
+    ['مینا نمونه','mina@example.com','09120000003','Confirmed','30 Nov · 16:55']
+  ];
+  let opener;
+  function draw() {
+    const query = get('search').value.trim().toLowerCase();
+    const status = get('status').value;
+    const matches = records.filter(row => (!status || row[3] === status) && row.slice(0,3).some(value => value.toLowerCase().includes(query)));
+    get('count').textContent = matches.length + ' of 3 shown · 2 confirmed · 1 pending';
+    get('rows').replaceChildren();
+    get('detail').hidden = true;
+    for (const [name,email,phone,state,date] of matches) {
+      const row = get('rows').insertRow();
+      const participant = row.insertCell();
+      participant.append(name);
+      const secondary = document.createElement('span');
+      secondary.className = 'nx-contact text-small text-muted';
+      secondary.textContent = email;
+      participant.append(secondary);
+      row.insertCell().textContent = state;
+      const submitted = row.insertCell();
+      submitted.className = 'nx-date';
+      submitted.textContent = date;
+      const details = document.createElement('button');
+      details.className = 'btn';
+      details.textContent = 'Details';
+      details.setAttribute('aria-label', 'Details for ' + name);
+      details.onclick = () => {
+        for (const [field,value] of Object.entries({name,email,phone,state,date})) get(field).textContent = value;
+        get('detail').hidden = false;
+        opener = details;
+        get('close').focus();
+      };
+      row.insertCell().append(details);
+    }
+    if (!matches.length) {
+      const empty = get('rows').insertRow().insertCell();
+      empty.colSpan = 4;
+      empty.textContent = 'No matching registrations';
+    }
+  }
+  get('close').onclick = () => {get('detail').hidden = true; opener?.focus();};
+  get('search').oninput = draw;
+  get('status').onchange = draw;
+  draw();
+})();
+</script>
