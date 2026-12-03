@@ -7,25 +7,24 @@ const root=path.resolve(__dirname, '..');
 // Editorial expectations are independent fixtures: deriving these from the
 // catalogue would let missing products and incorrect memberships pass silently.
 const expectedProjects = [
- 'p_climora','p_archicast_season_01','p_computational_thinking_workshop_1',
+ 'p_nexopider','p_climora','p_archicast_season_01','p_computational_thinking_workshop_1',
  'p_nexosolve','p_nexorhino','p_design_suite','p_nexobreak','p_octomass',
  'p_octoland','p_octocity','p_curvadapt','p_reframing_genericity','p_geofactory',
  'p_printerra','p_alignment','p_tectotrack','p_abm_bootcamp',
- 'p_sustainable_development','p_code_junkyard','p_code_junkyard_session_00'
+ 'p_webinar_sustainable_development','p_sustainable_development','p_code_junkyard','p_code_junkyard_session_00'
 ];
 const expectedProducts = [
- 'p_climora','p_nexosolve','p_nexorhino','p_design_suite','p_nexobreak',
+ 'p_nexopider','p_climora','p_nexosolve','p_nexorhino','p_design_suite','p_nexobreak',
  'p_octomass','p_octoland','p_octocity','p_curvadapt','p_geofactory','p_tectotrack'
 ];
 const productGroups = {
- 'grasshopper-plugins': ['p_nexosolve','p_octomass','p_octoland','p_octocity','p_curvadapt'],
+ 'grasshopper-plugins': ['p_nexopider','p_nexosolve','p_octomass','p_octoland','p_octocity','p_curvadapt'],
  'rhino-plugins': ['p_nexobreak','p_curvadapt'],
  'data-analytics': ['p_climora','p_octoland','p_octocity','p_tectotrack'],
  'windows-apps': ['p_climora','p_nexosolve'],
  'developer-tools': ['p_nexorhino','p_design_suite']
 };
 const catalog = JSON.parse(fs.readFileSync(path.join(root,'data/projects-brief.json'),'utf8'));
-assert.equal(catalog.projects.length,20);
 assert.deepEqual(catalog.projects.map(item=>item.id).sort(),[...expectedProjects].sort());
 assert.deepEqual(catalog.projects.filter(item=>item.categories.includes('products')).map(item=>item.id).sort(),[...expectedProducts].sort());
 for(const [group,ids] of Object.entries(productGroups)) {
@@ -39,7 +38,7 @@ assert.match(climanest.excerpt,/75 design responses/);
 const out=path.join(root, 'tmp', 'podcast-check');
 fs.mkdirSync(out, {recursive:true});
 const server=http.createServer((req,res)=>{
- const name=decodeURIComponent(new URL(req.url,'http://localhost').pathname);
+ const name=decodeURIComponent(new URL(req.url,'http://localhost').pathname).replace(/\/$/,'/index.html');
  const file=path.resolve(root,'.'+name);
  if(!file.startsWith(root+path.sep)||!fs.existsSync(file)||!fs.statSync(file).isFile()){res.writeHead(404).end();return;}
  const total=fs.statSync(file).size;
@@ -95,6 +94,16 @@ assert.match(await page.locator('#popup-excerpt').innerText(),/No public install
 await page.locator('#popup-close').click();
 await page.waitForFunction(()=>getComputedStyle(document.querySelector('#popup-overlay')).opacity==='0');
 await page.screenshot({path:path.join(out,`product-groups-${width}.png`),fullPage:true});
+await page.locator('[data-category="events"]').click();
+await page.locator('[data-subcategory="webinar"]').click();
+assert.deepEqual(await page.locator('.project-icon.active').evaluateAll(els=>els.map(el=>el.dataset.id)), ['p_webinar_sustainable_development']);
+await page.locator('[data-id="p_webinar_sustainable_development"]').click();
+assert.equal(await page.locator('#popup-title').innerText(),'Introduction to Sustainable Development');
+await Promise.all([
+ page.waitForURL('**/events/sustainable-development/'),
+ page.locator('#popup-button').click()
+]);
+assert.equal(await page.locator('h1').innerText(),'Introduction to Sustainable Development');
 console.log(width,result);
 }
 }finally{await browser.close();server.close()}})().catch(e=>{console.error(e);server.close();process.exitCode=1});

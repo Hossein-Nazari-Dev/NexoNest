@@ -22,6 +22,7 @@
       { "id": "windows-apps", "parent": "products", "label": "Windows Apps" },
       { "id": "developer-tools", "parent": "products", "label": "Developer Tools" },
       { "id": "course", "parent": "events", "label": "Course" },
+      { "id": "webinar", "parent": "events", "label": "Webinars" },
       { "id": "workshop", "parent": "events", "label": "Workshops" },
       { "id": "bootcamp", "parent": "events", "label": "Bootcamps" }
     ],
@@ -275,6 +276,16 @@
         "categories": ["events"],
         "subcategories": ["bootcamp"],
         "image": "assets/icons/abm-bootcamp.svg"
+      },
+      {
+        "id": "p_webinar_sustainable_development",
+        "title": "Introduction to Sustainable Development",
+        "excerpt": "Webinar 01 in the Sustainable Design series. Explore the topics, discussion questions, and further reading on sustainability in the built environment.",
+        "url": "events/sustainable-development/",
+        "icon": "assets/webinars/sustainable-development/webinar-01-cover-transparent.svg",
+        "categories": ["events", "education"],
+        "subcategories": ["webinar", "sustain"],
+        "image": "assets/webinars/sustainable-development/webinar-01-cover-art.png"
       },
       {
         "id": "p_sustainable_development",

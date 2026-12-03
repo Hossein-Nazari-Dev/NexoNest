@@ -69,7 +69,8 @@ const server = http.createServer((req, res) => {
     }
     const observations = [];
     await plain.goto(`${base}/nexonest.html`);
-    assert.equal(await plain.locator('#project-directory a').count(), 20);
+    assert.equal(await plain.locator('#project-directory a').count(), 22);
+    assert.equal(await plain.locator('#project-directory a[href="events/sustainable-development/"]').textContent(), 'Introduction to Sustainable Development');
     assert.equal(await plain.locator('#project-directory a[href="projects-pages/climanest.html"]').textContent(), 'ClimaNest');
     for (const width of [1440,820,390,320]) {
       await page.setViewportSize({width,height:900});

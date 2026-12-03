@@ -79,6 +79,10 @@ function generate() {
       lines.push(`| ${cell(project.id)} | Standalone podcast season | ${link(project.url)} | ${cell(project.categories.join(', '))} / ${cell(project.subcategories.join(', '))} |`);
       continue;
     }
+    if (project.url === 'events/sustainable-development/') {
+      lines.push(`| ${cell(project.id)} | Standalone webinar archive | ${link(project.url + 'index.html')} | ${cell(project.categories.join(', '))} / ${cell(project.subcategories.join(', '))} |`);
+      continue;
+    }
     const id = read(project.url).match(/data-project="([^"]+)"/)?.[1];
     if (!context.pages[id]) throw new Error(`No editorial record for ${project.url}`);
     lines.push(`| ${cell(project.id)} | ${cell(id)} | ${link(project.url)} | ${cell(project.categories.join(', '))} / ${cell(project.subcategories.join(', '))} |`);
