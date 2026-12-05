@@ -79,6 +79,8 @@ reading material. The archive uses a separate URL so the session has a permanent
 reading and reference page when the featured event changes.
 The archive hero offers a direct download of the
 [Persian summary PDF](assets/webinars/sustainable-development/webinar-01-summary-fa.pdf).
+The download and content links share one wrapping button group, with equal
+widths when side by side and a compact gap when stacked.
 The five-page PDF summarizes only Webinar 01. It groups the 11 topics and
 discussion questions, includes the opening artwork and Möbius figure, and
 links each topic to one selected reading. The PDF points to the archive for the
@@ -2681,7 +2683,7 @@ Automatic realtime prose maintenance is not guaranteed by a Markdown file.
 
 SHA-256 of 307 application/configuration/integration/tool/asset files:
 
-`649392578ab12a29a0b6b2921e72e0db7824a155e328c0011b6d39fd3e847a32`
+`140b2e284a88371f5e5ad99518cb9b3dd153ca5b5da49a8cebf4b1e03007a703`
 
 Includes current working-tree bytes, including local backend changes and media.
 Excludes this guide, root README/AGENTS, hidden internals and scratch directories.
@@ -3361,7 +3363,7 @@ All non-hidden, non-scratch repository files are listed. Inventory inclusion doe
 | [css/project.css](css/project.css) | 52961 |
 | [css/tokens.css](css/tokens.css) | 2693 |
 | [css/ux.css](css/ux.css) | 1930 |
-| [css/webinar-archive.css](css/webinar-archive.css) | 6047 |
+| [css/webinar-archive.css](css/webinar-archive.css) | 6256 |
 | [css/workshop.css](css/workshop.css) | 11555 |
 | [curvadapt-wiki.html](curvadapt-wiki.html) | 33334 |
 | [data/projects-brief.json](data/projects-brief.json) | 15499 |
