@@ -19,6 +19,9 @@ status: maintained
 
 [The Events page](events/index.html) owns the Persian registration page for
 Webinar 02, The Role of the Architect in the Sustainable Design Process.
+The Upcoming Event shortcut in [the NexoNest header](nexonest.html) links to
+this stable route. Future featured events are updated on the Events page and
+in the registration backend without changing the header link.
 It shows Thursday, 19 Azar 1405 (December 10, 2026), 17:00–18:00 Tehran time.
 It restores the previous two-column registration layout in [events.css](css/events.css)
 with the [Webinar 02 poster illustration](assets/webinars/architect-sustainable-design/design-process.jpg)
@@ -43,9 +46,13 @@ and email, and sends a confirmation link with the new event title and artwork.
 New public submissions require the featured ID and an upcoming catalogue status.
 Previously issued confirmation tokens still look up their original event and
 registration; existing rows are retained. The mail retry and failure states
-follow the existing registration flow. Publish the compatible Apps Script
-version before enabling the website form on the live site. This change has
-local mock verification only.
+follow the existing registration flow. On December 5, 2026, Apps Script
+published version 32 on the existing deployment URL under the existing owner
+and access settings. Version 31 is the rollback target. The public Events page
+showed Webinar 02, the live service returned its event ID with upcoming status,
+and the live confirmation route rejected an invalid token. Local mocks cover
+mail and valid tokens. Live delivery and valid-token confirmation are pending
+a test registration.
 
 ## Webinar 01 archive - 2026-12-03
 
@@ -75,7 +82,7 @@ availability depends on the source sites. The archive has no enrollment form,
 recording, or service calls.
 
 [The NexoNest homepage](nexonest.html) links directly to the archive through
-its Webinar 01 shortcut and its generated fallback directory. The interactive
+its generated fallback directory. The interactive
 grid reads the separate webinar record from [the catalogue](data/projects-brief.json)
 and uses the standard project brief and Open project action. The item appears
 under Events / Webinars and Education / Sustainability. Its artwork and route
@@ -2657,7 +2664,7 @@ Automatic realtime prose maintenance is not guaranteed by a Markdown file.
 
 SHA-256 of 306 application/configuration/integration/tool/asset files:
 
-`814c9caf63b16b08d38865d77a33b179ca06c1c4681c7d8a19d962e1c33159a0`
+`e37af41c04c75a0c93edb3ea36f456afebcd3e68ac5350ac7f49ade2996b5691`
 
 Includes current working-tree bytes, including local backend changes and media.
 Excludes this guide, root README/AGENTS, hidden internals and scratch directories.
@@ -3388,7 +3395,7 @@ All non-hidden, non-scratch repository files are listed. Inventory inclusion doe
 | [js/workshop.js](js/workshop.js) | 7329 |
 | [licenses/nexorhino.html](licenses/nexorhino.html) | 5564 |
 | [newsletter.html](newsletter.html) | 13235 |
-| [nexonest.html](nexonest.html) | 9968 |
+| [nexonest.html](nexonest.html) | 9948 |
 | [nexorhino/geometry.html](nexorhino/geometry.html) | 3384755 |
 | [nexosolve-wiki.html](nexosolve-wiki.html) | 16779 |
 | [portfolio.html](portfolio.html) | 39246 |
