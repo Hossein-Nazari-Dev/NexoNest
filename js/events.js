@@ -59,7 +59,7 @@
     }
     const fields=new FormData(form);
     const data={eventId,consentVersion:'webinar-prereg-v1',fullName:String(fields.get('fullName')||'').trim(),email:String(fields.get('email')||'').trim(),consent:fields.get('consent')==='on',phone:String(fields.get('phone')||'').trim(),educationLevel:String(fields.get('educationLevel')||''),occupation:String(fields.get('occupation')||''),sustainabilityFamiliarity:String(fields.get('sustainabilityFamiliarity')||''),newsletterConsent:fields.get('newsletterConsent')==='on',website:String(fields.get('website')||'')};
-    button.disabled=true;status.dataset.state='pending';status.textContent='در حال ثبت درخواست…';
+    button.disabled=true;status.dataset.state='pending';status.textContent='در حال ثبت‌نام…';
     const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),30000);
     try{
       const response=await fetch(endpoint,{method:'POST',mode:'cors',credentials:'omit',signal:controller.signal,headers:{'Content-Type':'application/x-www-form-urlencoded;charset=UTF-8'},body:new URLSearchParams({service:'webinar',payload:JSON.stringify(data)})});
@@ -68,7 +68,7 @@
       if(result.ok!==true){status.dataset.state='error';status.textContent=result.error||'درخواست ثبت نشد؛ کمی بعد دوباره تلاش کنید.';return;}
       if(!['pending-confirmation','already-confirmed'].includes(result.status))throw new Error('unconfirmed');
       status.dataset.state='success';
-      status.textContent=result.status==='already-confirmed'?'ثبت‌نام این ایمیل قبلاً تأیید شده است. لینک ورود به وبینار به همین ایمیل ارسال می‌شود.':['unknown','sending'].includes(result.mailState)?'درخواست ذخیره شد، اما ارسال ایمیل قطعی نیست. صندوق ورودی و Spam را بررسی کنید؛ اگر ایمیلی نرسید با ما تماس بگیرید.':'درخواست ثبت‌نام دریافت شد. ایمیل تأیید را باز کنید و روی لینک تأیید بزنید. اگر ایمیل را نمی‌بینید، پوشهٔ هرزنامه (Spam) را هم بررسی کنید.';
+      status.textContent=result.status==='already-confirmed'?'ثبت‌نام این ایمیل قبلاً تأیید شده است. لینک ورود به وبینار به همین ایمیل ارسال می‌شود.':['unknown','sending'].includes(result.mailState)?'درخواست ذخیره شد، اما ارسال ایمیل قطعی نیست. صندوق ورودی و Spam را بررسی کنید؛ اگر ایمیلی نرسید با ما تماس بگیرید.':'برای تکمیل ثبت‌نام، ایمیل تأیید را باز کنید و روی لینک تأیید بزنید. اگر ایمیل را نمی‌بینید، پوشهٔ هرزنامه (Spam) را هم بررسی کنید.';
       if(data.newsletterConsent){
         const newsletterController=new AbortController(),newsletterTimer=setTimeout(()=>newsletterController.abort(),30000);
         try{

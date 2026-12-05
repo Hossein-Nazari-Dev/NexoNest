@@ -51,22 +51,29 @@ h1 { letter-spacing: normal; font-size: clamp(36px, 5vw, 64px); line-height: 1.2
 main > .event-art {
   position: absolute;
   z-index: -1;
-  left: 50%;
-  top: clamp(60px, 10vw, 120px);
-  width: min(100%, 810px);
-  transform: translateX(-50%);
+  inset-block-start: clamp(80px, 10vw, 140px);
+  inset-inline-start: 0;
+  grid-column-start: 2;
+  width: min(72vw, 760px);
   max-width: none;
-  aspect-ratio: 1024 / 750;
+  aspect-ratio: 1;
   margin: 0;
+  transform: translateX(50%);
+  border-radius: 50%;
+  background: url("../assets/webinars/architect-sustainable-design/design-process.jpg") center / cover no-repeat;
+  opacity: .34;
+  mask-image: radial-gradient(circle closest-side, #000 78%, transparent 100%);
   pointer-events: none;
-  opacity: .23;
-  filter: contrast(1.16) saturate(.8);
-  background: url("../assets/webinars/sustainable-development/webinar-poster.jpg") center 65% / 100% auto no-repeat;
-  mask-image: radial-gradient(ellipse closest-side, #000 68%, transparent);
 }
 @media (max-width: 850px) {
-  main > .event-art { opacity: .17; top: 96px; }
+  main > .event-art {
+    grid-column-start: auto;
+    inset-inline-start: 50%;
+    width: min(100%, 620px);
+    opacity: .20;
+  }
 }
+footer[dir="rtl"] { direction: rtl; letter-spacing: normal; font-size: 15px; }
 .registration {
   position: static;
   padding: clamp(18px, 3.5vw, 38px);
@@ -107,15 +114,25 @@ form .field-error {
 form .field-error:empty { margin: 0; padding: 0; border: 0; }
 form input[aria-invalid="true"]:not([type=checkbox]) { border-color: #b56e53; }
 
-.event-scope section + section { margin-block-start: 20px; }
+.event-scope {
+  display: grid;
+  gap: clamp(30px, 4vw, 48px);
+  margin-block-start: clamp(28px, 4vw, 44px);
+}
 .event-scope h2 {
-  margin: 0 0 6px;
+  margin: 0 0 12px;
   color: var(--ink);
   font-size: 20px;
 }
 .event-scope p, .event-scope ul { margin: 0; }
 .event-scope ul { padding-inline-start: 22px; }
 .event-scope li::marker { color: var(--green); }
+.agenda li + li { margin-block-start: 24px; }
+.agenda h3 {
+  margin: 0 0 8px;
+  color: var(--ink);
+  font-size: 17px;
+}
 
 .telegram-support {
   position: fixed;

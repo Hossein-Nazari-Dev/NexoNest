@@ -35,14 +35,6 @@ h1, h2 { font-weight: 700; line-height: 1.15; }
 h1 { max-width: 17ch; font-size: clamp(2rem, 4.65vw, 4.15rem); }
 h2 { font-size: clamp(1.55rem, 3vw, 2.4rem); margin-block-end: 1.1rem; }
 h3 { font-size: 1.1rem; margin-block-end: .4rem; }
-.events-closed { font-family: Vazirmatn, sans-serif; }
-.events-closed .brand { font-family: "JetBrains Mono", monospace; }
-.events-closed h1 {
-  max-width: 24rem;
-  font-size: clamp(2rem, 4vw, 3.35rem);
-  line-height: 1.45;
-  margin-block-end: 1rem;
-}
 p + p { margin-block-start: .9rem; }
 img { display: block; max-width: 100%; height: auto; }
 a { color: var(--accent); text-underline-offset: .2em; }

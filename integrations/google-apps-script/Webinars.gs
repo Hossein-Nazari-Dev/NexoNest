@@ -1,5 +1,5 @@
 // Event-only double opt-in. Never adds newsletter consent, products or licenses.
-const WEBINAR_EVENT_ID = 'sustainable-development-introduction';
+const WEBINAR_EVENT_ID = 'architect-sustainable-design';
 const WEBINAR_CONSENT_VERSION = 'webinar-prereg-v1';
 const WEBINAR_HEADERS = ['RegistrationId','EventId','Email','FullName','ConsentVersion','Status','Token','SubmittedAt','ConfirmedAt','MailState','Occupation','SustainabilityFamiliarity','NewsletterOptIn','NewsletterRequestedAt','Phone','EducationLevel'];
 
@@ -9,7 +9,9 @@ function webinarEvent_(id) {
   const headers = ['EventId','TitleFa','TitleEn','SubtitleFa','Presenter','Status','PageUrl','ConsentVersion','UpdatedAt'];
   if (!table) { table=book.insertSheet('WebinarEvents'); table.appendRow(headers); table.setFrozenRows(1); }
   if (table.getRange(1,1,1,headers.length).getValues()[0].join('|') !== headers.join('|')) throw new Error('Unexpected event schema.');
-  if (!findRow_(table,1,WEBINAR_EVENT_ID)) table.appendRow([WEBINAR_EVENT_ID,'درآمدی بر توسعهٔ پایدار','Introduction to Sustainable Development','در محیط ساخته‌شده','Hossein Nazari','upcoming','https://nexonest.com/events/?event='+WEBINAR_EVENT_ID,WEBINAR_CONSENT_VERSION,new Date()]);
+  if (id === WEBINAR_EVENT_ID && !findRow_(table,1,id)) {
+    table.appendRow([id,'جایگاه معمار در فرایند طراحی پایدار','The Role of the Architect in the Sustainable Design Process','وبینار دوم مجموعهٔ پایداری در محیط ساخته‌شده','','upcoming','https://nexonest.com/events/?event='+id,WEBINAR_CONSENT_VERSION,new Date()]);
+  }
   const row=findRow_(table,1,id);
   if (!row) return null;
   const v=table.getRange(row,1,1,headers.length).getValues()[0];
@@ -50,7 +52,7 @@ function webinarPost_(event) {
     if (!data || typeof data !== 'object' || Array.isArray(data)) throw new Error('Invalid request.');
     if (data.website) return json_({ok:true,status:'pending-confirmation'});
     if (typeof data.eventId !== 'string' || !/^[a-z0-9-]{1,80}$/.test(data.eventId)) throw new Error('Invalid event.');
-    const webinar=webinarEvent_(data.eventId);
+    const webinar=data.eventId === WEBINAR_EVENT_ID ? webinarEvent_(data.eventId) : null;
     if (!webinar || webinar.status !== 'upcoming' || data.consentVersion !== webinar.consentVersion || data.consent !== true) throw new Error('Invalid event or consent.');
     const address = typeof data.email === 'string' ? data.email.trim() : '';
     if (address.length > 254 || address.indexOf('@') > 64 || !/^[A-Za-z0-9!#$%&'*+=?^_~\/\x60\x7b\x7c\x7d\-]+(?:\.[A-Za-z0-9!#$%&'*+=?^_~\/\x60\x7b\x7c\x7d\-]+)*@[A-Za-z0-9](?:[A-Za-z0-9\-]{0,61}[A-Za-z0-9])?(?:\.[A-Za-z0-9](?:[A-Za-z0-9\-]{0,61}[A-Za-z0-9])?)*\.(?:[A-Za-z]{2,63}|xn--[A-Za-z0-9](?:[A-Za-z0-9\-]{0,57}[A-Za-z0-9])?)$/.test(address)) {
@@ -131,10 +133,10 @@ function webinarMessage_(name,email,token,event) {
         '<tr><td class="email-content" dir="rtl" style="padding:32px 36px 36px;text-align:right;font-family:'+font+';font-size:18px;line-height:36px;font-weight:400">'+
     '<h1 class="email-title" style="font-family:'+font+';font-size:30px;line-height:48px;margin:0 0 4px;font-weight:bold">'+safe(titleFa)+'</h1><p style="margin:0 0 12px;color:#21513b;font-size:20px;line-height:36px">'+safe(event.subtitleFa)+'</p>'+
 
-    '<p style="margin:0 0 16px">سلام '+safe(name)+'،</p><p style="margin:0 0 22px">درخواستت دریافت شد. برای تأیید نشانی ایمیل و تکمیل ثبت‌نام، دکمهٔ زیر را بزن.</p>'+
+    '<p style="margin:0 0 16px">سلام '+safe(name)+'،</p><p style="margin:0 0 22px">برای تأیید نشانی ایمیل و تکمیل ثبت‌نام وبینار، دکمهٔ زیر را بزن.</p>'+
     '<table role="presentation" cellspacing="0" cellpadding="0"><tr><td bgcolor="#173b2b" style="padding:14px 24px"><a href="'+safe(url)+'" style="font-family:'+font+';font-size:18px;line-height:30px;font-weight:bold;color:#ffffff;text-decoration:none;display:inline-block">تأیید ثبت‌نام ←</a></td></tr></table>'+
     '<p style="margin:32px 0 16px;padding-top:24px;border-top:1px solid #d4ccbb;font-size:17px;line-height:34px">لینک ورود به وبینار به همین ایمیل ارسال می‌شود.</p><p style="font-size:15px;line-height:30px;color:#4a5c50;margin:0">این لینک هفت روز اعتبار دارد. اگر این درخواست را نفرستاده‌ای، ایمیل را نادیده بگیر.</p>'+
-    '<img src="https://raw.githubusercontent.com/Hossein-Nazari-Dev/NexoNest/f149cbe/assets/webinars/sustainable-development/confirmation-poster.jpg" width="528" alt="پوستر وبینار مقدماتی توسعه پایدار در محیط ساخته‌شده" style="display:block;width:100%;max-width:528px;height:auto;margin:24px auto 0;border:0">'+
+    '<img src="https://nexonest.com/assets/webinars/architect-sustainable-design/design-process.jpg" width="528" alt="تصویرسازی فرایند طراحی معماری" style="display:block;width:100%;max-width:528px;height:auto;margin:24px auto 0;border:0">'+
     '<p dir="ltr" style="font-family:Arial,sans-serif;font-size:12px;line-height:20px;color:#4a5c50;text-align:left;margin:32px 0 0">NEXONEST · EVENTS</p></td></tr></table></td></tr></table></body></html>';
   return {to:email,name:'NexoNest',subject:'تأیید ثبت‌نام وبینار | '+titleFa,body:'سلام '+name+'\nبرای تأیید ثبت‌نام «'+title+'» این لینک را باز کنید:\n'+url+'\nاین لینک هفت روز اعتبار دارد. لینک ورود به وبینار به همین ایمیل ارسال می‌شود.',htmlBody:html};
 }

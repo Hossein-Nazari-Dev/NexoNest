@@ -6,7 +6,7 @@ class Sheet{constructor(){this.rows=[];}getLastRow(){return this.rows.length;}de
 let reservations=0,quotaFailure=false;
 const ctx=vm.createContext({console:{error(){}},Date:MockDate,LockService:{getScriptLock:()=>({tryLock:()=>!locked,releaseLock(){}})},SpreadsheetApp:{getActiveSpreadsheet:()=>({getSheetByName:n=>tables[n],insertSheet:n=>(tables[n]=new Sheet())}),flush(){}},Utilities:{getUuid:crypto.randomUUID},MailApp:{sendEmail:m=>{mail.push(m);if(fail)throw Error('uncertain');}},ScriptApp:{getService:()=>({getUrl:()=> 'https://script.example/exec'})},reservePublicMail_:()=>{if(quotaFailure)throw Error('quota');reservations++;},json_:o=>JSON.parse(JSON.stringify(o)),page_:(title,message,success)=>({title,message,success}),email_:v=>{if(typeof v!=='string'||!/^\S+@\S+\.\S+$/.test(v))throw Error('email');return v.trim().toLowerCase();},sheetText_:v=>/^[=+@\-\t\r]/.test(v)?"'"+v:v,escape_:v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),findRow_:(t,c,v)=>t.rows.findIndex((r,i)=>i>0&&r[c-1]===v)+1});
 vm.runInContext(fs.readFileSync(path.join(site,'integrations/google-apps-script/Webinars.gs'),'utf8'),ctx);
-const data={eventId:'sustainable-development-introduction',consentVersion:'webinar-prereg-v1',fullName:'زینب غلامپور',phone:'09123456789',email:'test@example.org',consent:true};
+const data={eventId:'architect-sustainable-design',consentVersion:'webinar-prereg-v1',fullName:'زینب غلامپور',phone:'09123456789',email:'test@example.org',consent:true};
 vm.runInContext(fs.readFileSync(path.join(site,'integrations/google-apps-script/Code.gs'),'utf8'),ctx);
 ctx.json_=o=>JSON.parse(JSON.stringify(o));
 ctx.page_=(title,message,success)=>({title,message,success});
@@ -36,7 +36,7 @@ check(post({...data,website:'bot'}).ok);check(mail.length===4);
 const oldHeader=tables.WebinarRegistrations.rows[0][0];tables.WebinarRegistrations.rows[0][0]='unexpected';check(post(data).ok===false);tables.WebinarRegistrations.rows[0][0]=oldHeader;
 check(ctx.doGet({parameter:{service:'webinar'}}).eventId===data.eventId);
 check(tables.WebinarEvents.rows[1][0]===data.eventId);
-check(tables.WebinarEvents.rows[1][1]==='درآمدی بر توسعهٔ پایدار');
+check(tables.WebinarEvents.rows[1][1]==='جایگاه معمار در فرایند طراحی پایدار');
 check(post({...data,occupation:'invalid'}).ok===false);
 check(post({...data,newsletterConsent:'yes'}).ok===false);
 check(post({...data,occupation:'architect',sustainabilityFamiliarity:'some',newsletterConsent:true}).status==='already-confirmed');
@@ -47,7 +47,7 @@ check(post(data).status==='already-confirmed');check(tables.WebinarRegistrations
 for (const email of ['نام@example.com', 'name@دامنه.com', 'a@localhost', 'a..b@example.com', 'a@-example.com', 'a@example.c']) check(post({...data,email}).ok===false);
 const previousMailCount=mail.length,previousToken=tables.WebinarRegistrations.rows[2][6];
 check(post({...data,email:'uncertain@example.org',resend:true}).mailState==='sent');check(mail.length===previousMailCount+1);check(tables.WebinarRegistrations.rows[2][6]===previousToken);
-check(mail[mail.length-1].htmlBody.includes('border-top:4px solid #21513b'));check(mail[mail.length-1].htmlBody.includes('font-size:18px'));check(mail[mail.length-1].htmlBody.includes('font-weight:bold'));check(mail[mail.length-1].htmlBody.includes('confirmation-poster.jpg'));check(mail[mail.length-1].htmlBody.includes('Vazirmatn-Regular.ttf'));
+check(mail[mail.length-1].htmlBody.includes('border-top:4px solid #21513b'));check(mail[mail.length-1].htmlBody.includes('font-size:18px'));check(mail[mail.length-1].htmlBody.includes('font-weight:bold'));check(mail[mail.length-1].htmlBody.includes('design-process.jpg'));check(mail[mail.length-1].htmlBody.includes('Vazirmatn-Regular.ttf'));
 
 check(post({...data,phone:'۰۹۱۲۳۴۵۶۷۸۹',educationLevel:'master'}).ok===false);
 check(tables.WebinarRegistrations.rows[1][14]==='09123456789');check(tables.WebinarRegistrations.rows[1][15]==='');
@@ -125,4 +125,22 @@ check(snapshot.vouchers.length===1 && snapshot.vouchers[0].id==='available');
 for (const fullName of ['زینب', 'زينب', 'كاظم', 'زَيْنَب', 'علی‌رضا']) {
   check(post({...data,fullName}).ok === true);
 }
+const legacyEventId = 'sustainable-development-introduction';
+const legacyToken = crypto.randomUUID() + crypto.randomUUID();
+tables.WebinarEvents.appendRow([legacyEventId,'Legacy webinar','Legacy webinar','','','upcoming','https://nexonest.com/events/sustainable-development/',data.consentVersion,new Date()]);
+const legacyRegistration = [...tables.WebinarRegistrations.rows[1]];
+legacyRegistration[0] = 'legacy-registration';
+legacyRegistration[1] = legacyEventId;
+legacyRegistration[5] = 'pending';
+legacyRegistration[6] = legacyToken;
+legacyRegistration[7] = new Date(now);
+legacyRegistration[8] = '';
+tables.WebinarRegistrations.appendRow(legacyRegistration);
+const mailBeforeLegacyAttempt = mail.length;
+check(post({...data,eventId:legacyEventId}).ok === false);
+check(mail.length === mailBeforeLegacyAttempt);
+check(confirm(legacyToken).success);
+check(tables.WebinarRegistrations.rows.at(-1)[5] === 'confirmed');
+check(mail[0].subject.includes(tables.WebinarEvents.rows[1][1]));
+
 console.log(JSON.stringify({checks:count,mail:'mock only',result:'passed'}));

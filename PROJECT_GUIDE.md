@@ -9,11 +9,43 @@ tags:
   - developer-handoff
   - documentation
 created: 2026-10-09
-reviewed: 2026-12-03
+reviewed: 2026-12-05
 status: maintained
 ---
 
 # NexoNest - Architecture and Developer Handoff
+
+## Webinar 02 featured event - 2026-12-05
+
+[The Events page](events/index.html) owns the Persian registration page for
+Webinar 02, The Role of the Architect in the Sustainable Design Process.
+It shows Thursday, 19 Azar 1405 (December 10, 2026), 17:00–18:00 Tehran time.
+It restores the previous two-column registration layout in [events.css](css/events.css)
+with the [Webinar 02 poster illustration](assets/webinars/architect-sustainable-design/design-process.jpg)
+centered on the form's inner edge on desktop so half the circle sits behind the
+opaque panel. On narrow screens the circle is centered behind the event
+introduction. The same image supplies the social preview and confirmation email.
+The introduction includes the topic, the product- and process-oriented design
+comparison, the Integrated Design Process (IDP), and the intended audience of
+architects, landscape designers, urban planners, and others interested in
+sustainable design. Responsive spacing separates the event time and introduction
+sections, with additional space between agenda items for easier scanning. Public
+copy presents webinar registration with email verification as the completion step.
+The same controls and value options collect name, email, phone, education,
+occupation, sustainability familiarity, and the two separate consent choices.
+[events.js](js/events.js) submits only the featured event. A mismatched event
+query disables the form. The footer links to the permanent Webinar 01 archive.
+
+[Webinars.gs](integrations/google-apps-script/Webinars.gs) seeds the new
+`architect-sustainable-design` event if absent in the existing WebinarEvents tab.
+It writes pending signups to the same WebinarRegistrations tab, keyed by event
+and email, and sends a confirmation link with the new event title and artwork.
+New public submissions require the featured ID and an upcoming catalogue status.
+Previously issued confirmation tokens still look up their original event and
+registration; existing rows are retained. The mail retry and failure states
+follow the existing registration flow. Publish the compatible Apps Script
+version before enabling the website form on the live site. This change has
+local mock verification only.
 
 ## Webinar 01 archive - 2026-12-03
 
@@ -49,12 +81,6 @@ and uses the standard project brief and Open project action. The item appears
 under Events / Webinars and Education / Sustainability. Its artwork and route
 are shared with the archive. The Sustainable Design Workshop entry retains
 its own page because it describes a separate teaching programme.
-
-[The Events page](events/index.html) now shows a Persian registration-closed
-notice and links to the English archive. Existing share URLs with the event
-query reach the same notice. The page no longer loads the registration script
-or submits registration data. The webinar service, event identifier, and
-previously issued confirmation links are separate from this website change.
 
 [The SEO generator](scripts/update-seo.cjs) includes the archive in the
 [sitemap](sitemap.xml), emits its social metadata, and uses the directory URL
@@ -234,7 +260,7 @@ operational workbook for events. This audit did not publish a new Apps Script ve
 ## Evergreen events page and webinar pre-registration — 2026-11-13
 
 The following describes the form and integration before the local registration
-page closure documented in Webinar 01 archive above.
+page closure after Webinar 01. The current announcement is documented above.
 
 `events/index.html` previously owned the featured NexoNest Events registration page at
 https://nexonest.com/events/. The current event is Introduction to Sustainable
@@ -2629,9 +2655,9 @@ Automatic realtime prose maintenance is not guaranteed by a Markdown file.
 <!-- generated-reference:start -->
 ### Source snapshot
 
-SHA-256 of 305 application/configuration/integration/tool/asset files:
+SHA-256 of 306 application/configuration/integration/tool/asset files:
 
-`d47045738ea35fbe3cbfa8498768e6e0cb468bcd39ea279ce0e3cc8b939e4016`
+`814c9caf63b16b08d38865d77a33b179ca06c1c4681c7d8a19d962e1c33159a0`
 
 Includes current working-tree bytes, including local backend changes and media.
 Excludes this guide, root README/AGENTS, hidden internals and scratch directories.
@@ -3282,6 +3308,7 @@ All non-hidden, non-scratch repository files are listed. Inventory inclusion doe
 | [assets/videos/nexosolve/finite-study.webm](assets/videos/nexosolve/finite-study.webm) | 602403 |
 | [assets/videos/printerra/fifthtry1.mp4](assets/videos/printerra/fifthtry1.mp4) | 2984991 |
 | [assets/videos/printerra/seventhtry1.mp4](assets/videos/printerra/seventhtry1.mp4) | 15987813 |
+| [assets/webinars/architect-sustainable-design/design-process.jpg](assets/webinars/architect-sustainable-design/design-process.jpg) | 388121 |
 | [assets/webinars/sustainable-development/confirmation-poster.jpg](assets/webinars/sustainable-development/confirmation-poster.jpg) | 226720 |
 | [assets/webinars/sustainable-development/cover.svg](assets/webinars/sustainable-development/cover.svg) | 338465 |
 | [assets/webinars/sustainable-development/email-cover.png](assets/webinars/sustainable-development/email-cover.png) | 38300 |
@@ -3295,7 +3322,7 @@ All non-hidden, non-scratch repository files are listed. Inventory inclusion doe
 | [css/components.css](css/components.css) | 12251 |
 | [css/curvadapt-wiki.css](css/curvadapt-wiki.css) | 108 |
 | [css/design-suite.css](css/design-suite.css) | 8673 |
-| [css/events.css](css/events.css) | 8963 |
+| [css/events.css](css/events.css) | 9345 |
 | [css/home.css](css/home.css) | 5344 |
 | [css/layout.css](css/layout.css) | 4531 |
 | [css/newsletter.css](css/newsletter.css) | 12740 |
@@ -3309,13 +3336,13 @@ All non-hidden, non-scratch repository files are listed. Inventory inclusion doe
 | [css/project.css](css/project.css) | 52961 |
 | [css/tokens.css](css/tokens.css) | 2693 |
 | [css/ux.css](css/ux.css) | 1930 |
-| [css/webinar-archive.css](css/webinar-archive.css) | 6016 |
+| [css/webinar-archive.css](css/webinar-archive.css) | 5764 |
 | [css/workshop.css](css/workshop.css) | 11555 |
 | [curvadapt-wiki.html](curvadapt-wiki.html) | 33334 |
 | [data/projects-brief.json](data/projects-brief.json) | 15499 |
 | [data/projects-jsons/curvadapt.json](data/projects-jsons/curvadapt.json) | 5705 |
 | [data/projects-jsons/tectotrack.json](data/projects-jsons/tectotrack.json) | 3026 |
-| [events/index.html](events/index.html) | 3290 |
+| [events/index.html](events/index.html) | 8873 |
 | [events/sustainable-development/index.html](events/sustainable-development/index.html) | 25274 |
 | [files/CV.pdf](files/CV.pdf) | 319151 |
 | [files/Portfolio_Academic.pdf](files/Portfolio_Academic.pdf) | 131441 |
@@ -3337,12 +3364,12 @@ All non-hidden, non-scratch repository files are listed. Inventory inclusion doe
 | [integrations/google-apps-script/NewsletterDelivery.gs](integrations/google-apps-script/NewsletterDelivery.gs) | 2283 |
 | [integrations/google-apps-script/PublicEmail.gs](integrations/google-apps-script/PublicEmail.gs) | 5482 |
 | [integrations/google-apps-script/README.md](integrations/google-apps-script/README.md) | 14769 |
-| [integrations/google-apps-script/Webinars.gs](integrations/google-apps-script/Webinars.gs) | 15368 |
+| [integrations/google-apps-script/Webinars.gs](integrations/google-apps-script/Webinars.gs) | 15362 |
 | [integrations/google-apps-script/Workshop-README.md](integrations/google-apps-script/Workshop-README.md) | 9123 |
 | [integrations/google-apps-script/Workshop.gs](integrations/google-apps-script/Workshop.gs) | 15955 |
 | [integrations/google-apps-script/WorkshopCatalog.gs](integrations/google-apps-script/WorkshopCatalog.gs) | 5036 |
 | [js/data.js](js/data.js) | 3899 |
-| [js/events.js](js/events.js) | 7348 |
+| [js/events.js](js/events.js) | 7330 |
 | [js/filter.js](js/filter.js) | 4088 |
 | [js/journey.js](js/journey.js) | 30140 |
 | [js/modal.js](js/modal.js) | 5945 |
@@ -3399,7 +3426,7 @@ All non-hidden, non-scratch repository files are listed. Inventory inclusion doe
 | [scripts/test-project-video.cjs](scripts/test-project-video.cjs) | 3409 |
 | [scripts/test-public-email.cjs](scripts/test-public-email.cjs) | 12607 |
 | [scripts/test-seo-browser.cjs](scripts/test-seo-browser.cjs) | 6768 |
-| [scripts/test-webinar.cjs](scripts/test-webinar.cjs) | 12266 |
+| [scripts/test-webinar.cjs](scripts/test-webinar.cjs) | 13261 |
 | [scripts/test-workshop-browser.cjs](scripts/test-workshop-browser.cjs) | 6283 |
 | [scripts/test-workshop.cjs](scripts/test-workshop.cjs) | 10118 |
 | [scripts/update-project-guide.cjs](scripts/update-project-guide.cjs) | 8420 |
