@@ -141,7 +141,10 @@ function webinarMessage_(name,email,token,event) {
   return {to:email,name:'NexoNest',subject:'تأیید ثبت‌نام وبینار | '+titleFa,body:'سلام '+name+'\nبرای تأیید ثبت‌نام «'+title+'» این لینک را باز کنید:\n'+url+'\nاین لینک هفت روز اعتبار دارد. لینک ورود به وبینار به همین ایمیل ارسال می‌شود.',htmlBody:html};
 }
 
-function webinarResultPage_(state) {
+function webinarResultPage_(state, event) {
+  const label = event?.id === WEBINAR_EVENT_ID
+    ? 'وبینار دوم | نقش معمار در طراحی پایدار'
+    : event?.titleFa || 'تأیید ثبت‌نام وبینار';
   const results = {
     confirmed: ['ثبت‌نام شما تأیید شد', 'لینک ورود به وبینار به ایمیل تأییدشدهٔ شما ارسال می‌شود.'],
     invalid: ['لینک تأیید معتبر نیست', 'لطفاً از لینک داخل ایمیل تأیید ثبت‌نام استفاده کنید.'],
@@ -153,7 +156,7 @@ function webinarResultPage_(state) {
     '<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><style>' +
     '@font-face{font-family:Vazir;src:url(https://nexonest.com/assets/fonts/Vazir-Regular.woff2)}@font-face{font-family:Vazir;src:url(https://nexonest.com/assets/fonts/Vazir-Bold.woff2);font-weight:700}' +
     '*{box-sizing:border-box}body{margin:0;padding:24px;background:#f5eee3;color:#173b2b;font:18px/1.9 Vazir,Tahoma,Arial,sans-serif;display:grid;min-height:100vh;place-items:center}main{width:min(100%,560px);padding:clamp(24px,6vw,48px);background:#fffaf2;border:1px solid #d4ccbb;border-top:4px solid #21513b}h1{font-size:clamp(26px,5vw,36px);line-height:1.5;margin:16px 0 8px}p{margin:0 0 24px;color:#4a5c50}small{color:#21513b;font-weight:700}a{display:inline-block;padding:8px 18px;color:white;background:#173b2b;border-radius:6px;text-decoration:none}' +
-    '</style></head><body><main><small>وبینار توسعهٔ پایدار</small><h1>' + title + '</h1><p>' + message + '</p>' +
+    '</style></head><body><main><small>' + escape_(label) + '</small><h1>' + title + '</h1><p>' + message + '</p>' +
     '<a href="https://nexonest.com/events/" target="_top">بازگشت به صفحهٔ وبینار</a></main></body></html>'
   ).setTitle(title).addMetaTag('viewport', 'width=device-width, initial-scale=1');
 }
@@ -169,13 +172,13 @@ function webinarConfirm_(token) {
     const record = table.getRange(row,1,1,WEBINAR_HEADERS.length).getValues()[0];
     const event=webinarEvent_(String(record[1]));
     if (!event) return webinarResultPage_('invalid');
-    if (record[5] === 'confirmed') return webinarResultPage_('confirmed');
+    if (record[5] === 'confirmed') return webinarResultPage_('confirmed', event);
     const age = Date.now() - new Date(record[7]).getTime();
-    if (!Number.isFinite(age) || age < 0 || age >= 7*86400000) return webinarResultPage_('expired');
+    if (!Number.isFinite(age) || age < 0 || age >= 7*86400000) return webinarResultPage_('expired', event);
     if (record[5] !== 'pending') return webinarResultPage_('invalid');
     table.getRange(row,6,1,4).setValues([['confirmed',record[6],record[7],new Date()]]);
     SpreadsheetApp.flush();
-    return webinarResultPage_('confirmed');
+    return webinarResultPage_('confirmed', event);
   } catch (error) {
     return webinarResultPage_('retry');
   } finally { lock.releaseLock(); }

@@ -51,15 +51,25 @@ published version 32 on the existing deployment URL under the existing owner
 and access settings. Version 31 is the rollback target. The public Events page
 showed Webinar 02, the live service returned its event ID with upcoming status,
 and the live confirmation route rejected an invalid token. Local mocks cover
-mail and valid tokens. Live delivery and valid-token confirmation are pending
-a test registration.
+mail and valid tokens. A live registration test initially failed because
+the first header cell in WebinarRegistrations no longer contained
+`RegistrationId`. Restoring that header alone let the public form save the
+test registration as pending with mail state sent. The server mail state
+records successful submission to MailApp. Inbox receipt and link confirmation
+were not verified.
+Version 33 updates the confirmation heading on the same deployment. The
+recognized token's event determines the label, using the requested Webinar 02
+wording for that event, the stored title for older events, and a generic label
+when the event is unknown. The rollback version for this update is 32.
 
 ## Webinar 01 archive - 2026-12-03
 
 [Introduction to Sustainable Development](events/sustainable-development/index.html)
 owns the English post-event archive at
 https://nexonest.com/events/sustainable-development/. Its discussion questions and
-series titles follow the webinar slides. The Content section groups consecutive
+series titles follow the webinar slides. The Webinar 02 row links directly to
+registration with its event ID, so the featured-event page cannot silently
+take a registration for a different webinar from this link. The Content section groups consecutive
 slide themes into 11 topics, each with visible keywords and a short summary.
 Each topic owns a Further reading disclosure with bibliographic citations and
 publisher or DOI links. Sources combine the slide references and the course
@@ -85,8 +95,8 @@ are local copies of the webinar slide assets. Social previews use the
 [raster cover artwork](assets/webinars/sustainable-development/webinar-01-cover-art.png).
 Discussion, reading accordions, and section links work
 with native HTML. The suggested reading links open external sources and their
-availability depends on the source sites. The archive has no enrollment form,
-recording, or service calls.
+availability depends on the source sites. The archive delegates registration
+to the featured-event page and has no recording or service calls.
 
 [The NexoNest homepage](nexonest.html) links directly to the archive through
 its generated fallback directory. The interactive
@@ -2671,7 +2681,7 @@ Automatic realtime prose maintenance is not guaranteed by a Markdown file.
 
 SHA-256 of 307 application/configuration/integration/tool/asset files:
 
-`8c5cfc54ae4c760c3f0279b87034163956fbf5859b52751e45507012daa30092`
+`649392578ab12a29a0b6b2921e72e0db7824a155e328c0011b6d39fd3e847a32`
 
 Includes current working-tree bytes, including local backend changes and media.
 Excludes this guide, root README/AGENTS, hidden internals and scratch directories.
@@ -3358,7 +3368,7 @@ All non-hidden, non-scratch repository files are listed. Inventory inclusion doe
 | [data/projects-jsons/curvadapt.json](data/projects-jsons/curvadapt.json) | 5705 |
 | [data/projects-jsons/tectotrack.json](data/projects-jsons/tectotrack.json) | 3026 |
 | [events/index.html](events/index.html) | 8873 |
-| [events/sustainable-development/index.html](events/sustainable-development/index.html) | 22099 |
+| [events/sustainable-development/index.html](events/sustainable-development/index.html) | 22137 |
 | [files/CV.pdf](files/CV.pdf) | 319151 |
 | [files/Portfolio_Academic.pdf](files/Portfolio_Academic.pdf) | 131441 |
 | [index.html](index.html) | 3666 |
@@ -3379,7 +3389,7 @@ All non-hidden, non-scratch repository files are listed. Inventory inclusion doe
 | [integrations/google-apps-script/NewsletterDelivery.gs](integrations/google-apps-script/NewsletterDelivery.gs) | 2283 |
 | [integrations/google-apps-script/PublicEmail.gs](integrations/google-apps-script/PublicEmail.gs) | 5482 |
 | [integrations/google-apps-script/README.md](integrations/google-apps-script/README.md) | 14769 |
-| [integrations/google-apps-script/Webinars.gs](integrations/google-apps-script/Webinars.gs) | 15362 |
+| [integrations/google-apps-script/Webinars.gs](integrations/google-apps-script/Webinars.gs) | 15570 |
 | [integrations/google-apps-script/Workshop-README.md](integrations/google-apps-script/Workshop-README.md) | 9123 |
 | [integrations/google-apps-script/Workshop.gs](integrations/google-apps-script/Workshop.gs) | 15955 |
 | [integrations/google-apps-script/WorkshopCatalog.gs](integrations/google-apps-script/WorkshopCatalog.gs) | 5036 |
