@@ -60,13 +60,20 @@ a test registration.
 owns the English post-event archive at
 https://nexonest.com/events/sustainable-development/. Its discussion questions and
 series titles follow the webinar slides. The Content section groups consecutive
-slide themes into 12 topics, each with visible keywords and a short summary.
+slide themes into 11 topics, each with visible keywords and a short summary.
 Each topic owns a Further reading disclosure with bibliographic citations and
 publisher or DOI links. Sources combine the slide references and the course
 materials' `website page.md` with supplementary topic readings. The existing
 `#reading` anchor now opens the Content section, preserving bookmarks to the
 reading material. The archive uses a separate URL so the session has a permanent
 reading and reference page when the featured event changes.
+The archive hero offers a direct download of the
+[Persian summary PDF](assets/webinars/sustainable-development/webinar-01-summary-fa.pdf).
+The five-page PDF summarizes only Webinar 01. It groups the 11 topics and
+discussion questions, includes the opening artwork and Möbius figure, and
+links each topic to one selected reading. The PDF points to the archive for the
+full bibliography. The designer intervention topic and related discussion
+question are reserved for Webinar 02. Refresh it when the archive's content or references change.
 
 [The archive stylesheet](css/webinar-archive.css) owns the responsive layout.
 The archive uses the same JetBrains Mono font request as
@@ -2662,9 +2669,9 @@ Automatic realtime prose maintenance is not guaranteed by a Markdown file.
 <!-- generated-reference:start -->
 ### Source snapshot
 
-SHA-256 of 306 application/configuration/integration/tool/asset files:
+SHA-256 of 307 application/configuration/integration/tool/asset files:
 
-`e37af41c04c75a0c93edb3ea36f456afebcd3e68ac5350ac7f49ade2996b5691`
+`8c5cfc54ae4c760c3f0279b87034163956fbf5859b52751e45507012daa30092`
 
 Includes current working-tree bytes, including local backend changes and media.
 Excludes this guide, root README/AGENTS, hidden internals and scratch directories.
@@ -3323,6 +3330,7 @@ All non-hidden, non-scratch repository files are listed. Inventory inclusion doe
 | [assets/webinars/sustainable-development/sustainability-mobius.svg](assets/webinars/sustainable-development/sustainability-mobius.svg) | 20684 |
 | [assets/webinars/sustainable-development/webinar-01-cover-art.png](assets/webinars/sustainable-development/webinar-01-cover-art.png) | 935021 |
 | [assets/webinars/sustainable-development/webinar-01-cover-transparent.svg](assets/webinars/sustainable-development/webinar-01-cover-transparent.svg) | 1247258 |
+| [assets/webinars/sustainable-development/webinar-01-summary-fa.pdf](assets/webinars/sustainable-development/webinar-01-summary-fa.pdf) | 1054691 |
 | [assets/webinars/sustainable-development/webinar-poster.jpg](assets/webinars/sustainable-development/webinar-poster.jpg) | 198238 |
 | [css/base.css](css/base.css) | 650 |
 | [css/component-wiki.css](css/component-wiki.css) | 5474 |
@@ -3343,14 +3351,14 @@ All non-hidden, non-scratch repository files are listed. Inventory inclusion doe
 | [css/project.css](css/project.css) | 52961 |
 | [css/tokens.css](css/tokens.css) | 2693 |
 | [css/ux.css](css/ux.css) | 1930 |
-| [css/webinar-archive.css](css/webinar-archive.css) | 5764 |
+| [css/webinar-archive.css](css/webinar-archive.css) | 6047 |
 | [css/workshop.css](css/workshop.css) | 11555 |
 | [curvadapt-wiki.html](curvadapt-wiki.html) | 33334 |
 | [data/projects-brief.json](data/projects-brief.json) | 15499 |
 | [data/projects-jsons/curvadapt.json](data/projects-jsons/curvadapt.json) | 5705 |
 | [data/projects-jsons/tectotrack.json](data/projects-jsons/tectotrack.json) | 3026 |
 | [events/index.html](events/index.html) | 8873 |
-| [events/sustainable-development/index.html](events/sustainable-development/index.html) | 25274 |
+| [events/sustainable-development/index.html](events/sustainable-development/index.html) | 22099 |
 | [files/CV.pdf](files/CV.pdf) | 319151 |
 | [files/Portfolio_Academic.pdf](files/Portfolio_Academic.pdf) | 131441 |
 | [index.html](index.html) | 3666 |
