@@ -41,7 +41,7 @@ const ctx = vm.createContext({ console: {log() {}, error() {}}, Date: TestDate,
   ContentService: {MimeType: {JSON: 'json'}, createTextOutput: value => ({setMimeType: () => JSON.parse(value)})},
   HtmlService: {createHtmlOutput: html => html}
 });
-for (const file of ['Code.gs', 'PublicEmail.gs', 'GameClubEmail.gs', 'LicensingProfile.gs', 'Licensing.gs', 'LicensingGateway.gs', 'LicensingProducts.gs', 'NewsletterDelivery.gs'])
+for (const file of ['Code.gs', 'PublicEmail.gs', 'GameClubEmail.gs', 'LicensingProfile.gs', 'Licensing.gs', 'LicensingGateway.gs', 'LicensingProducts.gs', 'Webinars.gs', 'NewsletterDelivery.gs'])
   vm.runInContext(fs.readFileSync(path.join(__dirname, '../integrations/google-apps-script', file), 'utf8'), ctx, {filename: file});
 function reset() {
   clock = Date.UTC(2026, 9, 18); quota = 100; mailFailure = false; locked = false;
@@ -181,6 +181,35 @@ test('campaign and confirmation mail contain signed unsubscribe links in both bo
   assert.match(sent[1].body, /Unsubscribe: https:/);
   assert.match(sent[1].htmlBody, />Unsubscribe</);
   assert.equal(ctx.sendNewsletterBatch_('test-campaign'), 0);
+});
+test('webinar follow-up merges confirmed registrants with newsletter subscribers and preserves prior sends', () => {
+  const event = 'sustainable-development-introduction';
+  const consent = 'webinar-prereg-v1';
+  const webinar = tables.WebinarRegistrations = new Sheet(vm.runInContext('WEBINAR_HEADERS', ctx));
+  const register = (email, eventId = event, status = 'confirmed', consentVersion = consent) =>
+    webinar.appendRow(['id', eventId, email, 'Reader', consentVersion, status]);
+  const subscribe = (email, status, id) => tables.Newsletter.appendRow([id, '', email, '', '', status]);
+  subscribe('reader@example.com', 'subscribed', 'reader-consent');
+  subscribe('prior@example.com', 'subscribed', 'prior-consent');
+  subscribe('optout@example.com', 'unsubscribed', 'optout-consent');
+  ctx.licensePut_('NewsletterDeliveries', ctx.licenseHash_('sustainable-design-webinars-2026-12:prior@example.com'), { status: 'sent' });
+  register('READER@example.com');
+  register('webinar@example.com');
+  register('optout@example.com');
+  register('pending@example.com', event, 'pending');
+  register('no-consent@example.com', event, 'confirmed', '');
+  register('webinar-two@example.com', 'architect-sustainable-design');
+  assert.equal(ctx.sendSustainableDesignWebinarNewsletter(), 2);
+  assert.deepEqual(sent.map(mail => mail.to), ['reader@example.com', 'webinar@example.com']);
+  assert.match(sent[0].body, /unsubscribe=/);
+  assert.doesNotMatch(sent[1].body, /unsubscribe=/);
+  for (const mail of sent) {
+    assert.match(mail.body, /https:\/\/t\.me\/nexonest_admin/);
+    assert.match(mail.htmlBody, /cid:nexonestLogo/);
+    assert.match(mail.htmlBody, /font-family:Vazir,Tahoma/);
+    assert.equal(Buffer.from(mail.inlineImages.nexonestLogo.bytes).subarray(1, 4).toString(), 'PNG');
+  }
+  assert.equal(ctx.sendSustainableDesignWebinarNewsletter(), 0);
 });
 test('invalid/oversized/unknown requests and lock contention fail closed', () => {
   for (const data of [null, [], {...signup, action: 'typo'}, {...signup, fullName: 'x'.repeat(13000)}])

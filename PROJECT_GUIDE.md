@@ -9,7 +9,7 @@ tags:
   - developer-handoff
   - documentation
 created: 2026-10-09
-reviewed: 2026-12-05
+reviewed: 2026-12-07
 status: maintained
 ---
 
@@ -22,7 +22,12 @@ Webinar 02, The Role of the Architect in the Sustainable Design Process.
 The Upcoming Event shortcut in [the NexoNest header](nexonest.html) links to
 this stable route. Future featured events are updated on the Events page and
 in the registration backend without changing the header link.
-It shows Thursday, 19 Azar 1405 (December 10, 2026), 17:00–18:00 Tehran time.
+It shows Friday, 20 Azar 1405 (December 11, 2026), 19:00-20:00 Tehran time.
+The Events page shows an Add to Google Calendar link beside the schedule.
+The Apps Script confirmation page shows the same event link only for successful
+Webinar 02 confirmations. Update both links when the schedule changes. The links
+prefill the public event page and time without sharing registration details.
+Attendees save the event in Google Calendar after opening the link.
 It restores the previous two-column registration layout in [events.css](css/events.css)
 with the [Webinar 02 poster illustration](assets/webinars/architect-sustainable-design/design-process.jpg)
 centered on the form's inner edge on desktop so half the circle sits behind the
@@ -2104,6 +2109,27 @@ All mail uses send-only MailApp; no inbox access is needed.
 
 ### Campaign and shared quota
 
+`sendSustainableDesignWebinarNewsletter()` is the December 2026 owner-run
+campaign in [NewsletterDelivery.gs](integrations/google-apps-script/NewsletterDelivery.gs).
+Its Persian HTML and plain-text copies link to the Webinar 01 summary and
+resources, Webinar 02 registration, and the published feedback form in that order.
+The footer links to the same Telegram account as the registration page. HTML uses
+the original [NexoNest mark](assets/logo.svg), rasterized and embedded for email
+clients, and uses the site's Vazir font with system fallbacks.
+The follow-up combines active newsletter subscribers and confirmed Webinar 01
+registrants who accepted the event's notice consent. Registration is the only
+participation signal in this workbook. Normalize addresses and merge the two
+audiences, giving newsletter members their signed unsubscribe links. Explicit
+newsletter opt-outs are excluded from the webinar-only additions.
+Keep campaign ID `sustainable-design-webinars-2026-12` when resuming so addresses
+recorded by the initial campaign are skipped. The shared batch defaults to the
+existing NexoBreak sender and audience for older callers. The audience and design
+revision passed mocked mail and Sheets checks. On December 6, 2026 the owner-run
+campaign resumed from the editor with the same campaign ID. A ledger readback
+found 67 sent out of 73 eligible addresses, including eight from the initial
+send. Six remained pending at the daily reserve and none required review. No
+web-app version was deployed for this editor run.
+
 `sendNexoBreakAnnouncement()` is a manually run editor entry point using campaign
 ID `nexobreak-1.0.0-food4rhino`. The NexoBreak 1.0.0 announcement links directly to its Food4Rhino product page and records batch counts. The current local implementation needs `Licensing.gs` for owner
 checks and delivery records. It scans only subscribed newsletter rows, keeps the
@@ -2113,7 +2139,9 @@ log distinguishes complete scans from time/quota stops and includes remaining
 daily quota. There is no installed automatic schedule in this source.
 
 `License_NewsletterDeliveries` records campaign/email hashes and `sending`, `sent`
-or `review` states. Reservation happens before sending. Ambiguous records are
+or `review` states. Under the script lock, each batch reads existing keys once
+and reuses the reserved ledger row for status writes. The reservation is flushed
+before sending so later batches can safely skip it. Ambiguous records are
 not automatically retried: Google email and Sheets cannot commit atomically.
 Re-running a batch resumes unsent recipients; a new campaign needs a new ID.
 
@@ -2681,9 +2709,9 @@ Automatic realtime prose maintenance is not guaranteed by a Markdown file.
 <!-- generated-reference:start -->
 ### Source snapshot
 
-SHA-256 of 307 application/configuration/integration/tool/asset files:
+SHA-256 of 308 application/configuration/integration/tool/asset files:
 
-`140b2e284a88371f5e5ad99518cb9b3dd153ca5b5da49a8cebf4b1e03007a703`
+`3433a5c08126fd330156f177d4268ce572d2ab4400054124d5ccf00bd50b85dc`
 
 Includes current working-tree bytes, including local backend changes and media.
 Excludes this guide, root README/AGENTS, hidden internals and scratch directories.
@@ -3155,6 +3183,7 @@ All non-hidden, non-scratch repository files are listed. Inventory inclusion doe
 | --- | --- |
 | [CNAME](CNAME) | 12 |
 | [CTworkshop01.html](CTworkshop01.html) | 21852 |
+| [Local-Contact-Exports/NexoNest-Iran-Mobile-Contacts.xlsx](Local-Contact-Exports/NexoNest-Iran-Mobile-Contacts.xlsx) | 5913 |
 | [README.txt](README.txt) | 29 |
 | [archicast/season-01.html](archicast/season-01.html) | 12038 |
 | [assets/audio/archicast/season-01/episode-01.mp3](assets/audio/archicast/season-01/episode-01.mp3) | 30682636 |
@@ -3369,7 +3398,7 @@ All non-hidden, non-scratch repository files are listed. Inventory inclusion doe
 | [data/projects-brief.json](data/projects-brief.json) | 15499 |
 | [data/projects-jsons/curvadapt.json](data/projects-jsons/curvadapt.json) | 5705 |
 | [data/projects-jsons/tectotrack.json](data/projects-jsons/tectotrack.json) | 3026 |
-| [events/index.html](events/index.html) | 8873 |
+| [events/index.html](events/index.html) | 9536 |
 | [events/sustainable-development/index.html](events/sustainable-development/index.html) | 22137 |
 | [files/CV.pdf](files/CV.pdf) | 319151 |
 | [files/Portfolio_Academic.pdf](files/Portfolio_Academic.pdf) | 131441 |
@@ -3388,10 +3417,10 @@ All non-hidden, non-scratch repository files are listed. Inventory inclusion doe
 | [integrations/google-apps-script/LicensingProfile.gs](integrations/google-apps-script/LicensingProfile.gs) | 2384 |
 | [integrations/google-apps-script/LicensingSheet.gs](integrations/google-apps-script/LicensingSheet.gs) | 9364 |
 | [integrations/google-apps-script/MODULES.md](integrations/google-apps-script/MODULES.md) | 10587 |
-| [integrations/google-apps-script/NewsletterDelivery.gs](integrations/google-apps-script/NewsletterDelivery.gs) | 2283 |
+| [integrations/google-apps-script/NewsletterDelivery.gs](integrations/google-apps-script/NewsletterDelivery.gs) | 11721 |
 | [integrations/google-apps-script/PublicEmail.gs](integrations/google-apps-script/PublicEmail.gs) | 5482 |
 | [integrations/google-apps-script/README.md](integrations/google-apps-script/README.md) | 14769 |
-| [integrations/google-apps-script/Webinars.gs](integrations/google-apps-script/Webinars.gs) | 15570 |
+| [integrations/google-apps-script/Webinars.gs](integrations/google-apps-script/Webinars.gs) | 16431 |
 | [integrations/google-apps-script/Workshop-README.md](integrations/google-apps-script/Workshop-README.md) | 9123 |
 | [integrations/google-apps-script/Workshop.gs](integrations/google-apps-script/Workshop.gs) | 15955 |
 | [integrations/google-apps-script/WorkshopCatalog.gs](integrations/google-apps-script/WorkshopCatalog.gs) | 5036 |
@@ -3451,7 +3480,7 @@ All non-hidden, non-scratch repository files are listed. Inventory inclusion doe
 | [scripts/test-project-grid-browser.cjs](scripts/test-project-grid-browser.cjs) | 8501 |
 | [scripts/test-project-video-browser.cjs](scripts/test-project-video-browser.cjs) | 4513 |
 | [scripts/test-project-video.cjs](scripts/test-project-video.cjs) | 3409 |
-| [scripts/test-public-email.cjs](scripts/test-public-email.cjs) | 12607 |
+| [scripts/test-public-email.cjs](scripts/test-public-email.cjs) | 14512 |
 | [scripts/test-seo-browser.cjs](scripts/test-seo-browser.cjs) | 6768 |
 | [scripts/test-webinar.cjs](scripts/test-webinar.cjs) | 13261 |
 | [scripts/test-workshop-browser.cjs](scripts/test-workshop-browser.cjs) | 6283 |

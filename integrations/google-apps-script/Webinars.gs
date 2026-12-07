@@ -152,11 +152,14 @@ function webinarResultPage_(state, event) {
     retry: ['لطفاً دوباره تلاش کنید', 'چند لحظهٔ دیگر همین لینک را دوباره باز کنید.']
   };
   const [title, message] = results[state];
+  const calendarPanel = state === 'confirmed' && event?.id === WEBINAR_EVENT_ID
+    ? '<section style="margin-block:0 20px"><p style="margin-bottom:8px">جمعه ۲۰ آذر ۱۴۰۵، ساعت ۱۹ تا ۲۰ به وقت تهران</p><a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=%D9%88%D8%A8%DB%8C%D9%86%D8%A7%D8%B1%20%D8%AF%D9%88%D9%85%20%D9%86%DA%A9%D8%B3%D9%88%D9%86%D8%B3%D8%AA%20%7C%20%D8%AC%D8%A7%DB%8C%DA%AF%D8%A7%D9%87%20%D9%85%D8%B9%D9%85%D8%A7%D8%B1%20%D8%AF%D8%B1%20%D9%81%D8%B1%D8%A7%DB%8C%D9%86%D8%AF%20%D8%B7%D8%B1%D8%A7%D8%AD%DB%8C%20%D9%BE%D8%A7%DB%8C%D8%AF%D8%A7%D8%B1&amp;dates=20261211T153000Z%2F20261211T163000Z&amp;ctz=Asia%2FTehran&amp;location=https%3A%2F%2Fnexonest.com%2Fevents%2F" target="_blank" rel="noopener noreferrer">افزودن به Google Calendar</a></section>'
+    : '';
   return HtmlService.createHtmlOutput(
     '<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><style>' +
     '@font-face{font-family:Vazir;src:url(https://nexonest.com/assets/fonts/Vazir-Regular.woff2)}@font-face{font-family:Vazir;src:url(https://nexonest.com/assets/fonts/Vazir-Bold.woff2);font-weight:700}' +
     '*{box-sizing:border-box}body{margin:0;padding:24px;background:#f5eee3;color:#173b2b;font:18px/1.9 Vazir,Tahoma,Arial,sans-serif;display:grid;min-height:100vh;place-items:center}main{width:min(100%,560px);padding:clamp(24px,6vw,48px);background:#fffaf2;border:1px solid #d4ccbb;border-top:4px solid #21513b}h1{font-size:clamp(26px,5vw,36px);line-height:1.5;margin:16px 0 8px}p{margin:0 0 24px;color:#4a5c50}small{color:#21513b;font-weight:700}a{display:inline-block;padding:8px 18px;color:white;background:#173b2b;border-radius:6px;text-decoration:none}' +
-    '</style></head><body><main><small>' + escape_(label) + '</small><h1>' + title + '</h1><p>' + message + '</p>' +
+    '</style></head><body><main><small>' + escape_(label) + '</small><h1>' + title + '</h1><p>' + message + '</p>' + calendarPanel +
     '<a href="https://nexonest.com/events/" target="_top">بازگشت به صفحهٔ وبینار</a></main></body></html>'
   ).setTitle(title).addMetaTag('viewport', 'width=device-width, initial-scale=1');
 }
