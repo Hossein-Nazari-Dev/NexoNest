@@ -153,7 +153,7 @@ function webinarResultPage_(state, event) {
   };
   const [title, message] = results[state];
   const calendarPanel = state === 'confirmed' && event?.id === WEBINAR_EVENT_ID
-    ? '<section style="margin-block:0 20px"><p style="margin-bottom:8px">جمعه ۲۰ آذر ۱۴۰۵، ساعت ۱۹ تا ۲۰ به وقت تهران</p><a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=%D9%88%D8%A8%DB%8C%D9%86%D8%A7%D8%B1%20%D8%AF%D9%88%D9%85%20%D9%86%DA%A9%D8%B3%D9%88%D9%86%D8%B3%D8%AA%20%7C%20%D8%AC%D8%A7%DB%8C%DA%AF%D8%A7%D9%87%20%D9%85%D8%B9%D9%85%D8%A7%D8%B1%20%D8%AF%D8%B1%20%D9%81%D8%B1%D8%A7%DB%8C%D9%86%D8%AF%20%D8%B7%D8%B1%D8%A7%D8%AD%DB%8C%20%D9%BE%D8%A7%DB%8C%D8%AF%D8%A7%D8%B1&amp;dates=20261211T153000Z%2F20261211T163000Z&amp;ctz=Asia%2FTehran&amp;location=https%3A%2F%2Fnexonest.com%2Fevents%2F" target="_blank" rel="noopener noreferrer">افزودن به Google Calendar</a></section>'
+    ? '<section style="margin-block:0 20px"><p style="margin-bottom:8px">جمعه ۲۰ آذر ۱۴۰۵، ساعت ۱۹ تا ۲۰ به وقت تهران</p><a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=%D9%88%D8%A8%DB%8C%D9%86%D8%A7%D8%B1%20%D8%AF%D9%88%D9%85%20%D9%86%DA%A9%D8%B3%D9%88%D9%86%D8%B3%D8%AA%20%7C%20%D8%AC%D8%A7%DB%8C%DA%AF%D8%A7%D9%87%20%D9%85%D8%B9%D9%85%D8%A7%D8%B1%20%D8%AF%D8%B1%20%D9%81%D8%B1%D8%A7%DB%8C%D9%86%D8%AF%20%D8%B7%D8%B1%D8%A7%D8%AD%DB%8C%20%D9%BE%D8%A7%DB%8C%D8%AF%D8%A7%D8%B1&amp;dates=20261211T153000Z%2F20261211T163000Z&amp;ctz=Asia%2FTehran&amp;location=https%3A%2F%2Flms.art.ac.ir%2Fbbb%2FOnlineSession%2F125" target="_blank" rel="noopener noreferrer">افزودن به Google Calendar</a></section>'
     : '';
   return HtmlService.createHtmlOutput(
     '<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><style>' +

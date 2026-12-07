@@ -27,7 +27,8 @@ The Events page shows an Add to Google Calendar button beside the registration
 submit button. The controls wrap to separate rows when the form is narrow.
 The Apps Script confirmation page shows the same event link only for successful
 Webinar 02 confirmations. Update both links when the schedule changes. The links
-prefill the public event page and time without sharing registration details.
+prefill the event time and the university LMS session URL as the location.
+The calendar link on the public Events page exposes the session URL.
 Attendees save the event in Google Calendar after opening the link.
 It restores the previous two-column registration layout in [events.css](css/events.css)
 with the [Webinar 02 poster illustration](assets/webinars/architect-sustainable-design/design-process.jpg)
@@ -2712,7 +2713,7 @@ Automatic realtime prose maintenance is not guaranteed by a Markdown file.
 
 SHA-256 of 308 application/configuration/integration/tool/asset files:
 
-`7ee90c3fed3452fb3f54598f779716aafce1543233ea87dc11e4cdc0e1c5dc2d`
+`87626bc1b16c9e81be04005a7a717a8930d3f4853bceb775a6e0cde3343884e6`
 
 Includes current working-tree bytes, including local backend changes and media.
 Excludes this guide, root README/AGENTS, hidden internals and scratch directories.
@@ -3399,7 +3400,7 @@ All non-hidden, non-scratch repository files are listed. Inventory inclusion doe
 | [data/projects-brief.json](data/projects-brief.json) | 15499 |
 | [data/projects-jsons/curvadapt.json](data/projects-jsons/curvadapt.json) | 5705 |
 | [data/projects-jsons/tectotrack.json](data/projects-jsons/tectotrack.json) | 3026 |
-| [events/index.html](events/index.html) | 9520 |
+| [events/index.html](events/index.html) | 9537 |
 | [events/sustainable-development/index.html](events/sustainable-development/index.html) | 22137 |
 | [files/CV.pdf](files/CV.pdf) | 319151 |
 | [files/Portfolio_Academic.pdf](files/Portfolio_Academic.pdf) | 131441 |
@@ -3421,7 +3422,7 @@ All non-hidden, non-scratch repository files are listed. Inventory inclusion doe
 | [integrations/google-apps-script/NewsletterDelivery.gs](integrations/google-apps-script/NewsletterDelivery.gs) | 11721 |
 | [integrations/google-apps-script/PublicEmail.gs](integrations/google-apps-script/PublicEmail.gs) | 5482 |
 | [integrations/google-apps-script/README.md](integrations/google-apps-script/README.md) | 14769 |
-| [integrations/google-apps-script/Webinars.gs](integrations/google-apps-script/Webinars.gs) | 16431 |
+| [integrations/google-apps-script/Webinars.gs](integrations/google-apps-script/Webinars.gs) | 16448 |
 | [integrations/google-apps-script/Workshop-README.md](integrations/google-apps-script/Workshop-README.md) | 9123 |
 | [integrations/google-apps-script/Workshop.gs](integrations/google-apps-script/Workshop.gs) | 15955 |
 | [integrations/google-apps-script/WorkshopCatalog.gs](integrations/google-apps-script/WorkshopCatalog.gs) | 5036 |
