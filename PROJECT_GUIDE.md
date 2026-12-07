@@ -23,7 +23,8 @@ The Upcoming Event shortcut in [the NexoNest header](nexonest.html) links to
 this stable route. Future featured events are updated on the Events page and
 in the registration backend without changing the header link.
 It shows Friday, 20 Azar 1405 (December 11, 2026), 19:00-20:00 Tehran time.
-The Events page shows an Add to Google Calendar link beside the schedule.
+The Events page shows an Add to Google Calendar button beside the registration
+submit button. The controls wrap to separate rows when the form is narrow.
 The Apps Script confirmation page shows the same event link only for successful
 Webinar 02 confirmations. Update both links when the schedule changes. The links
 prefill the public event page and time without sharing registration details.
@@ -2711,7 +2712,7 @@ Automatic realtime prose maintenance is not guaranteed by a Markdown file.
 
 SHA-256 of 308 application/configuration/integration/tool/asset files:
 
-`3433a5c08126fd330156f177d4268ce572d2ab4400054124d5ccf00bd50b85dc`
+`7ee90c3fed3452fb3f54598f779716aafce1543233ea87dc11e4cdc0e1c5dc2d`
 
 Includes current working-tree bytes, including local backend changes and media.
 Excludes this guide, root README/AGENTS, hidden internals and scratch directories.
@@ -3378,7 +3379,7 @@ All non-hidden, non-scratch repository files are listed. Inventory inclusion doe
 | [css/components.css](css/components.css) | 12251 |
 | [css/curvadapt-wiki.css](css/curvadapt-wiki.css) | 108 |
 | [css/design-suite.css](css/design-suite.css) | 8673 |
-| [css/events.css](css/events.css) | 9345 |
+| [css/events.css](css/events.css) | 10001 |
 | [css/home.css](css/home.css) | 5344 |
 | [css/layout.css](css/layout.css) | 4531 |
 | [css/newsletter.css](css/newsletter.css) | 12740 |
@@ -3398,7 +3399,7 @@ All non-hidden, non-scratch repository files are listed. Inventory inclusion doe
 | [data/projects-brief.json](data/projects-brief.json) | 15499 |
 | [data/projects-jsons/curvadapt.json](data/projects-jsons/curvadapt.json) | 5705 |
 | [data/projects-jsons/tectotrack.json](data/projects-jsons/tectotrack.json) | 3026 |
-| [events/index.html](events/index.html) | 9536 |
+| [events/index.html](events/index.html) | 9520 |
 | [events/sustainable-development/index.html](events/sustainable-development/index.html) | 22137 |
 | [files/CV.pdf](files/CV.pdf) | 319151 |
 | [files/Portfolio_Academic.pdf](files/Portfolio_Academic.pdf) | 131441 |

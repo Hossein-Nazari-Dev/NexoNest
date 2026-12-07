@@ -97,6 +97,36 @@ input:not([type=checkbox]), select {
   border-radius: 8px;
 }
 button { border-radius: 8px; }
+.registration-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 25px;
+}
+.registration-actions > button,
+.registration-actions > .calendar-button {
+  flex: 1 1 205px;
+  min-width: 0;
+  min-height: 54px;
+  margin: 0;
+  padding: 12px 16px;
+  align-items: center;
+  font-size: 17px;
+  font-weight: 700;
+}
+.registration-actions > .calendar-button {
+  display: flex;
+  justify-content: center;
+  color: #173b2b;
+  background: #e2efe9;
+  border: 2px solid #315e52;
+  border-radius: 8px;
+  text-align: center;
+  text-decoration: none;
+}
+.registration-actions > .calendar-button:hover {
+  background: #cde2d8;
+}
 .newsletter-choice { border-color: var(--line); }
 
 form .field-error {
