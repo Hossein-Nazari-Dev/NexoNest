@@ -9,7 +9,7 @@ tags:
   - developer-handoff
   - documentation
 created: 2026-10-09
-reviewed: 2026-12-07
+reviewed: 2026-12-11
 status: maintained
 ---
 
@@ -23,13 +23,12 @@ The Upcoming Event shortcut in [the NexoNest header](nexonest.html) links to
 this stable route. Future featured events are updated on the Events page and
 in the registration backend without changing the header link.
 It shows Friday, 20 Azar 1405 (December 11, 2026), 19:00-20:00 Tehran time.
-The Events page shows an Add to Google Calendar button beside the registration
-submit button. The controls wrap to separate rows when the form is narrow.
-The Apps Script confirmation page shows the same event link only for successful
-Webinar 02 confirmations. Update both links when the schedule changes. The links
-prefill the event time and the university LMS session URL as the location.
-The calendar link on the public Events page exposes the session URL.
-Attendees save the event in Google Calendar after opening the link.
+The public Events page shows a closed-registration notice and says the next
+webinar will be announced. It renders no form or public calendar link and
+loads no registration script. This is a static website closure. Server-side
+admission is controlled separately by the WebinarEvents catalogue status.
+The Apps Script confirmation page has its own calendar action for successful
+Webinar 02 confirmations.
 It restores the previous two-column registration layout in [events.css](css/events.css)
 with the [Webinar 02 poster illustration](assets/webinars/architect-sustainable-design/design-process.jpg)
 centered on the form's inner edge on desktop so half the circle sits behind the
@@ -39,12 +38,7 @@ The introduction includes the topic, the product- and process-oriented design
 comparison, the Integrated Design Process (IDP), and the intended audience of
 architects, landscape designers, urban planners, and others interested in
 sustainable design. Responsive spacing separates the event time and introduction
-sections, with additional space between agenda items for easier scanning. Public
-copy presents webinar registration with email verification as the completion step.
-The same controls and value options collect name, email, phone, education,
-occupation, sustainability familiarity, and the two separate consent choices.
-[events.js](js/events.js) submits only the featured event. A mismatched event
-query disables the form. The footer links to the permanent Webinar 01 archive.
+sections, with additional space between agenda items for easier scanning. The footer links to the permanent Webinar 01 archive.
 
 [Webinars.gs](integrations/google-apps-script/Webinars.gs) seeds the new
 `architect-sustainable-design` event if absent in the existing WebinarEvents tab.
@@ -68,6 +62,10 @@ Version 33 updates the confirmation heading on the same deployment. The
 recognized token's event determines the label, using the requested Webinar 02
 wording for that event, the stored title for older events, and a generic label
 when the event is unknown. The rollback version for this update is 32.
+On December 7, 2026, Apps Script published version 34 on the existing deployment
+URL with the Webinar 02 calendar panel. Version 33 is the rollback target.
+Apps Script reported a successful deployment. The existing browser link returned
+an invalid confirmation, so the successful confirmation page was not verified live.
 
 ## Webinar 01 archive - 2026-12-03
 
@@ -2713,7 +2711,7 @@ Automatic realtime prose maintenance is not guaranteed by a Markdown file.
 
 SHA-256 of 308 application/configuration/integration/tool/asset files:
 
-`87626bc1b16c9e81be04005a7a717a8930d3f4853bceb775a6e0cde3343884e6`
+`f5b16db1dcca84fa80b136f486840422f219a8c1bd9a35663f346b2eea1e9f1c`
 
 Includes current working-tree bytes, including local backend changes and media.
 Excludes this guide, root README/AGENTS, hidden internals and scratch directories.
@@ -3400,7 +3398,7 @@ All non-hidden, non-scratch repository files are listed. Inventory inclusion doe
 | [data/projects-brief.json](data/projects-brief.json) | 15499 |
 | [data/projects-jsons/curvadapt.json](data/projects-jsons/curvadapt.json) | 5705 |
 | [data/projects-jsons/tectotrack.json](data/projects-jsons/tectotrack.json) | 3026 |
-| [events/index.html](events/index.html) | 9537 |
+| [events/index.html](events/index.html) | 4361 |
 | [events/sustainable-development/index.html](events/sustainable-development/index.html) | 22137 |
 | [files/CV.pdf](files/CV.pdf) | 319151 |
 | [files/Portfolio_Academic.pdf](files/Portfolio_Academic.pdf) | 131441 |
