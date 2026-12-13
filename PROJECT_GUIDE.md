@@ -46,6 +46,16 @@ in the Integrated Design Process. It includes discussion questions, seven
 clickable references, and a link back to the archive. The repository hosts
 the PDF as a static asset. Refresh the PDF when its content, diagrams,
 artwork, or bibliography changes.
+The [exercise](events/architect-sustainable-design/index.html#exercise) links to
+the original [Grasshopper definition](assets/webinars/architect-sustainable-design/Process.gh).
+The Persian PDF links to the same static asset by its absolute public URL so
+the download can be reached from a standalone copy. The definition was saved
+with Grasshopper 8.38. The exercise asks readers to change an input or a rule,
+compare the forms produced, and publish an example on Instagram and tag the
+presenter. Both versions link to his public Instagram profile and show the
+[original table render](assets/webinars/architect-sustainable-design/grasshopper-table-example.webp)
+next to the download instructions. On the site the existing overview layout
+stacks the image after the instructions on narrow screens.
 
 The [Events page](events/index.html) links to the recap from its Persian
 post-event panel. The two archives link to each other in their series lists.
@@ -2751,9 +2761,9 @@ Automatic realtime prose maintenance is not guaranteed by a Markdown file.
 <!-- generated-reference:start -->
 ### Source snapshot
 
-SHA-256 of 312 application/configuration/integration/tool/asset files:
+SHA-256 of 314 application/configuration/integration/tool/asset files:
 
-`65b43653ad3d1d62e35a36b8bcf4c6e95904f9ca17ad849b1c018e920a9e8c74`
+`d5e3526d46d68542ee7dddae9d937337111f48efcc571f3c3fe27004a1a069e0`
 
 Includes current working-tree bytes, including local backend changes and media.
 Excludes this guide, root README/AGENTS, hidden internals and scratch directories.
@@ -3406,10 +3416,12 @@ All non-hidden, non-scratch repository files are listed. Inventory inclusion doe
 | [assets/videos/nexosolve/finite-study.webm](assets/videos/nexosolve/finite-study.webm) | 602403 |
 | [assets/videos/printerra/fifthtry1.mp4](assets/videos/printerra/fifthtry1.mp4) | 2984991 |
 | [assets/videos/printerra/seventhtry1.mp4](assets/videos/printerra/seventhtry1.mp4) | 15987813 |
+| [assets/webinars/architect-sustainable-design/Process.gh](assets/webinars/architect-sustainable-design/Process.gh) | 27484 |
 | [assets/webinars/architect-sustainable-design/design-process.jpg](assets/webinars/architect-sustainable-design/design-process.jpg) | 388121 |
 | [assets/webinars/architect-sustainable-design/energy-and-coincident-peak.svg](assets/webinars/architect-sustainable-design/energy-and-coincident-peak.svg) | 1901 |
+| [assets/webinars/architect-sustainable-design/grasshopper-table-example.webp](assets/webinars/architect-sustainable-design/grasshopper-table-example.webp) | 97912 |
 | [assets/webinars/architect-sustainable-design/webinar-02-cover-lines.png](assets/webinars/architect-sustainable-design/webinar-02-cover-lines.png) | 264319 |
-| [assets/webinars/architect-sustainable-design/webinar-02-summary-fa.pdf](assets/webinars/architect-sustainable-design/webinar-02-summary-fa.pdf) | 300463 |
+| [assets/webinars/architect-sustainable-design/webinar-02-summary-fa.pdf](assets/webinars/architect-sustainable-design/webinar-02-summary-fa.pdf) | 1678529 |
 | [assets/webinars/sustainable-development/confirmation-poster.jpg](assets/webinars/sustainable-development/confirmation-poster.jpg) | 226720 |
 | [assets/webinars/sustainable-development/cover.svg](assets/webinars/sustainable-development/cover.svg) | 338465 |
 | [assets/webinars/sustainable-development/email-cover.png](assets/webinars/sustainable-development/email-cover.png) | 38300 |
@@ -3444,7 +3456,7 @@ All non-hidden, non-scratch repository files are listed. Inventory inclusion doe
 | [data/projects-brief.json](data/projects-brief.json) | 16160 |
 | [data/projects-jsons/curvadapt.json](data/projects-jsons/curvadapt.json) | 5705 |
 | [data/projects-jsons/tectotrack.json](data/projects-jsons/tectotrack.json) | 3026 |
-| [events/architect-sustainable-design/index.html](events/architect-sustainable-design/index.html) | 14302 |
+| [events/architect-sustainable-design/index.html](events/architect-sustainable-design/index.html) | 15599 |
 | [events/index.html](events/index.html) | 5763 |
 | [events/sustainable-development/index.html](events/sustainable-development/index.html) | 22112 |
 | [files/CV.pdf](files/CV.pdf) | 319151 |
