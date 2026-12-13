@@ -29,13 +29,23 @@ are local copies of the slide assets. The comparison uses illustrative curves.
 Section navigation and reading disclosures use native HTML. The page has no
 registration, recording, or service calls. External readings depend on the
 linked publishers.
+The Content section shows the product-oriented and process-oriented flows
+together so readers can compare when each approach commits to form.
+The process-oriented flow connects evaluation back to the rules and criteria.
+The Integrated Design Process topic illustrates when specialists contribute.
+The archive owns the English labels in native HTML and the shared stylesheet
+draws the arrows and stacks the steps on narrow screens. The flows remain
+readable as ordered lists if the stylesheet is unavailable.
 The hero also links directly to the
 [Persian summary PDF](assets/webinars/architect-sustainable-design/webinar-02-summary-fa.pdf)
-using the same download control as Webinar 01. The three-page PDF uses the
-opening slide artwork and illustrative peak-demand comparison, and includes
-discussion questions, seven clickable references, and a link back to the
-archive. The repository hosts the PDF as a static asset. Refresh the PDF when
-its content, artwork, or bibliography changes.
+using the same download control as Webinar 01. The four-page PDF uses the
+opening slide artwork and illustrative peak-demand comparison. It adapts the
+session's design diagrams into Persian flows for product-oriented design,
+process-oriented design with a feedback loop, and early specialist input
+in the Integrated Design Process. It includes discussion questions, seven
+clickable references, and a link back to the archive. The repository hosts
+the PDF as a static asset. Refresh the PDF when its content, diagrams,
+artwork, or bibliography changes.
 
 The [Events page](events/index.html) links to the recap from its Persian
 post-event panel. The two archives link to each other in their series lists.
@@ -2743,7 +2753,7 @@ Automatic realtime prose maintenance is not guaranteed by a Markdown file.
 
 SHA-256 of 312 application/configuration/integration/tool/asset files:
 
-`c9269c47349e33da3267bdc747b5d39775d0c56466a7eff885a4116bca04dcaa`
+`65b43653ad3d1d62e35a36b8bcf4c6e95904f9ca17ad849b1c018e920a9e8c74`
 
 Includes current working-tree bytes, including local backend changes and media.
 Excludes this guide, root README/AGENTS, hidden internals and scratch directories.
@@ -3399,7 +3409,7 @@ All non-hidden, non-scratch repository files are listed. Inventory inclusion doe
 | [assets/webinars/architect-sustainable-design/design-process.jpg](assets/webinars/architect-sustainable-design/design-process.jpg) | 388121 |
 | [assets/webinars/architect-sustainable-design/energy-and-coincident-peak.svg](assets/webinars/architect-sustainable-design/energy-and-coincident-peak.svg) | 1901 |
 | [assets/webinars/architect-sustainable-design/webinar-02-cover-lines.png](assets/webinars/architect-sustainable-design/webinar-02-cover-lines.png) | 264319 |
-| [assets/webinars/architect-sustainable-design/webinar-02-summary-fa.pdf](assets/webinars/architect-sustainable-design/webinar-02-summary-fa.pdf) | 287311 |
+| [assets/webinars/architect-sustainable-design/webinar-02-summary-fa.pdf](assets/webinars/architect-sustainable-design/webinar-02-summary-fa.pdf) | 300463 |
 | [assets/webinars/sustainable-development/confirmation-poster.jpg](assets/webinars/sustainable-development/confirmation-poster.jpg) | 226720 |
 | [assets/webinars/sustainable-development/cover.svg](assets/webinars/sustainable-development/cover.svg) | 338465 |
 | [assets/webinars/sustainable-development/email-cover.png](assets/webinars/sustainable-development/email-cover.png) | 38300 |
@@ -3428,13 +3438,13 @@ All non-hidden, non-scratch repository files are listed. Inventory inclusion doe
 | [css/project.css](css/project.css) | 52961 |
 | [css/tokens.css](css/tokens.css) | 2693 |
 | [css/ux.css](css/ux.css) | 1930 |
-| [css/webinar-archive.css](css/webinar-archive.css) | 6256 |
+| [css/webinar-archive.css](css/webinar-archive.css) | 8454 |
 | [css/workshop.css](css/workshop.css) | 11555 |
 | [curvadapt-wiki.html](curvadapt-wiki.html) | 33334 |
 | [data/projects-brief.json](data/projects-brief.json) | 16160 |
 | [data/projects-jsons/curvadapt.json](data/projects-jsons/curvadapt.json) | 5705 |
 | [data/projects-jsons/tectotrack.json](data/projects-jsons/tectotrack.json) | 3026 |
-| [events/architect-sustainable-design/index.html](events/architect-sustainable-design/index.html) | 12658 |
+| [events/architect-sustainable-design/index.html](events/architect-sustainable-design/index.html) | 14302 |
 | [events/index.html](events/index.html) | 5763 |
 | [events/sustainable-development/index.html](events/sustainable-development/index.html) | 22112 |
 | [files/CV.pdf](files/CV.pdf) | 319151 |
