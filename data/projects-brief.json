@@ -288,6 +288,16 @@
         "image": "assets/webinars/sustainable-development/webinar-01-cover-art.png"
       },
       {
+        "id": "p_webinar_architect_sustainable_design",
+        "title": "Rethinking the Architect’s Role in Sustainable Design",
+        "excerpt": "Webinar 02 in the Sustainable Design series. Explore how the timing of analysis, form-finding, and specialist input shapes early design decisions.",
+        "url": "events/architect-sustainable-design/",
+        "icon": "assets/webinars/architect-sustainable-design/webinar-02-cover-lines.png",
+        "categories": ["events", "education"],
+        "subcategories": ["webinar", "sustain"],
+        "image": "assets/webinars/architect-sustainable-design/webinar-02-cover-lines.png"
+      },
+      {
         "id": "p_sustainable_development",
         "title": "Sustainable Design Workshop",
         "excerpt": "An online workshop connecting environmental, social, and economic sustainability to built-environment decisions.",

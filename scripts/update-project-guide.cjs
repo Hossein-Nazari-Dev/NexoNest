@@ -79,7 +79,8 @@ function generate() {
       lines.push(`| ${cell(project.id)} | Standalone podcast season | ${link(project.url)} | ${cell(project.categories.join(', '))} / ${cell(project.subcategories.join(', '))} |`);
       continue;
     }
-    if (project.url === 'events/sustainable-development/') {
+    if (project.categories.includes('events') && project.subcategories.includes('webinar') && project.url.startsWith('events/') && project.url.endsWith('/')) {
+      if (!files.includes(project.url + 'index.html')) throw new Error(`Missing webinar archive: ${project.url}`);
       lines.push(`| ${cell(project.id)} | Standalone webinar archive | ${link(project.url + 'index.html')} | ${cell(project.categories.join(', '))} / ${cell(project.subcategories.join(', '))} |`);
       continue;
     }

@@ -9,30 +9,63 @@ tags:
   - developer-handoff
   - documentation
 created: 2026-10-09
-reviewed: 2026-12-11
+reviewed: 2026-12-13
 status: maintained
 ---
 
 # NexoNest - Architecture and Developer Handoff
 
+## Webinar 02 archive - 2026-12-13
+
+[Rethinking the Architect’s Role in Sustainable Design](events/architect-sustainable-design/index.html)
+owns the English recap at `/events/architect-sustainable-design/`. It uses
+the shared [webinar archive stylesheet](css/webinar-archive.css) and the December
+11 slide sequence. The content covers daily energy and coincident peak demand,
+product- and process-oriented design, early specialist input, Manitoba Hydro
+Place, and the architect’s role in developing and comparing alternatives.
+The [opening artwork](assets/webinars/architect-sustainable-design/webinar-02-cover-lines.png)
+and [illustrative load comparison](assets/webinars/architect-sustainable-design/energy-and-coincident-peak.svg)
+are local copies of the slide assets. The comparison uses illustrative curves.
+Section navigation and reading disclosures use native HTML. The page has no
+registration, recording, or service calls. External readings depend on the
+linked publishers.
+The hero also links directly to the
+[Persian summary PDF](assets/webinars/architect-sustainable-design/webinar-02-summary-fa.pdf)
+using the same download control as Webinar 01. The three-page PDF uses the
+opening slide artwork and illustrative peak-demand comparison, and includes
+discussion questions, seven clickable references, and a link back to the
+archive. The repository hosts the PDF as a static asset. Refresh the PDF when
+its content, artwork, or bibliography changes.
+
+The [Events page](events/index.html) links to the recap from its Persian
+post-event panel. The two archives link to each other in their series lists.
+The [catalogue](data/projects-brief.json) owns the independent card
+`p_webinar_architect_sustainable_design`, under Events / Webinars and
+Education / Sustainability. The card shares its opening artwork with the
+archive. The [SEO generator](scripts/update-seo.cjs) writes the homepage
+fallback link, sitemap entry, and social metadata. The separate archive URL
+keeps links valid as the featured event changes.
+Local Edge checks exercised the card, archive links, illustrations, reading
+disclosures, and page widths at 320, 390, and 1440 pixels.
+
 ## Webinar 02 featured event - 2026-12-05
 
-[The Events page](events/index.html) owns the Persian registration page for
+[The Events page](events/index.html) hosted the Persian registration page for
 Webinar 02, The Role of the Architect in the Sustainable Design Process.
-The Upcoming Event shortcut in [the NexoNest header](nexonest.html) links to
+The Events shortcut in [the NexoNest header](nexonest.html) links to
 this stable route. Future featured events are updated on the Events page and
 in the registration backend without changing the header link.
 It shows Friday, 20 Azar 1405 (December 11, 2026), 19:00-20:00 Tehran time.
-The public Events page shows a closed-registration notice and says the next
+The public Events page now links to the Webinar 02 archive and says the next
 webinar will be announced. It renders no form or public calendar link and
 loads no registration script. This is a static website closure. Server-side
 admission is controlled separately by the WebinarEvents catalogue status.
 The Apps Script confirmation page has its own calendar action for successful
 Webinar 02 confirmations.
-It restores the previous two-column registration layout in [events.css](css/events.css)
+It uses the two-column featured-event layout in [events.css](css/events.css)
 with the [Webinar 02 poster illustration](assets/webinars/architect-sustainable-design/design-process.jpg)
-centered on the form's inner edge on desktop so half the circle sits behind the
-opaque panel. On narrow screens the circle is centered behind the event
+centered near the inner edge of the post-event panel on desktop. On narrow
+screens the circle is centered behind the event
 introduction. The same image supplies the social preview and confirmation email.
 The introduction includes the topic, the product- and process-oriented design
 comparison, the Integrated Design Process (IDP), and the intended audience of
@@ -73,8 +106,7 @@ an invalid confirmation, so the successful confirmation page was not verified li
 owns the English post-event archive at
 https://nexonest.com/events/sustainable-development/. Its discussion questions and
 series titles follow the webinar slides. The Webinar 02 row links directly to
-registration with its event ID, so the featured-event page cannot silently
-take a registration for a different webinar from this link. The Content section groups consecutive
+that webinar’s permanent recap. The Content section groups consecutive
 slide themes into 11 topics, each with visible keywords and a short summary.
 Each topic owns a Further reading disclosure with bibliographic citations and
 publisher or DOI links. Sources combine the slide references and the course
@@ -102,8 +134,8 @@ are local copies of the webinar slide assets. Social previews use the
 [raster cover artwork](assets/webinars/sustainable-development/webinar-01-cover-art.png).
 Discussion, reading accordions, and section links work
 with native HTML. The suggested reading links open external sources and their
-availability depends on the source sites. The archive delegates registration
-to the featured-event page and has no recording or service calls.
+availability depends on the source sites. The archive has no registration,
+recording, or service calls.
 
 [The NexoNest homepage](nexonest.html) links directly to the archive through
 its generated fallback directory. The interactive
@@ -2709,9 +2741,9 @@ Automatic realtime prose maintenance is not guaranteed by a Markdown file.
 <!-- generated-reference:start -->
 ### Source snapshot
 
-SHA-256 of 308 application/configuration/integration/tool/asset files:
+SHA-256 of 312 application/configuration/integration/tool/asset files:
 
-`f5b16db1dcca84fa80b136f486840422f219a8c1bd9a35663f346b2eea1e9f1c`
+`c9269c47349e33da3267bdc747b5d39775d0c56466a7eff885a4116bca04dcaa`
 
 Includes current working-tree bytes, including local backend changes and media.
 Excludes this guide, root README/AGENTS, hidden internals and scratch directories.
@@ -2740,6 +2772,7 @@ This is a content fingerprint, not a Git commit or deployment identifier.
 | p_tectotrack | tectotrack | [projects-pages/techtoTrack.html](projects-pages/techtoTrack.html) | products, projects / sim-analysis, data-analytics |
 | p_abm_bootcamp | abm-bootcamp | [projects-pages/abmBootcamp.html](projects-pages/abmBootcamp.html) | events / bootcamp |
 | p_webinar_sustainable_development | Standalone webinar archive | [events/sustainable-development/index.html](events/sustainable-development/index.html) | events, education / webinar, sustain |
+| p_webinar_architect_sustainable_design | Standalone webinar archive | [events/architect-sustainable-design/index.html](events/architect-sustainable-design/index.html) | events, education / webinar, sustain |
 | p_sustainable_development | sustainable-design | [projects-pages/sustainableDevelopment.html](projects-pages/sustainableDevelopment.html) | events, education / workshop, sustain |
 | p_code_junkyard | code-junkyard | [projects-pages/codeJunkyard.html](projects-pages/codeJunkyard.html) | education / code-junkyard, programming, comp-geo |
 | p_code_junkyard_session_00 | code-junkyard-session-00 | [projects-pages/codeJunkyardSession00.html](projects-pages/codeJunkyardSession00.html) | education / code-junkyard, programming, comp-geo |
@@ -3364,6 +3397,9 @@ All non-hidden, non-scratch repository files are listed. Inventory inclusion doe
 | [assets/videos/printerra/fifthtry1.mp4](assets/videos/printerra/fifthtry1.mp4) | 2984991 |
 | [assets/videos/printerra/seventhtry1.mp4](assets/videos/printerra/seventhtry1.mp4) | 15987813 |
 | [assets/webinars/architect-sustainable-design/design-process.jpg](assets/webinars/architect-sustainable-design/design-process.jpg) | 388121 |
+| [assets/webinars/architect-sustainable-design/energy-and-coincident-peak.svg](assets/webinars/architect-sustainable-design/energy-and-coincident-peak.svg) | 1901 |
+| [assets/webinars/architect-sustainable-design/webinar-02-cover-lines.png](assets/webinars/architect-sustainable-design/webinar-02-cover-lines.png) | 264319 |
+| [assets/webinars/architect-sustainable-design/webinar-02-summary-fa.pdf](assets/webinars/architect-sustainable-design/webinar-02-summary-fa.pdf) | 287311 |
 | [assets/webinars/sustainable-development/confirmation-poster.jpg](assets/webinars/sustainable-development/confirmation-poster.jpg) | 226720 |
 | [assets/webinars/sustainable-development/cover.svg](assets/webinars/sustainable-development/cover.svg) | 338465 |
 | [assets/webinars/sustainable-development/email-cover.png](assets/webinars/sustainable-development/email-cover.png) | 38300 |
@@ -3378,7 +3414,7 @@ All non-hidden, non-scratch repository files are listed. Inventory inclusion doe
 | [css/components.css](css/components.css) | 12251 |
 | [css/curvadapt-wiki.css](css/curvadapt-wiki.css) | 108 |
 | [css/design-suite.css](css/design-suite.css) | 8673 |
-| [css/events.css](css/events.css) | 10001 |
+| [css/events.css](css/events.css) | 10303 |
 | [css/home.css](css/home.css) | 5344 |
 | [css/layout.css](css/layout.css) | 4531 |
 | [css/newsletter.css](css/newsletter.css) | 12740 |
@@ -3395,11 +3431,12 @@ All non-hidden, non-scratch repository files are listed. Inventory inclusion doe
 | [css/webinar-archive.css](css/webinar-archive.css) | 6256 |
 | [css/workshop.css](css/workshop.css) | 11555 |
 | [curvadapt-wiki.html](curvadapt-wiki.html) | 33334 |
-| [data/projects-brief.json](data/projects-brief.json) | 15499 |
+| [data/projects-brief.json](data/projects-brief.json) | 16160 |
 | [data/projects-jsons/curvadapt.json](data/projects-jsons/curvadapt.json) | 5705 |
 | [data/projects-jsons/tectotrack.json](data/projects-jsons/tectotrack.json) | 3026 |
-| [events/index.html](events/index.html) | 4361 |
-| [events/sustainable-development/index.html](events/sustainable-development/index.html) | 22137 |
+| [events/architect-sustainable-design/index.html](events/architect-sustainable-design/index.html) | 12658 |
+| [events/index.html](events/index.html) | 5763 |
+| [events/sustainable-development/index.html](events/sustainable-development/index.html) | 22112 |
 | [files/CV.pdf](files/CV.pdf) | 319151 |
 | [files/Portfolio_Academic.pdf](files/Portfolio_Academic.pdf) | 131441 |
 | [index.html](index.html) | 3666 |
@@ -3444,7 +3481,7 @@ All non-hidden, non-scratch repository files are listed. Inventory inclusion doe
 | [js/workshop.js](js/workshop.js) | 7329 |
 | [licenses/nexorhino.html](licenses/nexorhino.html) | 5564 |
 | [newsletter.html](newsletter.html) | 13235 |
-| [nexonest.html](nexonest.html) | 9948 |
+| [nexonest.html](nexonest.html) | 10080 |
 | [nexorhino/geometry.html](nexorhino/geometry.html) | 3384755 |
 | [nexosolve-wiki.html](nexosolve-wiki.html) | 16779 |
 | [portfolio.html](portfolio.html) | 39246 |
@@ -3477,17 +3514,17 @@ All non-hidden, non-scratch repository files are listed. Inventory inclusion doe
 | [scripts/test-popup-browser.cjs](scripts/test-popup-browser.cjs) | 2865 |
 | [scripts/test-portfolio-browser.cjs](scripts/test-portfolio-browser.cjs) | 4412 |
 | [scripts/test-product-status.cjs](scripts/test-product-status.cjs) | 7782 |
-| [scripts/test-project-grid-browser.cjs](scripts/test-project-grid-browser.cjs) | 8501 |
+| [scripts/test-project-grid-browser.cjs](scripts/test-project-grid-browser.cjs) | 9223 |
 | [scripts/test-project-video-browser.cjs](scripts/test-project-video-browser.cjs) | 4513 |
 | [scripts/test-project-video.cjs](scripts/test-project-video.cjs) | 3409 |
 | [scripts/test-public-email.cjs](scripts/test-public-email.cjs) | 14512 |
-| [scripts/test-seo-browser.cjs](scripts/test-seo-browser.cjs) | 6768 |
+| [scripts/test-seo-browser.cjs](scripts/test-seo-browser.cjs) | 6949 |
 | [scripts/test-webinar.cjs](scripts/test-webinar.cjs) | 13261 |
 | [scripts/test-workshop-browser.cjs](scripts/test-workshop-browser.cjs) | 6283 |
 | [scripts/test-workshop.cjs](scripts/test-workshop.cjs) | 10118 |
-| [scripts/update-project-guide.cjs](scripts/update-project-guide.cjs) | 8420 |
-| [scripts/update-seo.cjs](scripts/update-seo.cjs) | 8985 |
-| [sitemap.xml](sitemap.xml) | 2287 |
+| [scripts/update-project-guide.cjs](scripts/update-project-guide.cjs) | 8634 |
+| [scripts/update-seo.cjs](scripts/update-seo.cjs) | 9035 |
+| [sitemap.xml](sitemap.xml) | 2369 |
 | [work/nexonest-admin-wireframe.html](work/nexonest-admin-wireframe.html) | 4990 |
 
 Root handoff files excluded from the fingerprint: [README.md](README.md), [AGENTS.md](AGENTS.md), [PROJECT_GUIDE.md](PROJECT_GUIDE.md).

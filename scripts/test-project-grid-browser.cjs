@@ -11,7 +11,7 @@ const expectedProjects = [
  'p_nexosolve','p_nexorhino','p_design_suite','p_nexobreak','p_octomass',
  'p_octoland','p_octocity','p_curvadapt','p_reframing_genericity','p_geofactory',
  'p_printerra','p_alignment','p_tectotrack','p_abm_bootcamp',
- 'p_webinar_sustainable_development','p_sustainable_development','p_code_junkyard','p_code_junkyard_session_00'
+ 'p_webinar_sustainable_development','p_webinar_architect_sustainable_design','p_sustainable_development','p_code_junkyard','p_code_junkyard_session_00'
 ];
 const expectedProducts = [
  'p_nexopider','p_climora','p_nexosolve','p_nexorhino','p_design_suite','p_nexobreak',
@@ -96,7 +96,18 @@ await page.waitForFunction(()=>getComputedStyle(document.querySelector('#popup-o
 await page.screenshot({path:path.join(out,`product-groups-${width}.png`),fullPage:true});
 await page.locator('[data-category="events"]').click();
 await page.locator('[data-subcategory="webinar"]').click();
-assert.deepEqual(await page.locator('.project-icon.active').evaluateAll(els=>els.map(el=>el.dataset.id)), ['p_webinar_sustainable_development']);
+assert.deepEqual(await page.locator('.project-icon.active').evaluateAll(els=>els.map(el=>el.dataset.id)),
+ ['p_webinar_sustainable_development','p_webinar_architect_sustainable_design']);
+await page.locator('[data-id="p_webinar_architect_sustainable_design"]').click();
+assert.equal(await page.locator('#popup-title').innerText(),'Rethinking the Architect’s Role in Sustainable Design');
+await Promise.all([
+ page.waitForURL('**/events/architect-sustainable-design/'),
+ page.locator('#popup-button').click()
+]);
+assert.equal(await page.locator('h1').innerText(),'Rethinking the Architect’s Role in Sustainable Design');
+await page.goto(`http://127.0.0.1:${server.address().port}/nexonest.html`);
+await page.locator('[data-category="events"]').click();
+await page.locator('[data-subcategory="webinar"]').click();
 await page.locator('[data-id="p_webinar_sustainable_development"]').click();
 assert.equal(await page.locator('#popup-title').innerText(),'Introduction to Sustainable Development');
 await Promise.all([
