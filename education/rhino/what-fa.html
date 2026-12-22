@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head><meta charset="utf-8"><title>راهنمای دستور What در راینو</title>
+<style>
+@font-face{font-family:Vazir;src:url("../../assets/fonts/Vazir-Regular.woff2") format("woff2");font-weight:400;font-display:block}@font-face{font-family:Vazir;src:url("../../assets/fonts/Vazir-Bold.woff2") format("woff2");font-weight:700;font-display:block}
+@page{size:A4;margin:19mm 20mm}
+*{box-sizing:border-box}body{font-family:Vazir,Arial,sans-serif;color:#203b30;font-size:12pt;line-height:2;margin:0}
+h1{font-size:30pt;line-height:1.6;margin:12px 0}h2{font-size:18pt;border-bottom:1px solid #aac5b6;padding-bottom:5px;margin:18px 0 8px}h3{font-size:13pt;margin:12px 0 3px}p{margin:5px 0 12px}li{margin:5px 0}pre,code,bdi{direction:ltr;unicode-bidi:isolate}pre{white-space:pre-wrap;text-align:left;background:#e4efe8;padding:12px;font:10pt/1.5 Consolas,monospace;border-radius:6px}aside{background:#e4efe8;padding:12px;border-right:4px solid #519374}section{break-inside:avoid}.page{break-before:page}.brand{font-size:10pt;color:#45715b;letter-spacing:1px;direction:ltr;text-align:right}a{color:#285c4b}
+</style></head>
+<body>
+<div class="brand">NEXONEST / RHINO EDUCATION</div>
+<h1>خواندن خروجی دستور <bdi>What</bdi></h1>
+<p>دستور <bdi>What</bdi> اطلاعات آبجکت انتخاب‌شده را در تاریخچه فرمان‌های راینو نمایش می‌دهد. نوع آبجکت تعیین می‌کند چه اطلاعاتی در گزارش دیده شود.</p>
+<h2>اجرای دستور</h2>
+<ol><li>آبجکت را انتخاب کن و دستور <bdi>What</bdi> را اجرا کن.</li><li>اگر راینو درخواست انتخاب کرد، آبجکت‌ها را انتخاب کن و Enter بزن.</li><li>برای دیدن تاریخچه فرمان‌ها از کلید F2 استفاده کن.</li></ol>
+<h2>بخش‌های گزارش</h2>
+<p>در نمونه زیر، خط اول نوع آبجکت را به‌عنوان پلی‌سرفیس معرفی می‌کند. شناسه، نام، لایه و منبع متریال به اطلاعات آبجکت در سند مربوط‌اند. عدد داخل پرانتز کنار شناسه، شماره سریال زمان اجراست.</p>
+<pre>polysurface
+ID: [GUID] (4523)
+Object name: (not named)
+Layer name: Default
+Render Material:
+  source = from layer
+  index = -1
+
+Geometry:
+  Valid polysurface.
+  open polysurface with 6 surfaces.
+Edge Tally:
+  4 boundary edges
+  11 manifold edges
+  = 15 total edges</pre>
+<p>بخش هندسه معتبر بودن و باز بودن پلی‌سرفیس را گزارش می‌کند. در این نمونه شش سطح وجود دارد. چهار لبه مرزی به یک وجه و یازده لبه منیفولد به دو وجه متصل‌اند.</p>
+<div class="page"></div>
+<div class="brand">NEXONEST / RHINO EDUCATION</div>
+<h2>تلرانس‌ها و میانه</h2>
+<pre>Edge Tolerances: 0.00 to 0.01
+  median = 0.00 average = 0.00
+Vertex Tolerances: 0.00 to 0.00
+  median = 0.00 average = 0.00</pre>
+<p>تلرانس لبه و رأس به سازگاری هندسی اجزای مرزی مربوط است. تلرانس لبه میزان سازگاری منحنی لبه با مرز سطح را توصیف می‌کند. تلرانس رأس به سازگاری رأس با هندسه متصل به آن مربوط است. واحدها همان واحد مدل هستند.</p>
+<p><bdi>Median</bdi> یا میانه، مقدار وسط داده‌های مرتب‌شده است. اگر تعداد داده‌ها زوج باشد، میانگین دو مقدار وسط محاسبه می‌شود. <bdi>Average</bdi> میانگین حسابی است.</p>
+<aside>برای مقادیر ۰، ۰ و ۰٫۰۱، میانه صفر و میانگین حدود ۰٫۰۰۳۳ است. نمایش ۰٫۰۰ ممکن است نتیجه گرد کردن باشد. بازه را هم بررسی کن.</aside>
+<h2>مش نمایش</h2>
+<p>بخش <bdi>Render mesh</bdi> تعداد مش‌ها، رأس‌ها و چندضلعی‌های مش نمایش را گزارش می‌کند. مش تحلیل ممکن است وجود نداشته باشد.</p>
+<h2>اعتبار هندسه</h2>
+<p>یک پلی‌سرفیس باز می‌تواند معتبر باشد. برای بررسی خطاهای هندسی از <bdi>Check</bdi> و برای انتخاب آبجکت‌های نامعتبر از <bdi>SelBadObjects</bdi> استفاده کن. عملیات برش و بولین ممکن است با ناسازگاری هندسی روبه‌رو شوند. شکست عملیات لزوماً به معنی تولید هندسه نامعتبر نیست.</p>
+<p>تمرین کن. یک جعبه بساز، از آن کپی بگیر و یک وجه کپی را با <bdi>ExtractSrf</bdi> جدا کن. خروجی <bdi>What</bdi> و <bdi>Check</bdi> را مقایسه کن.</p>
+<p><a href="https://nexonest.com/education/rhino/what.html">صفحه آموزشی What در نکسونست</a></p>
+</body></html>

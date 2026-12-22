@@ -9,6 +9,7 @@
     ],
     "subcategories": [
       { "id": "archicast-season-01", "parent": "podcast", "label": "Season 01 - Form" },
+      { "id": "rhino", "parent": "education", "label": "Rhino" },
       { "id": "comp-geo", "parent": "education", "label": "Computational Geometry" },
       { "id": "sustain", "parent": "education", "label": "Sustainability" },
       { "id": "programming", "parent": "education", "label": "Programming" },
@@ -125,6 +126,16 @@
         ],
         "subcategories": ["grasshopper-plugins", "windows-apps"],
         "image": "assets/images/projects/nexosolve/study-running-dark.png"
+      },
+      {
+        "id": "p_rhino_what",
+        "title": "What in Rhino",
+        "excerpt": "Inspect object types and geometry reports with What. Learn to distinguish open geometry from invalid Breps and verify results with Check.",
+        "url": "education/rhino/what.html",
+        "icon": "assets/icons/nexorhino.svg",
+        "categories": ["education"],
+        "subcategories": ["rhino", "comp-geo"],
+        "image": "assets/icons/nexorhino.svg"
       },
       {
         "id": "p_nexorhino",

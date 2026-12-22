@@ -15,6 +15,17 @@ status: maintained
 
 # NexoNest - Architecture and Developer Handoff
 
+## Persian typography
+
+Use Vazir as the default and required Persian typeface across website pages,
+PDFs, downloadable documents and other Persian materials. Use the actual font
+files and embed the font in exported PDFs. Set Persian text to right-to-left
+and use appropriate line spacing, clear heading hierarchy and consistent
+alignment. Check the rendered result for readable Persian shaping, mixed
+Persian and English text, clipping and spacing before delivery. If Vazir is
+unavailable, obtain the font before publishing Persian materials.
+
+
 ## Webinar 03 featured event - 2026-12-22
 
 The stable [Events page](events/index.html) presents Computational Thinking in
@@ -3635,3 +3646,19 @@ NexoSolve and other product message branches are preserved. Shared local copies
 are synchronized; no Google source/deployment/property, recipient data, rate
 limit, trial, quota or live send is changed. Local mock checks and browser preview
 are required before handoff; real Gmail/Outlook delivery is separate acceptance.
+
+## Rhino What command guide - 2026-12-22
+
+[What in Rhino](education/rhino/what.html) is a static English educational page linked
+from the catalogue under Education / Rhino and Computational Geometry. The page belongs to the education collection independently of NexoRhino. It explains command
+execution, reading reports, and checking validity. The report walkthrough uses a supplied example with the GUID omitted and explains edge and vertex tolerances, median, average and display meshes. The local SVG diagrams are
+conceptual illustrations of closed, open and inconsistent Breps. They do not
+represent measured Rhino output. The practice exercise uses a box and an open
+polysurface. A known bad object is required to demonstrate an actual failure.
+The page makes no claim that Boolean failure implies invalid geometry or that
+these operations are the most frequent cause. The shared learning stylesheet
+and [page styles](css/education-rhino.css) provide responsive layout. Native links
+provide section navigation without JavaScript. The page offers the Persian PDF and the supplied [Rhino example](education/rhino/what.3dm) as downloads. The PDF is printed from [the Persian source](education/rhino/what-fa.html) using browser print styles and the local Vazir regular and bold WOFF2 fonts. Regenerate it after editing that source and inspect both pages. The Rhino file has not been opened or validated in Rhino. The temporary Rhino lock file is excluded from download links. The SEO generator includes the
+page in the sitemap and social metadata. Rhino execution was not tested locally.
+
+Rhino lock files (*.rhl) are ignored by Git and should remain local.
