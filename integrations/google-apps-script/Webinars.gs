@@ -1,5 +1,5 @@
 // Event-only double opt-in. Never adds newsletter consent, products or licenses.
-const WEBINAR_EVENT_ID = 'architect-sustainable-design';
+const WEBINAR_EVENT_ID = 'computational-thinking';
 const WEBINAR_CONSENT_VERSION = 'webinar-prereg-v1';
 const WEBINAR_HEADERS = ['RegistrationId','EventId','Email','FullName','ConsentVersion','Status','Token','SubmittedAt','ConfirmedAt','MailState','Occupation','SustainabilityFamiliarity','NewsletterOptIn','NewsletterRequestedAt','Phone','EducationLevel'];
 
@@ -10,7 +10,7 @@ function webinarEvent_(id) {
   if (!table) { table=book.insertSheet('WebinarEvents'); table.appendRow(headers); table.setFrozenRows(1); }
   if (table.getRange(1,1,1,headers.length).getValues()[0].join('|') !== headers.join('|')) throw new Error('Unexpected event schema.');
   if (id === WEBINAR_EVENT_ID && !findRow_(table,1,id)) {
-    table.appendRow([id,'جایگاه معمار در فرایند طراحی پایدار','The Role of the Architect in the Sustainable Design Process','وبینار دوم مجموعهٔ پایداری در محیط ساخته‌شده','','upcoming','https://nexonest.com/events/?event='+id,WEBINAR_CONSENT_VERSION,new Date()]);
+    table.appendRow([id,'تفکر محاسباتی در معماری و شهرسازی','Computational Thinking in Architecture and Urban Planning','وبینار سوم نکسونست','حسین نظری','upcoming','https://nexonest.com/events/?event='+id,WEBINAR_CONSENT_VERSION,new Date()]);
   }
   const row=findRow_(table,1,id);
   if (!row) return null;
@@ -123,6 +123,7 @@ function webinarMessage_(name,email,token,event) {
   const safe=value=>escape_(String(value));
   const titleFa=event.titleFa.replace('توسعهٔ پایدار','توسعه پایدار');
   const title=titleFa+' '+event.subtitleFa;
+  const artwork=event.id === 'computational-thinking' ? 'https://nexonest.com/assets/webinars/computational-thinking/poster.png' : 'https://nexonest.com/assets/webinars/architect-sustainable-design/design-process.jpg';
   const font='Vazirmatn,Tahoma,Arial,sans-serif';
   const html='<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'+
     '<style>@font-face{font-family:Vazirmatn;font-style:normal;font-weight:400;src:url(https://nexonest.com/assets/fonts/Vazirmatn-Regular.ttf) format("truetype")}@font-face{font-family:Vazirmatn;font-style:normal;font-weight:700;src:url(https://nexonest.com/assets/fonts/Vazirmatn-Bold.ttf) format("truetype")}@media screen and (max-width:480px){.email-content{padding:28px 24px 32px!important}.email-title{font-size:27px!important;line-height:44px!important}}</style>'+
@@ -136,13 +137,13 @@ function webinarMessage_(name,email,token,event) {
     '<p style="margin:0 0 16px">سلام '+safe(name)+'،</p><p style="margin:0 0 22px">برای تأیید نشانی ایمیل و تکمیل ثبت‌نام وبینار، دکمهٔ زیر را بزن.</p>'+
     '<table role="presentation" cellspacing="0" cellpadding="0"><tr><td bgcolor="#173b2b" style="padding:14px 24px"><a href="'+safe(url)+'" style="font-family:'+font+';font-size:18px;line-height:30px;font-weight:bold;color:#ffffff;text-decoration:none;display:inline-block">تأیید ثبت‌نام ←</a></td></tr></table>'+
     '<p style="margin:32px 0 16px;padding-top:24px;border-top:1px solid #d4ccbb;font-size:17px;line-height:34px">لینک ورود به وبینار به همین ایمیل ارسال می‌شود.</p><p style="font-size:15px;line-height:30px;color:#4a5c50;margin:0">این لینک هفت روز اعتبار دارد. اگر این درخواست را نفرستاده‌ای، ایمیل را نادیده بگیر.</p>'+
-    '<img src="https://nexonest.com/assets/webinars/architect-sustainable-design/design-process.jpg" width="528" alt="تصویرسازی فرایند طراحی معماری" style="display:block;width:100%;max-width:528px;height:auto;margin:24px auto 0;border:0">'+
+    '<img src="'+safe(artwork)+'" width="528" alt="تصویرسازی فرایند طراحی معماری" style="display:block;width:100%;max-width:528px;height:auto;margin:24px auto 0;border:0">'+
     '<p dir="ltr" style="font-family:Arial,sans-serif;font-size:12px;line-height:20px;color:#4a5c50;text-align:left;margin:32px 0 0">NEXONEST · EVENTS</p></td></tr></table></td></tr></table></body></html>';
   return {to:email,name:'NexoNest',subject:'تأیید ثبت‌نام وبینار | '+titleFa,body:'سلام '+name+'\nبرای تأیید ثبت‌نام «'+title+'» این لینک را باز کنید:\n'+url+'\nاین لینک هفت روز اعتبار دارد. لینک ورود به وبینار به همین ایمیل ارسال می‌شود.',htmlBody:html};
 }
 
 function webinarResultPage_(state, event) {
-  const label = event?.id === WEBINAR_EVENT_ID
+  const label = event?.id === 'architect-sustainable-design'
     ? 'وبینار دوم | نقش معمار در طراحی پایدار'
     : event?.titleFa || 'تأیید ثبت‌نام وبینار';
   const results = {
@@ -152,7 +153,7 @@ function webinarResultPage_(state, event) {
     retry: ['لطفاً دوباره تلاش کنید', 'چند لحظهٔ دیگر همین لینک را دوباره باز کنید.']
   };
   const [title, message] = results[state];
-  const calendarPanel = state === 'confirmed' && event?.id === WEBINAR_EVENT_ID
+  const calendarPanel = state === 'confirmed' && event?.id === 'architect-sustainable-design'
     ? '<section style="margin-block:0 20px"><p style="margin-bottom:8px">جمعه ۲۰ آذر ۱۴۰۵، ساعت ۱۹ تا ۲۰ به وقت تهران</p><a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=%D9%88%D8%A8%DB%8C%D9%86%D8%A7%D8%B1%20%D8%AF%D9%88%D9%85%20%D9%86%DA%A9%D8%B3%D9%88%D9%86%D8%B3%D8%AA%20%7C%20%D8%AC%D8%A7%DB%8C%DA%AF%D8%A7%D9%87%20%D9%85%D8%B9%D9%85%D8%A7%D8%B1%20%D8%AF%D8%B1%20%D9%81%D8%B1%D8%A7%DB%8C%D9%86%D8%AF%20%D8%B7%D8%B1%D8%A7%D8%AD%DB%8C%20%D9%BE%D8%A7%DB%8C%D8%AF%D8%A7%D8%B1&amp;dates=20261211T153000Z%2F20261211T163000Z&amp;ctz=Asia%2FTehran&amp;location=https%3A%2F%2Flms.art.ac.ir%2Fbbb%2FOnlineSession%2F125" target="_blank" rel="noopener noreferrer">افزودن به Google Calendar</a></section>'
     : '';
   return HtmlService.createHtmlOutput(

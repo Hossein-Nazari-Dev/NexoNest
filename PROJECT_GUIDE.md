@@ -9,11 +9,38 @@ tags:
   - developer-handoff
   - documentation
 created: 2026-10-09
-reviewed: 2026-12-13
+reviewed: 2026-12-22
 status: maintained
 ---
 
 # NexoNest - Architecture and Developer Handoff
+
+## Webinar 03 featured event - 2026-12-22
+
+The stable [Events page](events/index.html) presents Computational Thinking in
+Architecture and Urban Planning, Friday 4 Dey 1405 (December 25, 2026), at
+19:00 Tehran time. The poster identifies Hossein Nazari as presenter, Sepehr
+Doroudi as session secretary, and the Architecture and Energy Scientific
+Association at the University of Art as organizer. The page retains the previous
+two-column introduction and registration form. The topic and agenda are
+editorial summaries inferred from the poster title. The poster gives no end
+time or meeting URL, so the page makes no claim about either.
+
+The [poster](assets/webinars/computational-thinking/poster.png) supplies the
+social image and the background artwork in [events.css](css/events.css).
+The form uses the existing [events script](js/events.js) and its independent
+newsletter choice. [Webinars.gs](integrations/google-apps-script/Webinars.gs)
+seeds the new event when absent in WebinarEvents. Existing catalogue rows and
+registrations remain in place. Earlier confirmation links continue to resolve
+their own event. The Webinar 02 confirmation calendar remains tied to that
+event. On December 22, 2026, the existing Apps Script deployment was updated to
+version 35, keeping its URL, execution identity and access settings. Version 34
+is the rollback target. The live webinar information response returned
+`computational-thinking` with upcoming status and the new title. The live
+Webinars.gs uses the new poster URL for confirmation mail; the local source also
+preserves the prior poster for historical events. No real registration or email
+delivery was tested. The website changes and poster still need to be published
+to the website for public use. Existing rows are not overwritten by the seed.
 
 ## Webinar 02 archive - 2026-12-13
 
@@ -2761,9 +2788,9 @@ Automatic realtime prose maintenance is not guaranteed by a Markdown file.
 <!-- generated-reference:start -->
 ### Source snapshot
 
-SHA-256 of 314 application/configuration/integration/tool/asset files:
+SHA-256 of 315 application/configuration/integration/tool/asset files:
 
-`d5e3526d46d68542ee7dddae9d937337111f48efcc571f3c3fe27004a1a069e0`
+`0428087cf84f0e4754d5394766ca085b3a0a4efaaef469aad7580c60098167d7`
 
 Includes current working-tree bytes, including local backend changes and media.
 Excludes this guide, root README/AGENTS, hidden internals and scratch directories.
@@ -3422,6 +3449,7 @@ All non-hidden, non-scratch repository files are listed. Inventory inclusion doe
 | [assets/webinars/architect-sustainable-design/grasshopper-table-example.webp](assets/webinars/architect-sustainable-design/grasshopper-table-example.webp) | 97912 |
 | [assets/webinars/architect-sustainable-design/webinar-02-cover-lines.png](assets/webinars/architect-sustainable-design/webinar-02-cover-lines.png) | 264319 |
 | [assets/webinars/architect-sustainable-design/webinar-02-summary-fa.pdf](assets/webinars/architect-sustainable-design/webinar-02-summary-fa.pdf) | 1678529 |
+| [assets/webinars/computational-thinking/poster.png](assets/webinars/computational-thinking/poster.png) | 1730163 |
 | [assets/webinars/sustainable-development/confirmation-poster.jpg](assets/webinars/sustainable-development/confirmation-poster.jpg) | 226720 |
 | [assets/webinars/sustainable-development/cover.svg](assets/webinars/sustainable-development/cover.svg) | 338465 |
 | [assets/webinars/sustainable-development/email-cover.png](assets/webinars/sustainable-development/email-cover.png) | 38300 |
@@ -3436,7 +3464,7 @@ All non-hidden, non-scratch repository files are listed. Inventory inclusion doe
 | [css/components.css](css/components.css) | 12251 |
 | [css/curvadapt-wiki.css](css/curvadapt-wiki.css) | 108 |
 | [css/design-suite.css](css/design-suite.css) | 8673 |
-| [css/events.css](css/events.css) | 10303 |
+| [css/events.css](css/events.css) | 10472 |
 | [css/home.css](css/home.css) | 5344 |
 | [css/layout.css](css/layout.css) | 4531 |
 | [css/newsletter.css](css/newsletter.css) | 12740 |
@@ -3457,7 +3485,7 @@ All non-hidden, non-scratch repository files are listed. Inventory inclusion doe
 | [data/projects-jsons/curvadapt.json](data/projects-jsons/curvadapt.json) | 5705 |
 | [data/projects-jsons/tectotrack.json](data/projects-jsons/tectotrack.json) | 3026 |
 | [events/architect-sustainable-design/index.html](events/architect-sustainable-design/index.html) | 15599 |
-| [events/index.html](events/index.html) | 5763 |
+| [events/index.html](events/index.html) | 9307 |
 | [events/sustainable-development/index.html](events/sustainable-development/index.html) | 22112 |
 | [files/CV.pdf](files/CV.pdf) | 319151 |
 | [files/Portfolio_Academic.pdf](files/Portfolio_Academic.pdf) | 131441 |
@@ -3479,7 +3507,7 @@ All non-hidden, non-scratch repository files are listed. Inventory inclusion doe
 | [integrations/google-apps-script/NewsletterDelivery.gs](integrations/google-apps-script/NewsletterDelivery.gs) | 11721 |
 | [integrations/google-apps-script/PublicEmail.gs](integrations/google-apps-script/PublicEmail.gs) | 5482 |
 | [integrations/google-apps-script/README.md](integrations/google-apps-script/README.md) | 14769 |
-| [integrations/google-apps-script/Webinars.gs](integrations/google-apps-script/Webinars.gs) | 16448 |
+| [integrations/google-apps-script/Webinars.gs](integrations/google-apps-script/Webinars.gs) | 16625 |
 | [integrations/google-apps-script/Workshop-README.md](integrations/google-apps-script/Workshop-README.md) | 9123 |
 | [integrations/google-apps-script/Workshop.gs](integrations/google-apps-script/Workshop.gs) | 15955 |
 | [integrations/google-apps-script/WorkshopCatalog.gs](integrations/google-apps-script/WorkshopCatalog.gs) | 5036 |

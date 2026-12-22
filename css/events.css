@@ -198,3 +198,6 @@ form input[aria-invalid="true"]:not([type=checkbox]) { border-color: #b56e53; }
 .telegram-support:hover { background: #114d6c; }
 .telegram-support:focus-visible { outline: 3px solid #114d6c; outline-offset: 3px; }
 body { padding-block-end: calc(64px + env(safe-area-inset-bottom)); }
+
+/* Featured webinar artwork */
+main > .event-art { background-image: url("../assets/webinars/computational-thinking/poster.png"); background-position: center 62%; }
