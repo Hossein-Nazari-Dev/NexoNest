@@ -201,3 +201,7 @@ body { padding-block-end: calc(64px + env(safe-area-inset-bottom)); }
 
 /* Featured webinar artwork */
 main > .event-art { background-image: url("../assets/webinars/computational-thinking/poster.png"); background-position: center 62%; }
+
+.agenda { display: grid; gap: 24px; }
+.agenda h3 { font-size: 19px; line-height: 1.6; }
+.agenda p + p { margin-block-start: 10px; }

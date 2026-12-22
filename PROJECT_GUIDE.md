@@ -22,8 +22,10 @@ Architecture and Urban Planning, Friday 4 Dey 1405 (December 25, 2026), at
 19:00 Tehran time. The poster identifies Hossein Nazari as presenter, Sepehr
 Doroudi as session secretary, and the Architecture and Energy Scientific
 Association at the University of Art as organizer. The page retains the previous
-two-column introduction and registration form. The topic and agenda are
-editorial summaries inferred from the poster title. The poster gives no end
+two-column introduction and registration form. The topic introduction is an editorial summary. The agenda groups the
+presenter’s supplied topics into two sections, covering problem formulation and
+solution, then parametric and algorithmic study. The sections include decomposition,
+optimization, scripting and automation. The poster gives no end
 time or meeting URL, so the page makes no claim about either.
 
 The [poster](assets/webinars/computational-thinking/poster.png) supplies the
@@ -2790,7 +2792,7 @@ Automatic realtime prose maintenance is not guaranteed by a Markdown file.
 
 SHA-256 of 315 application/configuration/integration/tool/asset files:
 
-`0428087cf84f0e4754d5394766ca085b3a0a4efaaef469aad7580c60098167d7`
+`4549efe973a279e179753325ae00122cb2b198f527d31681c4a9c6021870eca2`
 
 Includes current working-tree bytes, including local backend changes and media.
 Excludes this guide, root README/AGENTS, hidden internals and scratch directories.
@@ -3464,7 +3466,7 @@ All non-hidden, non-scratch repository files are listed. Inventory inclusion doe
 | [css/components.css](css/components.css) | 12251 |
 | [css/curvadapt-wiki.css](css/curvadapt-wiki.css) | 108 |
 | [css/design-suite.css](css/design-suite.css) | 8673 |
-| [css/events.css](css/events.css) | 10472 |
+| [css/events.css](css/events.css) | 10609 |
 | [css/home.css](css/home.css) | 5344 |
 | [css/layout.css](css/layout.css) | 4531 |
 | [css/newsletter.css](css/newsletter.css) | 12740 |
@@ -3485,7 +3487,7 @@ All non-hidden, non-scratch repository files are listed. Inventory inclusion doe
 | [data/projects-jsons/curvadapt.json](data/projects-jsons/curvadapt.json) | 5705 |
 | [data/projects-jsons/tectotrack.json](data/projects-jsons/tectotrack.json) | 3026 |
 | [events/architect-sustainable-design/index.html](events/architect-sustainable-design/index.html) | 15599 |
-| [events/index.html](events/index.html) | 9307 |
+| [events/index.html](events/index.html) | 10108 |
 | [events/sustainable-development/index.html](events/sustainable-development/index.html) | 22112 |
 | [files/CV.pdf](files/CV.pdf) | 319151 |
 | [files/Portfolio_Academic.pdf](files/Portfolio_Academic.pdf) | 131441 |
