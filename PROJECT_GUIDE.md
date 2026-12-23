@@ -17,11 +17,11 @@ status: maintained
 
 ## Rhino polysurface to extrusion tutorial
 
-The Education catalogue links to [the English tutorial](education/rhino/polysurface-to-extrusion.html)
-and offers the [Persian PDF](education/rhino/polysurface-to-extrusion-fa.pdf).
-The English page and PDF link to the [Python script](education/rhino/brep_to_extrusion.py).
+The Education catalogue links to [the English tutorial](education/rhino/polysurface-to-extrusion/)
+and offers the [Persian PDF](education/rhino/polysurface-to-extrusion/polysurface-to-extrusion-fa.pdf).
+The English page and PDF link to the [Python script](education/rhino/polysurface-to-extrusion/brep_to_extrusion.py).
 The script operates on the active Rhino document and replaces accepted editable
-polysurfaces. It does not save the document. The tutorial explains preparation,
+polysurfaces. It does not save the document. The tutorial includes a locally hosted video with native playback controls. The tutorial uses RunPythonScript for execution and explains preparation,
 execution, report fields, limitations and verification. It recommends using a
 copy because object replacement may affect face-specific data. No Rhino model
 is offered as a tutorial download. The catalogue and SEO generator own the
@@ -2815,7 +2815,7 @@ Automatic realtime prose maintenance is not guaranteed by a Markdown file.
 
 SHA-256 of 328 application/configuration/integration/tool/asset files:
 
-`0a568f622cab64e00f6ba69d93a3c6701a20ad2c7b9744669b9b2a69bf140cee`
+`4c2c317b1ff6073f15231eeae405a7eb90a4fb8eb6d3091fb94d09c7138d536f`
 
 Includes current working-tree bytes, including local backend changes and media.
 Excludes this guide, root README/AGENTS, hidden internals and scratch directories.
@@ -2830,8 +2830,8 @@ This is a content fingerprint, not a Git commit or deployment identifier.
 | p_archicast_season_01 | Standalone podcast season | [archicast/season-01.html](archicast/season-01.html) | podcast / archicast-season-01 |
 | p_computational_thinking_workshop_1 | Standalone registration | [CTworkshop01.html](CTworkshop01.html) | events, education / workshop |
 | p_nexosolve | nexosolve | [projects-pages/nexoSolve.html](projects-pages/nexoSolve.html) | products / grasshopper-plugins, windows-apps |
-| p_rhino_extrusion | Static Rhino lesson | [education/rhino/polysurface-to-extrusion.html](education/rhino/polysurface-to-extrusion.html) | education / rhino, comp-geo |
-| p_rhino_what | Static Rhino lesson | [education/rhino/what.html](education/rhino/what.html) | education / rhino, comp-geo |
+| p_rhino_extrusion | Static Rhino lesson | [education/rhino/polysurface-to-extrusion/](education/rhino/polysurface-to-extrusion/) | education / rhino, comp-geo |
+| p_rhino_what | Static Rhino lesson | [education/rhino/what/](education/rhino/what/) | education / rhino, comp-geo |
 | p_nexorhino | nexorhino | [projects-pages/nexoRhino.html](projects-pages/nexoRhino.html) | products / developer-tools |
 | p_design_suite | design-suite | [projects-pages/nexonestDesignSuite.html](projects-pages/nexonestDesignSuite.html) | products / developer-tools |
 | p_nexobreak | nexobreak | [projects-pages/nexoBreak.html](projects-pages/nexoBreak.html) | products / rhino-plugins |
@@ -3511,19 +3511,19 @@ All non-hidden, non-scratch repository files are listed. Inventory inclusion doe
 | [css/webinar-archive.css](css/webinar-archive.css) | 8454 |
 | [css/workshop.css](css/workshop.css) | 11555 |
 | [curvadapt-wiki.html](curvadapt-wiki.html) | 33334 |
-| [data/projects-brief.json](data/projects-brief.json) | 17202 |
+| [data/projects-brief.json](data/projects-brief.json) | 16861 |
 | [data/projects-jsons/curvadapt.json](data/projects-jsons/curvadapt.json) | 5705 |
 | [data/projects-jsons/tectotrack.json](data/projects-jsons/tectotrack.json) | 3026 |
-| [education/rhino/brep_to_extrusion.py](education/rhino/brep_to_extrusion.py) | 3107 |
-| [education/rhino/polysurface-to-extrusion-fa.pdf](education/rhino/polysurface-to-extrusion-fa.pdf) | 86310 |
-| [education/rhino/polysurface-to-extrusion.html](education/rhino/polysurface-to-extrusion.html) | 5395 |
-| [education/rhino/useextrusions.3dm](education/rhino/useextrusions.3dm) | 16872105 |
-| [education/rhino/useextrusions.3dm.rhl](education/rhino/useextrusions.3dm.rhl) | 52 |
-| [education/rhino/useextrusions.3dmbak](education/rhino/useextrusions.3dmbak) | 200055685 |
-| [education/rhino/what-fa.html](education/rhino/what-fa.html) | 5055 |
-| [education/rhino/what-fa.pdf](education/rhino/what-fa.pdf) | 60430 |
-| [education/rhino/what.3dm](education/rhino/what.3dm) | 119416 |
-| [education/rhino/what.html](education/rhino/what.html) | 9267 |
+| [education/rhino/polysurface-to-extrusion.html](education/rhino/polysurface-to-extrusion.html) | 403 |
+| [education/rhino/polysurface-to-extrusion/brep_to_extrusion.py](education/rhino/polysurface-to-extrusion/brep_to_extrusion.py) | 3107 |
+| [education/rhino/polysurface-to-extrusion/index.html](education/rhino/polysurface-to-extrusion/index.html) | 6165 |
+| [education/rhino/polysurface-to-extrusion/polysurface-to-extrusion-fa.pdf](education/rhino/polysurface-to-extrusion/polysurface-to-extrusion-fa.pdf) | 86501 |
+| [education/rhino/polysurface-to-extrusion/tutorial.mp4](education/rhino/polysurface-to-extrusion/tutorial.mp4) | 14356595 |
+| [education/rhino/what.html](education/rhino/what.html) | 343 |
+| [education/rhino/what/index.html](education/rhino/what/index.html) | 9282 |
+| [education/rhino/what/what-fa.html](education/rhino/what/what-fa.html) | 5056 |
+| [education/rhino/what/what-fa.pdf](education/rhino/what/what-fa.pdf) | 60430 |
+| [education/rhino/what/what.3dm](education/rhino/what/what.3dm) | 119416 |
 | [events/architect-sustainable-design/index.html](events/architect-sustainable-design/index.html) | 15599 |
 | [events/index.html](events/index.html) | 10550 |
 | [events/sustainable-development/index.html](events/sustainable-development/index.html) | 22112 |
@@ -3571,7 +3571,7 @@ All non-hidden, non-scratch repository files are listed. Inventory inclusion doe
 | [js/workshop.js](js/workshop.js) | 7329 |
 | [licenses/nexorhino.html](licenses/nexorhino.html) | 5564 |
 | [newsletter.html](newsletter.html) | 13235 |
-| [nexonest.html](nexonest.html) | 10285 |
+| [nexonest.html](nexonest.html) | 10277 |
 | [nexorhino/geometry.html](nexorhino/geometry.html) | 3384755 |
 | [nexosolve-wiki.html](nexosolve-wiki.html) | 16779 |
 | [portfolio.html](portfolio.html) | 39246 |
@@ -3612,9 +3612,9 @@ All non-hidden, non-scratch repository files are listed. Inventory inclusion doe
 | [scripts/test-webinar.cjs](scripts/test-webinar.cjs) | 13261 |
 | [scripts/test-workshop-browser.cjs](scripts/test-workshop-browser.cjs) | 6283 |
 | [scripts/test-workshop.cjs](scripts/test-workshop.cjs) | 10118 |
-| [scripts/update-project-guide.cjs](scripts/update-project-guide.cjs) | 9011 |
-| [scripts/update-seo.cjs](scripts/update-seo.cjs) | 9113 |
-| [sitemap.xml](sitemap.xml) | 2531 |
+| [scripts/update-project-guide.cjs](scripts/update-project-guide.cjs) | 9042 |
+| [scripts/update-seo.cjs](scripts/update-seo.cjs) | 8991 |
+| [sitemap.xml](sitemap.xml) | 2523 |
 | [work/nexonest-admin-wireframe.html](work/nexonest-admin-wireframe.html) | 4990 |
 
 Root handoff files excluded from the fingerprint: [README.md](README.md), [AGENTS.md](AGENTS.md), [PROJECT_GUIDE.md](PROJECT_GUIDE.md).
@@ -3676,7 +3676,7 @@ are required before handoff; real Gmail/Outlook delivery is separate acceptance.
 
 ## Rhino What command guide - 2026-12-22
 
-[What in Rhino](education/rhino/what.html) is a static English educational page linked
+[What in Rhino](education/rhino/what/) is a static English educational page linked
 from the catalogue under Education / Rhino and Computational Geometry. The page belongs to the education collection independently of NexoRhino. It explains command
 execution, reading reports, and checking validity. The report walkthrough uses a supplied example with the GUID omitted and explains edge and vertex tolerances, median, average and display meshes. The local SVG diagrams are
 conceptual illustrations of closed, open and inconsistent Breps. They do not
@@ -3685,7 +3685,7 @@ polysurface. A known bad object is required to demonstrate an actual failure.
 The page makes no claim that Boolean failure implies invalid geometry or that
 these operations are the most frequent cause. The shared learning stylesheet
 and [page styles](css/education-rhino.css) provide responsive layout. Native links
-provide section navigation without JavaScript. The page offers the Persian PDF and the supplied [Rhino example](education/rhino/what.3dm) as downloads. The PDF is printed from [the Persian source](education/rhino/what-fa.html) using browser print styles and the local Vazir regular and bold WOFF2 fonts. Regenerate it after editing that source and inspect both pages. The Rhino file has not been opened or validated in Rhino. The temporary Rhino lock file is excluded from download links. The SEO generator includes the
+provide section navigation without JavaScript. The page offers the Persian PDF and the supplied [Rhino example](education/rhino/what/what.3dm) as downloads. The PDF is printed from [the Persian source](education/rhino/what/what-fa.html) using browser print styles and the local Vazir regular and bold WOFF2 fonts. Regenerate it after editing that source and inspect both pages. The Rhino file has not been opened or validated in Rhino. The temporary Rhino lock file is excluded from download links. The SEO generator includes the
 page in the sitemap and social metadata. Rhino execution was not tested locally.
 
 Rhino lock files (*.rhl) are ignored by Git and should remain local.

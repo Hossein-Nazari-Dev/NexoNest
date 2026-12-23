@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Polysurface to Extrusion | NexoNest</title><meta name="description" content="Download and use the Rhino 8 Python script for converting compatible polysurfaces to extrusions.">
+<link rel="canonical" href="https://nexonest.com/education/rhino/polysurface-to-extrusion/">
+<link rel="icon" href="../../../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../css/tokens.css"><link rel="stylesheet" href="../../../css/nexorhino-learning.css"><link rel="stylesheet" href="../../../css/education-rhino.css">
+
+<meta property="og:title" content="Polysurface to Extrusion | NexoNest">
+<meta property="og:description" content="Download and use the Rhino 8 Python script for converting compatible polysurfaces to extrusions.">
+<meta property="og:url" content="https://nexonest.com/education/rhino/polysurface-to-extrusion/">
+<meta property="og:site_name" content="NexoNest">
+<meta property="og:locale" content="en_US">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://nexonest.com/assets/profile-formal-v2.png">
+<meta property="og:image:alt" content="Hossein Nazari — computational design and research">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Polysurface to Extrusion | NexoNest">
+<meta name="twitter:description" content="Download and use the Rhino 8 Python script for converting compatible polysurfaces to extrusions.">
+<meta name="twitter:image" content="https://nexonest.com/assets/profile-formal-v2.png">
+<meta name="twitter:image:alt" content="Hossein Nazari — computational design and research">
+</head><body><div class="reference-layout"><aside class="reference-sidebar">
+<a class="brand" href="../../../nexonest.html"><img src="../../../assets/logo.svg" width="44" height="44" alt="">Rhino tutorials <span>NexoNest</span></a>
+<nav class="class-index" aria-label="On this page"><a href="#overview">Overview</a><a href="#prepare">Prepare</a><a href="#video">Video</a><a href="#run">Run</a><a href="#behavior">Behavior</a><a href="#report">Report</a><a href="#validate">Verify</a><a href="#related">Resources</a></nav>
+<a class="back-link" href="polysurface-to-extrusion-fa.pdf" download>Persian guide (PDF)</a>
+<a class="back-link" href="../../../nexonest.html">Back to NexoNest</a></aside>
+<main id="content"><header id="overview" class="reference-header">
+<p class="eyebrow">NexoNest / Rhino 8</p><h1>Polysurface to Extrusion</h1>
+<p class="lead">Use a Python script to convert compatible polysurfaces to lightweight Rhino extrusions.</p>
+<p class="downloads"><a href="polysurface-to-extrusion-fa.pdf" download>Download Persian guide (PDF)</a> <a href="brep_to_extrusion.py" download>Download Python script (.py)</a></p>
+<p>Rhino can store an extrusion using a profile and a straight path. Converting suitable boxes and prisms may reduce file size. The result depends on the model.</p></header>
+<section id="prepare"><h2>01 · Prepare</h2><ol><li>Download the script to your computer.</li><li>Make a copy of the Rhino file. The script replaces geometry in the active document.</li><li>Open the copy in Rhino 8. Record its file size and existing extrusion count for comparison.</li></ol></section>
+<section id="video"><h2>Video tutorial</h2>
+<video controls preload="metadata" playsinline style="display:block;width:100%;max-width:900px;height:auto;margin:16px 0;background:#1c3027;border-radius:6px">
+  <source src="tutorial.mp4" type="video/mp4">
+  Your browser does not support video playback. <a href="tutorial.mp4">Download the video</a>.
+</video><p><a href="tutorial.mp4" download>Download the video (.mp4)</a></p></section>
+<section id="run"><h2>02 · Run</h2><ol><li>In Rhino, type <code>RunPythonScript</code> in the command line and press Enter.</li><li>Choose the downloaded <code>brep_to_extrusion.py</code> file and open it.</li><li>The script runs automatically on the active document. No object selection is required.</li><li>Wait for the summary. Press F2 in Rhino to open command history.</li></ol><p>Alternatively, use <code>_-RunPythonScript</code> followed by the full file path in double quotes.</p><pre><code>_-RunPythonScript "C:\Users\YourName\Downloads\brep_to_extrusion.py"</code></pre></section>
+<section id="behavior"><h2>03 · What the script does</h2><p>The script checks editable polysurfaces in the document. For valid closed solids it tests pairs of parallel planar faces as possible end caps. It builds an extrusion and replaces the geometry when the Brep comparison succeeds at the document tolerance.</p><p>Boxes are a useful test. Profiles with holes and mitered ends are outside this version’s scope. Structural comparison can also reject some geometrically compatible shapes. Hidden, locked and reference objects are skipped. The script does not save the file.</p></section>
+<section id="report"><h2>04 · Read the report</h2><dl><dt>Polysurfaces</dt><dd>Number of polysurfaces collected for processing.</dd><dt>Converted</dt><dd>Successful replacements.</dd><dt>Skipped</dt><dd>Objects without an accepted conversion.</dd><dt>Failed</dt><dd>Processing or replacement failures.</dd></dl><p>A converted box usually looks the same. If Converted is zero, inspect the error messages and check the object type.</p></section>
+<section id="validate"><h2>05 · Verify and compare</h2><ol><li>Run <code>SelExtrusion</code> and use <code>What</code> on a sample object to inspect its type.</li><li>Use <code>Check</code> to validate sample geometry. Compare layers, materials and appearance with the original. Face-specific data may need separate review.</li><li>Use SaveAs to save under a new name. Compare the two .3dm file sizes, excluding .3dmbak files.</li></ol><p>Use Undo or reopen the original copy if the result is unsuitable.</p></section>
+<section id="related"><h2>Related resources</h2><p><a href="../what/">What in Rhino</a> · <a href="https://docs.mcneel.com/rhino/8/help/en-us/commands/useextrusions.htm">Rhino extrusion documentation</a></p></section></main></div></body></html>

@@ -70,7 +70,7 @@ function generate() {
   for (const project of brief.projects) {
     if (!fs.existsSync(path.join(root, project.url))) throw new Error(`Missing project route: ${project.url}`);
     // Standalone Rhino lessons use static HTML.
-    if (project.categories.includes('education') && project.url.startsWith('education/rhino/') && project.url.endsWith('.html')) {
+    if (project.categories.includes('education') && project.url.startsWith('education/rhino/') && (project.url.endsWith('.html') || project.url.endsWith('/'))) {
       lines.push(`| ${cell(project.id)} | Static Rhino lesson | ${link(project.url)} | ${cell(project.categories.join(', '))} / ${cell(project.subcategories.join(', '))} |`);
       continue;
     }
