@@ -132,10 +132,10 @@
         "title": "Polysurface to Extrusion",
         "excerpt": "Download and run a Rhino 8 Python script to convert compatible polysurfaces to lightweight extrusions and compare file sizes.",
         "url": "education/rhino/polysurface-to-extrusion.html",
-        "icon": "assets/icons/nexorhino.svg",
+        "icon": "assets/icons/polysurface-extrusion.svg",
         "categories": ["education"],
         "subcategories": ["rhino", "comp-geo"],
-        "image": "assets/icons/nexorhino.svg"
+        "image": "assets/icons/polysurface-extrusion.svg"
       },
       {
         "id": "p_rhino_what",

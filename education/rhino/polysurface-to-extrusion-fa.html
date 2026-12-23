@@ -18,16 +18,33 @@
 <meta name="twitter:description" content="آموزش اجرای اسکریپت تبدیل پلی‌سرفیس به Extrusion در Rhino 8">
 <meta name="twitter:image" content="https://nexonest.com/assets/profile-formal-v2.png">
 <meta name="twitter:image:alt" content="Hossein Nazari — computational design and research">
+<style>
+@page { size: A4; margin: 18mm 20mm; }
+.print-only { display:none; }
+@media print {
+  html, body { background:white!important; color:#203b30!important; font-size:12pt; line-height:1.9; }
+  .reference-layout { display:block; max-width:none; }
+  .reference-sidebar, .downloads { display:none!important; }
+  main { padding:0!important; max-width:none; }
+  h1 { font-size:25pt; margin:12pt 0; }
+  h2 { font-size:16pt!important; display:block; color:#285c4b; }
+  main section { padding:12pt 0; }
+  #run, #report { break-before:page; }
+  li, dt, dd { break-inside:avoid; }
+  .print-only { display:block; }
+  a { color:#285c4b; }
+}
+</style>
 </head><body><div class="reference-layout"><aside class="reference-sidebar">
 <a class="brand" href="../../nexonest.html"><img src="../../assets/logo.svg" width="44" height="44" alt="">Rhino tutorials <span>NexoNest</span></a>
 <nav class="class-index" aria-label="On this page"><a href="#overview">نمای کلی</a><a href="#prepare">آماده‌سازی</a><a href="#run">اجرا</a><a href="#behavior">عملکرد</a><a href="#report">گزارش</a><a href="#validate">بررسی نتیجه</a><a href="#related">منابع</a></nav>
 <a class="back-link" href="polysurface-to-extrusion.html">English</a>
 <a class="back-link" href="../../nexonest.html">بازگشت به NexoNest</a></aside>
-<main id="content"><header id="overview" class="reference-header">
+<main id="content"><p class="print-only">NexoNest · آموزش Rhino 8</p><header id="overview" class="reference-header">
 <p class="eyebrow">NexoNest / Rhino 8</p>
 <h1>تبدیل پلی‌سرفیس به Extrusion</h1>
 <p class="lead">آموزش استفاده از اسکریپت Python برای کاهش پیچیدگی ذخیره‌سازی هندسه‌های سازگار در Rhino.</p>
-<p class="downloads"><a href="brep_to_extrusion.py" download>دانلود اسکریپت Python (.py)</a></p>
+<p class="downloads"><a href="polysurface-to-extrusion-fa.pdf" download>دانلود آموزش فارسی (PDF)</a> <a href="brep_to_extrusion.py" download>دانلود اسکریپت Python (.py)</a></p>
 <p>Extrusion در راینو می‌تواند شکل را با پروفیل و مسیر مستقیم ذخیره کند. تبدیل باکس‌ها و منشورهای مناسب ممکن است حجم فایل را کاهش دهد. میزان کاهش به محتوای فایل بستگی دارد.</p>
 </header>
 <section id="prepare"><h2>۱ · آماده‌سازی</h2>
@@ -44,4 +61,4 @@
 <ol><li>دستور <bdi><code>SelExtrusion</code></bdi> را اجرا کن و با دستور <bdi><code>What</code></bdi> نوع آبجکت نمونه را بررسی کن.</li><li>با <bdi><code>Check</code></bdi> اعتبار هندسه نمونه را بررسی کن. لایه، متریال و ظاهر را با نسخه اولیه مقایسه کن. اطلاعات وابسته به Face ممکن است نیاز به بررسی جداگانه داشته باشند.</li><li>با SaveAs فایل را با نام جدید ذخیره کن و اندازه دو فایل را مقایسه کن. فایل پشتیبان .3dmbak را در مقایسه حساب نکن.</li></ol>
 <p>در صورت نتیجه نامطلوب از Undo استفاده کن یا کپی اولیه را دوباره باز کن.</p></section>
 <section id="related"><h2>منابع مرتبط</h2>
-<p><a href="what.html">راهنمای What در Rhino</a> · <a href="https://docs.mcneel.com/rhino/8/help/en-us/commands/useextrusions.htm">راهنمای رسمی Extrusion در Rhino</a></p></section></main></div></body></html>
+<p><a href="what.html">راهنمای What در Rhino</a> · <a href="https://docs.mcneel.com/rhino/8/help/en-us/commands/useextrusions.htm">راهنمای رسمی Extrusion در Rhino</a></p></section><p class="print-only"><a href="https://nexonest.com/education/rhino/brep_to_extrusion.py">دانلود اسکریپت Python</a> · <a href="https://nexonest.com/education/rhino/polysurface-to-extrusion-fa.html">نسخه آنلاین آموزش</a></p></main></div></body></html>

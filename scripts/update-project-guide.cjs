@@ -69,6 +69,11 @@ function generate() {
   ];
   for (const project of brief.projects) {
     if (!fs.existsSync(path.join(root, project.url))) throw new Error(`Missing project route: ${project.url}`);
+    // Standalone Rhino lessons use static HTML.
+    if (project.categories.includes('education') && project.url.startsWith('education/rhino/') && project.url.endsWith('.html')) {
+      lines.push(`| ${cell(project.id)} | Static Rhino lesson | ${link(project.url)} | ${cell(project.categories.join(', '))} / ${cell(project.subcategories.join(', '))} |`);
+      continue;
+    }
     // Registration owns its own page; it does not use the editorial renderer.
     if (project.id === 'p_computational_thinking_workshop_1' && project.url === 'CTworkshop01.html') {
       lines.push(`| ${cell(project.id)} | Standalone registration | ${link(project.url)} | ${cell(project.categories.join(', '))} / ${cell(project.subcategories.join(', '))} |`);

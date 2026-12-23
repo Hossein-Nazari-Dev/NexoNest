@@ -2813,9 +2813,9 @@ Automatic realtime prose maintenance is not guaranteed by a Markdown file.
 <!-- generated-reference:start -->
 ### Source snapshot
 
-SHA-256 of 315 application/configuration/integration/tool/asset files:
+SHA-256 of 326 application/configuration/integration/tool/asset files:
 
-`4549efe973a279e179753325ae00122cb2b198f527d31681c4a9c6021870eca2`
+`010f01b8e0c9d21706f1fdc289983a2cb7eb1f631f5d78e4eb1694e6502e4814`
 
 Includes current working-tree bytes, including local backend changes and media.
 Excludes this guide, root README/AGENTS, hidden internals and scratch directories.
@@ -2830,6 +2830,8 @@ This is a content fingerprint, not a Git commit or deployment identifier.
 | p_archicast_season_01 | Standalone podcast season | [archicast/season-01.html](archicast/season-01.html) | podcast / archicast-season-01 |
 | p_computational_thinking_workshop_1 | Standalone registration | [CTworkshop01.html](CTworkshop01.html) | events, education / workshop |
 | p_nexosolve | nexosolve | [projects-pages/nexoSolve.html](projects-pages/nexoSolve.html) | products / grasshopper-plugins, windows-apps |
+| p_rhino_extrusion | Static Rhino lesson | [education/rhino/polysurface-to-extrusion.html](education/rhino/polysurface-to-extrusion.html) | education / rhino, comp-geo |
+| p_rhino_what | Static Rhino lesson | [education/rhino/what.html](education/rhino/what.html) | education / rhino, comp-geo |
 | p_nexorhino | nexorhino | [projects-pages/nexoRhino.html](projects-pages/nexoRhino.html) | products / developer-tools |
 | p_design_suite | design-suite | [projects-pages/nexonestDesignSuite.html](projects-pages/nexonestDesignSuite.html) | products / developer-tools |
 | p_nexobreak | nexobreak | [projects-pages/nexoBreak.html](projects-pages/nexoBreak.html) | products / rhino-plugins |
@@ -3489,6 +3491,7 @@ All non-hidden, non-scratch repository files are listed. Inventory inclusion doe
 | [css/components.css](css/components.css) | 12251 |
 | [css/curvadapt-wiki.css](css/curvadapt-wiki.css) | 108 |
 | [css/design-suite.css](css/design-suite.css) | 8673 |
+| [css/education-rhino.css](css/education-rhino.css) | 806 |
 | [css/events.css](css/events.css) | 10609 |
 | [css/home.css](css/home.css) | 5344 |
 | [css/layout.css](css/layout.css) | 4531 |
@@ -3506,11 +3509,21 @@ All non-hidden, non-scratch repository files are listed. Inventory inclusion doe
 | [css/webinar-archive.css](css/webinar-archive.css) | 8454 |
 | [css/workshop.css](css/workshop.css) | 11555 |
 | [curvadapt-wiki.html](curvadapt-wiki.html) | 33334 |
-| [data/projects-brief.json](data/projects-brief.json) | 16160 |
+| [data/projects-brief.json](data/projects-brief.json) | 17176 |
 | [data/projects-jsons/curvadapt.json](data/projects-jsons/curvadapt.json) | 5705 |
 | [data/projects-jsons/tectotrack.json](data/projects-jsons/tectotrack.json) | 3026 |
+| [education/rhino/brep_to_extrusion.py](education/rhino/brep_to_extrusion.py) | 3107 |
+| [education/rhino/polysurface-to-extrusion-fa.html](education/rhino/polysurface-to-extrusion-fa.html) | 7659 |
+| [education/rhino/polysurface-to-extrusion.html](education/rhino/polysurface-to-extrusion.html) | 5294 |
+| [education/rhino/useextrusions.3dm](education/rhino/useextrusions.3dm) | 200055685 |
+| [education/rhino/useextrusions.3dm.rhl](education/rhino/useextrusions.3dm.rhl) | 52 |
+| [education/rhino/useextrusions.3dmbak](education/rhino/useextrusions.3dmbak) | 20444906 |
+| [education/rhino/what-fa.html](education/rhino/what-fa.html) | 5055 |
+| [education/rhino/what-fa.pdf](education/rhino/what-fa.pdf) | 60430 |
+| [education/rhino/what.3dm](education/rhino/what.3dm) | 119416 |
+| [education/rhino/what.html](education/rhino/what.html) | 9267 |
 | [events/architect-sustainable-design/index.html](events/architect-sustainable-design/index.html) | 15599 |
-| [events/index.html](events/index.html) | 10108 |
+| [events/index.html](events/index.html) | 10550 |
 | [events/sustainable-development/index.html](events/sustainable-development/index.html) | 22112 |
 | [files/CV.pdf](files/CV.pdf) | 319151 |
 | [files/Portfolio_Academic.pdf](files/Portfolio_Academic.pdf) | 131441 |
@@ -3556,7 +3569,7 @@ All non-hidden, non-scratch repository files are listed. Inventory inclusion doe
 | [js/workshop.js](js/workshop.js) | 7329 |
 | [licenses/nexorhino.html](licenses/nexorhino.html) | 5564 |
 | [newsletter.html](newsletter.html) | 13235 |
-| [nexonest.html](nexonest.html) | 10080 |
+| [nexonest.html](nexonest.html) | 10285 |
 | [nexorhino/geometry.html](nexorhino/geometry.html) | 3384755 |
 | [nexosolve-wiki.html](nexosolve-wiki.html) | 16779 |
 | [portfolio.html](portfolio.html) | 39246 |
@@ -3597,9 +3610,9 @@ All non-hidden, non-scratch repository files are listed. Inventory inclusion doe
 | [scripts/test-webinar.cjs](scripts/test-webinar.cjs) | 13261 |
 | [scripts/test-workshop-browser.cjs](scripts/test-workshop-browser.cjs) | 6283 |
 | [scripts/test-workshop.cjs](scripts/test-workshop.cjs) | 10118 |
-| [scripts/update-project-guide.cjs](scripts/update-project-guide.cjs) | 8634 |
-| [scripts/update-seo.cjs](scripts/update-seo.cjs) | 9035 |
-| [sitemap.xml](sitemap.xml) | 2369 |
+| [scripts/update-project-guide.cjs](scripts/update-project-guide.cjs) | 9011 |
+| [scripts/update-seo.cjs](scripts/update-seo.cjs) | 9165 |
+| [sitemap.xml](sitemap.xml) | 2625 |
 | [work/nexonest-admin-wireframe.html](work/nexonest-admin-wireframe.html) | 4990 |
 
 Root handoff files excluded from the fingerprint: [README.md](README.md), [AGENTS.md](AGENTS.md), [PROJECT_GUIDE.md](PROJECT_GUIDE.md).
