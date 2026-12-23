@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تبدیل پلی‌سرفیس به Extrusion | NexoNest</title><meta name="description" content="آموزش اجرای اسکریپت تبدیل پلی‌سرفیس به Extrusion در Rhino 8">
+<link rel="canonical" href="https://nexonest.com/education/rhino/polysurface-to-extrusion-fa.html">
+<link rel="icon" href="../../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../css/tokens.css"><link rel="stylesheet" href="../../css/nexorhino-learning.css"><link rel="stylesheet" href="../../css/education-rhino.css">
+<style>@font-face{font-family:Vazir;src:url("../../assets/fonts/Vazir-Regular.woff2")}@font-face{font-family:Vazir;src:url("../../assets/fonts/Vazir-Bold.woff2");font-weight:700}body,h1,h2,h3,.class-index a{font-family:Vazir,Arial,sans-serif}body{line-height:2}h1{letter-spacing:0;line-height:1.6}h2{font-weight:700}bdi,code{direction:ltr;unicode-bidi:isolate}.reference-sidebar{border-right:0;border-left:1px solid #b9cec6}@media(max-width:800px){.reference-sidebar{border-left:0}}</style>
+<meta property="og:title" content="تبدیل پلی‌سرفیس به Extrusion | NexoNest">
+<meta property="og:description" content="آموزش اجرای اسکریپت تبدیل پلی‌سرفیس به Extrusion در Rhino 8">
+<meta property="og:url" content="https://nexonest.com/education/rhino/polysurface-to-extrusion-fa.html">
+<meta property="og:site_name" content="NexoNest">
+<meta property="og:locale" content="fa_IR">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://nexonest.com/assets/profile-formal-v2.png">
+<meta property="og:image:alt" content="Hossein Nazari — computational design and research">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="تبدیل پلی‌سرفیس به Extrusion | NexoNest">
+<meta name="twitter:description" content="آموزش اجرای اسکریپت تبدیل پلی‌سرفیس به Extrusion در Rhino 8">
+<meta name="twitter:image" content="https://nexonest.com/assets/profile-formal-v2.png">
+<meta name="twitter:image:alt" content="Hossein Nazari — computational design and research">
+</head><body><div class="reference-layout"><aside class="reference-sidebar">
+<a class="brand" href="../../nexonest.html"><img src="../../assets/logo.svg" width="44" height="44" alt="">Rhino tutorials <span>NexoNest</span></a>
+<nav class="class-index" aria-label="On this page"><a href="#overview">نمای کلی</a><a href="#prepare">آماده‌سازی</a><a href="#run">اجرا</a><a href="#behavior">عملکرد</a><a href="#report">گزارش</a><a href="#validate">بررسی نتیجه</a><a href="#related">منابع</a></nav>
+<a class="back-link" href="polysurface-to-extrusion.html">English</a>
+<a class="back-link" href="../../nexonest.html">بازگشت به NexoNest</a></aside>
+<main id="content"><header id="overview" class="reference-header">
+<p class="eyebrow">NexoNest / Rhino 8</p>
+<h1>تبدیل پلی‌سرفیس به Extrusion</h1>
+<p class="lead">آموزش استفاده از اسکریپت Python برای کاهش پیچیدگی ذخیره‌سازی هندسه‌های سازگار در Rhino.</p>
+<p class="downloads"><a href="brep_to_extrusion.py" download>دانلود اسکریپت Python (.py)</a></p>
+<p>Extrusion در راینو می‌تواند شکل را با پروفیل و مسیر مستقیم ذخیره کند. تبدیل باکس‌ها و منشورهای مناسب ممکن است حجم فایل را کاهش دهد. میزان کاهش به محتوای فایل بستگی دارد.</p>
+</header>
+<section id="prepare"><h2>۱ · آماده‌سازی</h2>
+<ol><li>اسکریپت را دانلود کن و در پوشه‌ای روی کامپیوتر نگه دار.</li><li>از فایل Rhino یک کپی بگیر. اسکریپت هندسه آبجکت‌های سند باز را جایگزین می‌کند.</li><li>فایل کپی را در Rhino 8 باز کن. برای اندازه‌گیری، حجم فایل و تعداد Extrusionها را پیش از اجرا یادداشت کن.</li></ol></section>
+<section id="run"><h2>۲ · اجرای اسکریپت</h2>
+<ol><li>در خط فرمان Rhino دستور <bdi><code>ScriptEditor</code></bdi> را اجرا کن.</li><li>در ویرایشگر، فایل <bdi><code>brep_to_extrusion.py</code></bdi> را با Open باز کن.</li><li>دکمه Run را بزن. نیازی به انتخاب آبجکت‌ها نیست.</li><li>صبر کن تا گزارش پایان اجرا نمایش داده شود. برای دیدن تاریخچه فرمان‌ها در Rhino کلید F2 را بزن.</li></ol></section>
+<section id="behavior"><h2>۳ · اسکریپت چه می‌کند؟</h2>
+<p>اسکریپت پلی‌سرفیس‌های قابل‌ویرایش سند را بررسی می‌کند. برای حجم‌های بسته و معتبر، سطح‌های مسطح موازی را به‌عنوان نامزد سطح انتهایی آزمایش می‌کند. اگر ساخت Extrusion و مقایسه Brep با تلرانس سند موفق باشد، هندسه آبجکت را جایگزین می‌کند.</p>
+<p>باکس نمونه مناسبی برای آزمایش است. این نسخه پروفیل دارای سوراخ و برش مورب را پشتیبانی نمی‌کند. مقایسه ساختاری ممکن است بعضی شکل‌های قابل‌تبدیل را هم رد کند. آبجکت‌های مخفی، قفل‌شده و مرجع بررسی نمی‌شوند. اسکریپت فایل را خودکار ذخیره نمی‌کند.</p></section>
+<section id="report"><h2>۴ · خواندن گزارش</h2>
+<dl><dt><bdi>Polysurfaces</bdi></dt><dd>تعداد پلی‌سرفیس‌های واردشده به بررسی.</dd><dt><bdi>Converted</bdi></dt><dd>تعداد جایگزینی‌های موفق.</dd><dt><bdi>Skipped</bdi></dt><dd>موارد ردشده یا غیرقابل‌تبدیل.</dd><dt><bdi>Failed</bdi></dt><dd>مواردی که پردازش یا جایگزینی آن‌ها با خطا روبه‌رو شده است.</dd></dl>
+<p>اگر Converted صفر است، گزارش خطا را بررسی کن. شکل ظاهری باکس پس از تبدیل معمولاً ثابت می‌ماند.</p></section>
+<section id="validate"><h2>۵ · بررسی نتیجه و حجم فایل</h2>
+<ol><li>دستور <bdi><code>SelExtrusion</code></bdi> را اجرا کن و با دستور <bdi><code>What</code></bdi> نوع آبجکت نمونه را بررسی کن.</li><li>با <bdi><code>Check</code></bdi> اعتبار هندسه نمونه را بررسی کن. لایه، متریال و ظاهر را با نسخه اولیه مقایسه کن. اطلاعات وابسته به Face ممکن است نیاز به بررسی جداگانه داشته باشند.</li><li>با SaveAs فایل را با نام جدید ذخیره کن و اندازه دو فایل را مقایسه کن. فایل پشتیبان .3dmbak را در مقایسه حساب نکن.</li></ol>
+<p>در صورت نتیجه نامطلوب از Undo استفاده کن یا کپی اولیه را دوباره باز کن.</p></section>
+<section id="related"><h2>منابع مرتبط</h2>
+<p><a href="what.html">راهنمای What در Rhino</a> · <a href="https://docs.mcneel.com/rhino/8/help/en-us/commands/useextrusions.htm">راهنمای رسمی Extrusion در Rhino</a></p></section></main></div></body></html>

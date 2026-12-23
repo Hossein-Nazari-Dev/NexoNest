@@ -9,12 +9,24 @@ tags:
   - developer-handoff
   - documentation
 created: 2026-10-09
-reviewed: 2026-12-22
+reviewed: 2026-12-23
 status: maintained
 ---
 
 # NexoNest - Architecture and Developer Handoff
 
+## Rhino polysurface to extrusion tutorial
+
+The Education catalogue links to [the English tutorial](education/rhino/polysurface-to-extrusion.html)
+and its [Persian version](education/rhino/polysurface-to-extrusion-fa.html).
+Both link directly to the single maintained [Python script](education/rhino/brep_to_extrusion.py).
+The script operates on the active Rhino document and replaces accepted editable
+polysurfaces. It does not save the document. The tutorial explains preparation,
+execution, report fields, limitations and verification. It recommends using a
+copy because object replacement may affect face-specific data. No Rhino model
+is offered as a tutorial download. The catalogue and SEO generator own the
+index entry and sitemap routes respectively. Rhino runtime behavior requires
+verification in Rhino 8.
 ## Persian typography
 
 Use Vazir as the default and required Persian typeface across website pages,
