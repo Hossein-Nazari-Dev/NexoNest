@@ -21,7 +21,7 @@ The Education catalogue links to [the English tutorial](education/rhino/polysurf
 and offers the [Persian PDF](education/rhino/polysurface-to-extrusion/polysurface-to-extrusion-fa.pdf).
 The English page and PDF link to the [Python script](education/rhino/polysurface-to-extrusion/brep_to_extrusion.py).
 The script operates on the active Rhino document and replaces accepted editable
-polysurfaces. It does not save the document. The tutorial includes a locally hosted video with native playback controls. The tutorial uses RunPythonScript for execution and explains preparation,
+polysurfaces. It does not save the document. The tutorial includes a locally hosted video with native playback controls and the download control hidden where supported. The tutorial uses RunPythonScript for execution and explains preparation,
 execution, report fields, limitations and verification. It recommends using a
 copy because object replacement may affect face-specific data. No Rhino model
 is offered as a tutorial download. The catalogue and SEO generator own the
@@ -2815,7 +2815,7 @@ Automatic realtime prose maintenance is not guaranteed by a Markdown file.
 
 SHA-256 of 328 application/configuration/integration/tool/asset files:
 
-`4c2c317b1ff6073f15231eeae405a7eb90a4fb8eb6d3091fb94d09c7138d536f`
+`6ffb09bbeff88aaee227df2452d9b7f0bad7f46623297c119e7dafee7b2e9264`
 
 Includes current working-tree bytes, including local backend changes and media.
 Excludes this guide, root README/AGENTS, hidden internals and scratch directories.
@@ -3516,7 +3516,7 @@ All non-hidden, non-scratch repository files are listed. Inventory inclusion doe
 | [data/projects-jsons/tectotrack.json](data/projects-jsons/tectotrack.json) | 3026 |
 | [education/rhino/polysurface-to-extrusion.html](education/rhino/polysurface-to-extrusion.html) | 403 |
 | [education/rhino/polysurface-to-extrusion/brep_to_extrusion.py](education/rhino/polysurface-to-extrusion/brep_to_extrusion.py) | 3107 |
-| [education/rhino/polysurface-to-extrusion/index.html](education/rhino/polysurface-to-extrusion/index.html) | 6165 |
+| [education/rhino/polysurface-to-extrusion/index.html](education/rhino/polysurface-to-extrusion/index.html) | 6076 |
 | [education/rhino/polysurface-to-extrusion/polysurface-to-extrusion-fa.pdf](education/rhino/polysurface-to-extrusion/polysurface-to-extrusion-fa.pdf) | 86501 |
 | [education/rhino/polysurface-to-extrusion/tutorial.mp4](education/rhino/polysurface-to-extrusion/tutorial.mp4) | 14356595 |
 | [education/rhino/what.html](education/rhino/what.html) | 343 |
