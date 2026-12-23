@@ -142,10 +142,10 @@
         "title": "What in Rhino",
         "excerpt": "Inspect object types and geometry reports with What. Learn to distinguish open geometry from invalid Breps and verify results with Check.",
         "url": "education/rhino/what.html",
-        "icon": "assets/icons/nexorhino.svg",
+        "icon": "assets/icons/rhino-what.svg",
         "categories": ["education"],
         "subcategories": ["rhino", "comp-geo"],
-        "image": "assets/icons/nexorhino.svg"
+        "image": "assets/icons/rhino-what.svg"
       },
       {
         "id": "p_nexorhino",

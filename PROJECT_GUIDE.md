@@ -18,8 +18,8 @@ status: maintained
 ## Rhino polysurface to extrusion tutorial
 
 The Education catalogue links to [the English tutorial](education/rhino/polysurface-to-extrusion.html)
-and its [Persian version](education/rhino/polysurface-to-extrusion-fa.html).
-Both link directly to the single maintained [Python script](education/rhino/brep_to_extrusion.py).
+and offers the [Persian PDF](education/rhino/polysurface-to-extrusion-fa.pdf).
+The English page and PDF link to the [Python script](education/rhino/brep_to_extrusion.py).
 The script operates on the active Rhino document and replaces accepted editable
 polysurfaces. It does not save the document. The tutorial explains preparation,
 execution, report fields, limitations and verification. It recommends using a
@@ -2813,9 +2813,9 @@ Automatic realtime prose maintenance is not guaranteed by a Markdown file.
 <!-- generated-reference:start -->
 ### Source snapshot
 
-SHA-256 of 326 application/configuration/integration/tool/asset files:
+SHA-256 of 328 application/configuration/integration/tool/asset files:
 
-`010f01b8e0c9d21706f1fdc289983a2cb7eb1f631f5d78e4eb1694e6502e4814`
+`0a568f622cab64e00f6ba69d93a3c6701a20ad2c7b9744669b9b2a69bf140cee`
 
 Includes current working-tree bytes, including local backend changes and media.
 Excludes this guide, root README/AGENTS, hidden internals and scratch directories.
@@ -3334,8 +3334,10 @@ All non-hidden, non-scratch repository files are listed. Inventory inclusion doe
 | [assets/icons/octocity.png](assets/icons/octocity.png) | 87461 |
 | [assets/icons/octoland.png](assets/icons/octoland.png) | 83944 |
 | [assets/icons/octomass.png](assets/icons/octomass.png) | 90370 |
+| [assets/icons/polysurface-extrusion.svg](assets/icons/polysurface-extrusion.svg) | 335 |
 | [assets/icons/printerra.png](assets/icons/printerra.png) | 101062 |
 | [assets/icons/reframing-genericity.svg](assets/icons/reframing-genericity.svg) | 449 |
+| [assets/icons/rhino-what.svg](assets/icons/rhino-what.svg) | 342 |
 | [assets/icons/sustainable-design-workshop.svg](assets/icons/sustainable-design-workshop.svg) | 340 |
 | [assets/icons/tectotrack.png](assets/icons/tectotrack.png) | 53409 |
 | [assets/images/certificates/AI.jpg](assets/images/certificates/AI.jpg) | 709052 |
@@ -3509,15 +3511,15 @@ All non-hidden, non-scratch repository files are listed. Inventory inclusion doe
 | [css/webinar-archive.css](css/webinar-archive.css) | 8454 |
 | [css/workshop.css](css/workshop.css) | 11555 |
 | [curvadapt-wiki.html](curvadapt-wiki.html) | 33334 |
-| [data/projects-brief.json](data/projects-brief.json) | 17176 |
+| [data/projects-brief.json](data/projects-brief.json) | 17202 |
 | [data/projects-jsons/curvadapt.json](data/projects-jsons/curvadapt.json) | 5705 |
 | [data/projects-jsons/tectotrack.json](data/projects-jsons/tectotrack.json) | 3026 |
 | [education/rhino/brep_to_extrusion.py](education/rhino/brep_to_extrusion.py) | 3107 |
-| [education/rhino/polysurface-to-extrusion-fa.html](education/rhino/polysurface-to-extrusion-fa.html) | 7659 |
-| [education/rhino/polysurface-to-extrusion.html](education/rhino/polysurface-to-extrusion.html) | 5294 |
-| [education/rhino/useextrusions.3dm](education/rhino/useextrusions.3dm) | 200055685 |
+| [education/rhino/polysurface-to-extrusion-fa.pdf](education/rhino/polysurface-to-extrusion-fa.pdf) | 86310 |
+| [education/rhino/polysurface-to-extrusion.html](education/rhino/polysurface-to-extrusion.html) | 5395 |
+| [education/rhino/useextrusions.3dm](education/rhino/useextrusions.3dm) | 16872105 |
 | [education/rhino/useextrusions.3dm.rhl](education/rhino/useextrusions.3dm.rhl) | 52 |
-| [education/rhino/useextrusions.3dmbak](education/rhino/useextrusions.3dmbak) | 20444906 |
+| [education/rhino/useextrusions.3dmbak](education/rhino/useextrusions.3dmbak) | 200055685 |
 | [education/rhino/what-fa.html](education/rhino/what-fa.html) | 5055 |
 | [education/rhino/what-fa.pdf](education/rhino/what-fa.pdf) | 60430 |
 | [education/rhino/what.3dm](education/rhino/what.3dm) | 119416 |
@@ -3611,8 +3613,8 @@ All non-hidden, non-scratch repository files are listed. Inventory inclusion doe
 | [scripts/test-workshop-browser.cjs](scripts/test-workshop-browser.cjs) | 6283 |
 | [scripts/test-workshop.cjs](scripts/test-workshop.cjs) | 10118 |
 | [scripts/update-project-guide.cjs](scripts/update-project-guide.cjs) | 9011 |
-| [scripts/update-seo.cjs](scripts/update-seo.cjs) | 9165 |
-| [sitemap.xml](sitemap.xml) | 2625 |
+| [scripts/update-seo.cjs](scripts/update-seo.cjs) | 9113 |
+| [sitemap.xml](sitemap.xml) | 2531 |
 | [work/nexonest-admin-wireframe.html](work/nexonest-admin-wireframe.html) | 4990 |
 
 Root handoff files excluded from the fingerprint: [README.md](README.md), [AGENTS.md](AGENTS.md), [PROJECT_GUIDE.md](PROJECT_GUIDE.md).

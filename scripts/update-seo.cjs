@@ -34,7 +34,7 @@ function escape(value) {
 }
 const files = ['index.html', 'nexonest.html', 'portfolio.html', 'newsletter.html', 'events/index.html', 'events/sustainable-development/index.html', 'events/architect-sustainable-design/index.html',
   'curvadapt-wiki.html', 'nexosolve-wiki.html',
-  'licenses/nexorhino.html', 'archicast/season-01.html', 'nexorhino/geometry.html', 'education/rhino/what.html', 'education/rhino/polysurface-to-extrusion.html', 'education/rhino/polysurface-to-extrusion-fa.html',
+  'licenses/nexorhino.html', 'archicast/season-01.html', 'nexorhino/geometry.html', 'education/rhino/what.html', 'education/rhino/polysurface-to-extrusion.html',
   ...fs.readdirSync(path.join(root, 'projects-pages')).filter(f => f.endsWith('.html')).sort().map(f => `projects-pages/${f}`)];
 const urls = [];
 const titles = new Set();
