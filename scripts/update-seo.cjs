@@ -5,6 +5,9 @@ const path = require('node:path');
 const vm = require('node:vm');
 const assert = require('node:assert/strict');
 const root = path.resolve(__dirname, '..');
+const defaultSocialImage = 'https://nexonest.com/assets/social-cover.png';
+const legacyDefaultSocialImage = 'https://nexonest.com/assets/profile-formal-v2.png';
+const defaultSocialAlt = 'NexoNest - Computational Design, Tools, Research';
 const mode = process.argv[2];
 assert(['--write', '--check'].includes(mode), 'Use --write or --check');
 const read = file => fs.readFileSync(path.join(root, file), 'utf8');
@@ -112,14 +115,15 @@ for (const file of files) {
   html = meta(html, 'og:locale', /<html[^>]*lang="fa"/.test(html) ? 'fa_IR' : 'en_US', true);
   if (!/property="og:type"/.test(html)) html = meta(html, 'og:type', 'website', true);
   const image = html.match(/property="og:image" content="([^"]+)"/)?.[1];
-  // Social cards need a raster image. Use the existing author portrait when only an SVG logo exists.
-  const socialImage = image && !/\.svg(?:\?|$)/i.test(image) ? image : 'https://nexonest.com/assets/profile-formal-v2.png';
+  // Preserve page-specific raster covers; migrate the former default portrait and SVG fallbacks.
+  const usesDefaultSocialImage = !image || image === legacyDefaultSocialImage || image === defaultSocialImage || /\.svg(?:\?|$)/i.test(image);
+  const socialImage = usesDefaultSocialImage ? defaultSocialImage : image;
   assert(fs.existsSync(path.join(root, new URL(socialImage).pathname)), `Missing social image: ${file}`);
   html = meta(html, 'og:image', socialImage, true);
   const imageAlt = html.match(/property="og:image:alt" content="([^"]+)"/)?.[1];
-  const socialAlt = imageAlt ? decode(imageAlt) : 'Hossein Nazari — computational design and research';
+  const socialAlt = usesDefaultSocialImage ? defaultSocialAlt : (imageAlt ? decode(imageAlt) : decode(title));
   html = meta(html, 'og:image:alt', socialAlt, true);
-  html = meta(html, 'twitter:card', 'summary');
+  html = meta(html, 'twitter:card', usesDefaultSocialImage ? 'summary_large_image' : 'summary');
   html = meta(html, 'twitter:title', decode(title));
   html = meta(html, 'twitter:description', decode(description));
   html = meta(html, 'twitter:image', socialImage);

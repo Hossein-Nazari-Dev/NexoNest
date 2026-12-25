@@ -2561,14 +2561,28 @@ headings and links; JavaScript still enhances navigation, media and dialogs.
 Interactive PDF/video controls need JavaScript; this is not a complete static
 replacement for those features. Existing CSS and visual layouts are unchanged.
 
-The same command synchronizes Open Graph/Twitter metadata from each page's
-existing title and search description across 23 indexable pages, using existing
-raster imagery (the author portrait replaces unsupported SVG social images).
+The same command synchronizes Open Graph/Twitter metadata from each indexable
+page's existing title and search description.
 It emits matching CreativeWork records and a deterministic sitemap containing
 all those canonical routes, including both Code Junkyard pages and license terms.
 Project runtime preserves the concise initial description and its OG equivalent.
 Mixed-case filenames and public URLs remain unchanged. Social previews are
 metadata only; no new artwork, rating, release date or product claim is invented.
+
+Reviewed 2026-12-25: [the brand social cover](assets/social-cover.png) is the
+default Open Graph and Twitter image. The SEO generator owns this fallback for
+missing images, SVG images and the former default author portrait, using its
+absolute public URL, brand alt text and `summary_large_image` Twitter card.
+The supplied cover is published as the matching 1731 x 909 PNG for raster
+preview compatibility. Explicit page-specific raster covers retain their URLs,
+alt text and existing summary card type; this preserves the three webinar
+covers and the NexoSolve and NexoPider product covers. In-page portraits,
+product media and webinar artwork are independent and unchanged. Missing local
+social assets fail generation. Social services may cache older cards even after
+the HTML and image are published; their refresh timing is outside site control.
+Run `node scripts/test-social-covers.cjs` to verify every sitemap page's two
+image tags, card type, alt text and local asset, including the dedicated-cover
+regression list (update that list when intentionally adding a dedicated cover).
 
 `project-template.html` is explicitly `noindex, follow` and omitted from the
 sitemap because it contains authoring placeholders. The workshop registration
@@ -2881,9 +2895,9 @@ Automatic realtime prose maintenance is not guaranteed by a Markdown file.
 <!-- generated-reference:start -->
 ### Source snapshot
 
-SHA-256 of 330 application/configuration/integration/tool/asset files:
+SHA-256 of 332 application/configuration/integration/tool/asset files:
 
-`87e1b8058a658a79c45cb364943ffef365d92bbf3048c6b3f7ceef39bb230a78`
+`63b07897515e1e4fe39d5e1754110f461f2f465d904471b5ccb734e213e4a9d0`
 
 Includes current working-tree bytes, including local backend changes and media.
 Excludes this guide, root README/AGENTS, hidden internals and scratch directories.
@@ -3360,7 +3374,7 @@ All non-hidden, non-scratch repository files are listed. Inventory inclusion doe
 | [CTworkshop01.html](CTworkshop01.html) | 21852 |
 | [Local-Contact-Exports/NexoNest-Iran-Mobile-Contacts.xlsx](Local-Contact-Exports/NexoNest-Iran-Mobile-Contacts.xlsx) | 5913 |
 | [README.txt](README.txt) | 29 |
-| [archicast/season-01.html](archicast/season-01.html) | 12038 |
+| [archicast/season-01.html](archicast/season-01.html) | 12032 |
 | [assets/audio/archicast/season-01/episode-01.mp3](assets/audio/archicast/season-01/episode-01.mp3) | 30682636 |
 | [assets/audio/archicast/season-01/episode-02.mp3](assets/audio/archicast/season-01/episode-02.mp3) | 28168060 |
 | [assets/audio/archicast/season-01/episode-03.mp3](assets/audio/archicast/season-01/episode-03.mp3) | 11255166 |
@@ -3519,6 +3533,7 @@ All non-hidden, non-scratch repository files are listed. Inventory inclusion doe
 | [assets/profile-formal-v2.webp](assets/profile-formal-v2.webp) | 19664 |
 | [assets/profile-formal.png](assets/profile-formal.png) | 1942853 |
 | [assets/profile.jpg](assets/profile.jpg) | 1093645 |
+| [assets/social-cover.png](assets/social-cover.png) | 1104795 |
 | [assets/vendor/pdfjs/LICENSE](assets/vendor/pdfjs/LICENSE) | 10174 |
 | [assets/vendor/pdfjs/README.md](assets/vendor/pdfjs/README.md) | 325 |
 | [assets/vendor/pdfjs/pdf.min.mjs](assets/vendor/pdfjs/pdf.min.mjs) | 352645 |
@@ -3578,17 +3593,17 @@ All non-hidden, non-scratch repository files are listed. Inventory inclusion doe
 | [css/ux.css](css/ux.css) | 1930 |
 | [css/webinar-archive.css](css/webinar-archive.css) | 8454 |
 | [css/workshop.css](css/workshop.css) | 11555 |
-| [curvadapt-wiki.html](curvadapt-wiki.html) | 33334 |
+| [curvadapt-wiki.html](curvadapt-wiki.html) | 33328 |
 | [data/projects-brief.json](data/projects-brief.json) | 16861 |
 | [data/projects-jsons/curvadapt.json](data/projects-jsons/curvadapt.json) | 5705 |
 | [data/projects-jsons/tectotrack.json](data/projects-jsons/tectotrack.json) | 3026 |
 | [education/rhino/polysurface-to-extrusion.html](education/rhino/polysurface-to-extrusion.html) | 403 |
 | [education/rhino/polysurface-to-extrusion/brep_to_extrusion.py](education/rhino/polysurface-to-extrusion/brep_to_extrusion.py) | 3107 |
-| [education/rhino/polysurface-to-extrusion/index.html](education/rhino/polysurface-to-extrusion/index.html) | 6076 |
+| [education/rhino/polysurface-to-extrusion/index.html](education/rhino/polysurface-to-extrusion/index.html) | 6070 |
 | [education/rhino/polysurface-to-extrusion/polysurface-to-extrusion-fa.pdf](education/rhino/polysurface-to-extrusion/polysurface-to-extrusion-fa.pdf) | 86501 |
 | [education/rhino/polysurface-to-extrusion/tutorial.mp4](education/rhino/polysurface-to-extrusion/tutorial.mp4) | 14356595 |
 | [education/rhino/what.html](education/rhino/what.html) | 343 |
-| [education/rhino/what/index.html](education/rhino/what/index.html) | 9282 |
+| [education/rhino/what/index.html](education/rhino/what/index.html) | 9276 |
 | [education/rhino/what/what-fa.html](education/rhino/what/what-fa.html) | 5056 |
 | [education/rhino/what/what-fa.pdf](education/rhino/what/what-fa.pdf) | 60430 |
 | [education/rhino/what/what.3dm](education/rhino/what/what.3dm) | 119416 |
@@ -3597,7 +3612,7 @@ All non-hidden, non-scratch repository files are listed. Inventory inclusion doe
 | [events/sustainable-development/index.html](events/sustainable-development/index.html) | 22112 |
 | [files/CV.pdf](files/CV.pdf) | 319151 |
 | [files/Portfolio_Academic.pdf](files/Portfolio_Academic.pdf) | 131441 |
-| [index.html](index.html) | 3666 |
+| [index.html](index.html) | 3660 |
 | [integrations/google-apps-script/ADMIN.md](integrations/google-apps-script/ADMIN.md) | 8751 |
 | [integrations/google-apps-script/AdminConsole.gs](integrations/google-apps-script/AdminConsole.gs) | 27507 |
 | [integrations/google-apps-script/AdminConsoleView.html](integrations/google-apps-script/AdminConsoleView.html) | 81800 |
@@ -3637,32 +3652,32 @@ All non-hidden, non-scratch repository files are listed. Inventory inclusion doe
 | [js/state.js](js/state.js) | 3441 |
 | [js/ux.js](js/ux.js) | 4538 |
 | [js/workshop.js](js/workshop.js) | 7329 |
-| [licenses/nexorhino.html](licenses/nexorhino.html) | 5564 |
-| [newsletter.html](newsletter.html) | 13235 |
-| [nexonest.html](nexonest.html) | 10277 |
-| [nexorhino/geometry.html](nexorhino/geometry.html) | 3384755 |
-| [nexosolve-wiki.html](nexosolve-wiki.html) | 16779 |
-| [portfolio.html](portfolio.html) | 39246 |
+| [licenses/nexorhino.html](licenses/nexorhino.html) | 5558 |
+| [newsletter.html](newsletter.html) | 13229 |
+| [nexonest.html](nexonest.html) | 10271 |
+| [nexorhino/geometry.html](nexorhino/geometry.html) | 3384749 |
+| [nexosolve-wiki.html](nexosolve-wiki.html) | 16773 |
+| [portfolio.html](portfolio.html) | 39240 |
 | [project-template.html](project-template.html) | 7556 |
-| [projects-pages/abmBootcamp.html](projects-pages/abmBootcamp.html) | 24720 |
-| [projects-pages/buildingAlignment.html](projects-pages/buildingAlignment.html) | 12183 |
-| [projects-pages/climanest.html](projects-pages/climanest.html) | 29022 |
-| [projects-pages/codeJunkyard.html](projects-pages/codeJunkyard.html) | 9523 |
-| [projects-pages/codeJunkyardSession00.html](projects-pages/codeJunkyardSession00.html) | 9202 |
-| [projects-pages/curvAdapt.html](projects-pages/curvAdapt.html) | 22947 |
-| [projects-pages/geoFactory.html](projects-pages/geoFactory.html) | 9132 |
-| [projects-pages/nexoBreak.html](projects-pages/nexoBreak.html) | 19406 |
+| [projects-pages/abmBootcamp.html](projects-pages/abmBootcamp.html) | 24714 |
+| [projects-pages/buildingAlignment.html](projects-pages/buildingAlignment.html) | 12177 |
+| [projects-pages/climanest.html](projects-pages/climanest.html) | 29016 |
+| [projects-pages/codeJunkyard.html](projects-pages/codeJunkyard.html) | 9517 |
+| [projects-pages/codeJunkyardSession00.html](projects-pages/codeJunkyardSession00.html) | 9196 |
+| [projects-pages/curvAdapt.html](projects-pages/curvAdapt.html) | 22941 |
+| [projects-pages/geoFactory.html](projects-pages/geoFactory.html) | 9126 |
+| [projects-pages/nexoBreak.html](projects-pages/nexoBreak.html) | 19400 |
 | [projects-pages/nexoPider.html](projects-pages/nexoPider.html) | 14714 |
-| [projects-pages/nexoRhino.html](projects-pages/nexoRhino.html) | 19026 |
+| [projects-pages/nexoRhino.html](projects-pages/nexoRhino.html) | 19020 |
 | [projects-pages/nexoSolve.html](projects-pages/nexoSolve.html) | 31686 |
-| [projects-pages/nexonestDesignSuite.html](projects-pages/nexonestDesignSuite.html) | 11470 |
-| [projects-pages/octoCity.html](projects-pages/octoCity.html) | 9176 |
-| [projects-pages/octoLand.html](projects-pages/octoLand.html) | 9581 |
-| [projects-pages/octoMass.html](projects-pages/octoMass.html) | 14228 |
-| [projects-pages/prinTerra.html](projects-pages/prinTerra.html) | 17167 |
-| [projects-pages/reframingGenericity.html](projects-pages/reframingGenericity.html) | 10507 |
-| [projects-pages/sustainableDevelopment.html](projects-pages/sustainableDevelopment.html) | 10199 |
-| [projects-pages/techtoTrack.html](projects-pages/techtoTrack.html) | 12491 |
+| [projects-pages/nexonestDesignSuite.html](projects-pages/nexonestDesignSuite.html) | 11464 |
+| [projects-pages/octoCity.html](projects-pages/octoCity.html) | 9170 |
+| [projects-pages/octoLand.html](projects-pages/octoLand.html) | 9575 |
+| [projects-pages/octoMass.html](projects-pages/octoMass.html) | 14222 |
+| [projects-pages/prinTerra.html](projects-pages/prinTerra.html) | 17161 |
+| [projects-pages/reframingGenericity.html](projects-pages/reframingGenericity.html) | 10501 |
+| [projects-pages/sustainableDevelopment.html](projects-pages/sustainableDevelopment.html) | 10193 |
+| [projects-pages/techtoTrack.html](projects-pages/techtoTrack.html) | 12485 |
 | [robots.txt](robots.txt) | 66 |
 | [scripts/test-catalog-recovery.cjs](scripts/test-catalog-recovery.cjs) | 9636 |
 | [scripts/test-curvadapt-browser.cjs](scripts/test-curvadapt-browser.cjs) | 6002 |
@@ -3677,11 +3692,12 @@ All non-hidden, non-scratch repository files are listed. Inventory inclusion doe
 | [scripts/test-project-video.cjs](scripts/test-project-video.cjs) | 3409 |
 | [scripts/test-public-email.cjs](scripts/test-public-email.cjs) | 16847 |
 | [scripts/test-seo-browser.cjs](scripts/test-seo-browser.cjs) | 6949 |
+| [scripts/test-social-covers.cjs](scripts/test-social-covers.cjs) | 2492 |
 | [scripts/test-webinar.cjs](scripts/test-webinar.cjs) | 13261 |
 | [scripts/test-workshop-browser.cjs](scripts/test-workshop-browser.cjs) | 6283 |
 | [scripts/test-workshop.cjs](scripts/test-workshop.cjs) | 10118 |
 | [scripts/update-project-guide.cjs](scripts/update-project-guide.cjs) | 9042 |
-| [scripts/update-seo.cjs](scripts/update-seo.cjs) | 8991 |
+| [scripts/update-seo.cjs](scripts/update-seo.cjs) | 9373 |
 | [scripts/update-webinar-03-preview.cjs](scripts/update-webinar-03-preview.cjs) | 819 |
 | [sitemap.xml](sitemap.xml) | 2523 |
 | [work/nexonest-admin-wireframe.html](work/nexonest-admin-wireframe.html) | 4990 |
