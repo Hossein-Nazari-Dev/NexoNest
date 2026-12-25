@@ -56,6 +56,7 @@ a:hover { text-decoration-thickness: 2px; }
 .site-header a { text-decoration: none; }
 .site-header a:hover { text-decoration: underline; }
 .brand { gap: .55rem; font-weight: 700; }
+.brand img { object-fit: contain; flex-shrink: 0; }
 .site-header nav { flex-wrap: wrap; font-size: .9rem; }
 .skip-link {
   position: absolute;

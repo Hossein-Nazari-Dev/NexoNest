@@ -43,6 +43,39 @@ const urls = [];
 const titles = new Set();
 const descriptions = new Set();
 const catalogue = JSON.parse(read('data/projects-brief.json')).projects;
+const cataloguePages = new Map(catalogue.map(project => [
+  project.url.endsWith('/') ? `${project.url}index.html` : project.url, project
+]));
+assert.equal(cataloguePages.size, catalogue.length, 'Duplicate catalogue destinations');
+
+// The grid's icon is the page identity, independent of social and hero artwork.
+function syncCatalogueIcon(html, file, record) {
+  const site = 'https://nexonest.com/';
+  const icon = new URL(record.icon, site);
+  assert(icon.origin === new URL(site).origin && icon.pathname.startsWith('/assets/'), `Invalid catalogue icon: ${file}`);
+  assert(fs.existsSync(path.join(root, icon.pathname)), `Missing catalogue icon: ${file}`);
+  const href = path.posix.relative(path.posix.dirname(file), icon.pathname.slice(1)) + icon.search;
+  const type = {'.svg':'image/svg+xml', '.png':'image/png', '.jpg':'image/jpeg', '.jpeg':'image/jpeg', '.webp':'image/webp'}[path.extname(icon.pathname).toLowerCase()];
+  assert(type, `Unsupported catalogue icon format: ${file}`);
+  const favicon = `<link rel="icon" href="${escape(href)}" type="${type}">`;
+  const faviconPattern = /<link\b[^>]*\brel="icon"[^>]*>/i;
+  html = faviconPattern.test(html) ? html.replace(faviconPattern, () => favicon) : html.replace('</head>', `${favicon}\n</head>`);
+
+  const id = html.match(/data-project="([^"]+)"/)?.[1];
+  if (id) {
+    context.projectId = id;
+    const project = vm.runInContext('PROJECT_PAGE_DATA[projectId]', context);
+    assert(project && !project.iconText && project.icon, `Missing editorial image icon: ${file}`);
+    assert.equal(new URL(project.icon, new URL(file, site)).href, icon.href, `Editorial icon differs from catalogue: ${file}`);
+    assert(project.iconAlt, `Missing editorial icon alt text: ${file}`);
+  } else {
+    // Standalone pages expose the catalogue icon in the existing brand/navigation link.
+    const brand = /(<a\b[^>]*\bclass="brand"[^>]*>\s*<img\b[^>]*\bsrc=")[^"]+("[^>]*>)/g;
+    assert.equal([...html.matchAll(brand)].length, 1, `Expected one standalone page icon: ${file}`);
+    html = html.replace(brand, (_, before, after) => `${before}${escape(href)}${after}`);
+  }
+  return html;
+}
 const productRecords = Object.fromEntries(catalogue.filter(project => project.product).map(project =>
   [project.id, {id: project.id, title: project.title, url: project.url, product: project.product}]));
 const productScript = read('js/product-status.js');
@@ -64,6 +97,7 @@ for (const record of Object.values(productRecords)) {
 save('js/product-status.js', generatedProductScript);
 for (const file of files) {
   let html = read(file);
+  if (cataloguePages.has(file)) html = syncCatalogueIcon(html, file, cataloguePages.get(file));
   if (file === 'nexonest.html') {
     // Keep direct routes available without JavaScript and while interactive loading recovers.
     const links = catalogue.map(project => {
@@ -129,6 +163,11 @@ for (const file of files) {
   html = meta(html, 'twitter:image', socialImage);
   html = meta(html, 'twitter:image:alt', socialAlt);
   save(file, html);
+}
+// A catalogue destination may intentionally be noindex (e.g. registration).
+// Its icon still follows the same contract without changing search eligibility.
+for (const [file, record] of cataloguePages) {
+  if (!files.includes(file)) save(file, syncCatalogueIcon(read(file), file, record));
 }
 let template = read('project-template.html');
 if (!/name="robots"/.test(template)) template = template.replace('</head>', '<meta name="robots" content="noindex, follow">\n</head>');
