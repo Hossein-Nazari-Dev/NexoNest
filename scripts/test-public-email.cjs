@@ -211,6 +211,37 @@ test('webinar follow-up merges confirmed registrants with newsletter subscribers
   }
   assert.equal(ctx.sendSustainableDesignWebinarNewsletter(), 0);
 });
+test('Webinar 03 invitation uses only unique webinar registration addresses across events and statuses', () => {
+  tables.Newsletter.appendRow(['newsletter-only', '', 'newsletter-only@example.com', '', '', 'subscribed']);
+  ctx.licensePut_('NewsletterDeliveries', ctx.licenseHash_('webinar-03-join-2026-12-25:prior@example.com'), { status: 'sent' });
+  const webinar = tables.WebinarRegistrations = new Sheet(vm.runInContext('WEBINAR_HEADERS', ctx));
+  const register = (email, event, status) => webinar.appendRow(['id', event, email, 'Reader', 'webinar-prereg-v1', status]);
+  register('reader@example.com', 'computational-thinking', 'confirmed');
+  register(' READER@example.com ', 'sustainable-development-introduction', 'pending');
+  register('pending@example.com', 'architect-sustainable-design', 'pending');
+  register('older@example.com', 'sustainable-development-introduction', 'confirmed');
+  register('unclassified@example.com', '', '');
+  register('prior@example.com', 'computational-thinking', 'pending');
+  register('invalid', '', '');
+  register('a,b@example.com', '', '');
+  register('', '', '');
+  assert.equal(ctx.sendComputationalThinkingWebinarNewsletter(), 4);
+  assert.deepEqual(sent.map(mail => mail.to), ['reader@example.com', 'pending@example.com', 'older@example.com', 'unclassified@example.com']);
+  assert.match(sent[0].body, /https:\/\/lms\.art\.ac\.ir\/bbb\/OnlineSession\/125/);
+  assert.match(sent[0].htmlBody, /href="https:\/\/lms\.art\.ac\.ir\/bbb\/OnlineSession\/125"/);
+  assert.match(sent[0].htmlBody, /computational-thinking\/poster\.png/);
+  assert.doesNotMatch(sent[0].htmlBody, /unsubscribe=/);
+  assert.match(sent[0].htmlBody, /cid:nexonestLogo/);
+  assert.match(sent[0].body, /تفکر محاسباتی/);
+  assert.equal(Buffer.from(sent[0].inlineImages.nexonestLogo.bytes).subarray(1, 4).toString(), 'PNG');
+  assert.equal(ctx.sendComputationalThinkingWebinarNewsletter(), 0);
+});
+test('Webinar 03 recipient source fails closed for a missing tab or email header', () => {
+  assert.throws(() => ctx.sendComputationalThinkingWebinarNewsletter(), /tab or headers missing/);
+  tables.WebinarRegistrations = new Sheet(['NotEmail']);
+  assert.throws(() => ctx.sendComputationalThinkingWebinarNewsletter(), /email column missing/);
+  assert.equal(sent.length, 0);
+});
 test('invalid/oversized/unknown requests and lock contention fail closed', () => {
   for (const data of [null, [], {...signup, action: 'typo'}, {...signup, fullName: 'x'.repeat(13000)}])
     assert.equal(post(data).ok, false);

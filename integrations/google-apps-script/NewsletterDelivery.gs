@@ -1,30 +1,10 @@
 // Quota-aware campaign delivery; existing newsletter records remain in Code.gs.
-function sendNewsletterBatch_(campaign, sendEmail = sendNexoBreakCampaignEmail_, addRecipients) {
+function sendNewsletterBatch_(campaign, sendEmail = sendNexoBreakCampaignEmail_, addRecipients, selectRecipients) {
   licenseAdmin_();
   const lock = LockService.getScriptLock();
   if (!lock.tryLock(10000)) return 0;
   try {
-    const sheet = sheet_(NEWSLETTER);
-    if (sheet.getLastRow() < 1) return 0;
-    const values = sheet.getRange(1, 1, sheet.getLastRow(), sheet.getLastColumn()).getValues();
-    const headers = values[0].map(value => nbNormalizeHeader_(value));
-    const emailIndex = nbHeaderIndex_(headers, ['email', 'email address', 'emailatconsent', 'email at consent']);
-    const statusIndex = nbHeaderIndex_(headers, ['status', 'subscription status']);
-    const nameIndex = nbHeaderIndex_(headers, ['full name', 'name', 'display name']);
-    if (emailIndex < 0 || statusIndex < 0) throw new Error('Newsletter email/status column missing.');
-    const recipients = new Map();
-    const unsubscribed = new Set();
-    for (const row of values.slice(1)) {
-      const email = nbClean_(row[emailIndex], 254).toLowerCase();
-      if (!nbValidEmail_(email)) continue;
-      const status = nbClean_(row[statusIndex], 80).toLowerCase();
-      if (status === 'subscribed' && !recipients.has(email)) {
-        recipients.set(email, { name: nameIndex >= 0 ? row[nameIndex] : 'there', subscription: row });
-      } else if (status === 'unsubscribed') {
-        unsubscribed.add(email);
-      }
-    }
-    if (addRecipients) addRecipients(recipients, unsubscribed);
+    const recipients = selectRecipients ? selectRecipients() : newsletterCampaignRecipients_(addRecipients);
     const reserve = Number(PropertiesService.getScriptProperties().getProperty('NEWSLETTER_EMAIL_RESERVE') || '20');
     if (!Number.isInteger(reserve) || reserve < 0) throw new Error('Invalid newsletter email reserve.');
     const deliveries = licenseTable_('NewsletterDeliveries');
@@ -53,6 +33,91 @@ function sendNewsletterBatch_(campaign, sendEmail = sendNexoBreakCampaignEmail_,
     console.log('Newsletter batch sent=' + sent + ', stop=' + stopReason + ', remainingQuota=' + MailApp.getRemainingDailyQuota());
     return sent;
   } finally { lock.releaseLock(); }
+}
+
+function newsletterCampaignRecipients_(addRecipients) {
+    const sheet = sheet_(NEWSLETTER);
+    if (sheet.getLastRow() < 1) return new Map();
+    const values = sheet.getRange(1, 1, sheet.getLastRow(), sheet.getLastColumn()).getValues();
+    const headers = values[0].map(value => nbNormalizeHeader_(value));
+    const emailIndex = nbHeaderIndex_(headers, ['email', 'email address', 'emailatconsent', 'email at consent']);
+    const statusIndex = nbHeaderIndex_(headers, ['status', 'subscription status']);
+    const nameIndex = nbHeaderIndex_(headers, ['full name', 'name', 'display name']);
+    if (emailIndex < 0 || statusIndex < 0) throw new Error('Newsletter email/status column missing.');
+    const recipients = new Map();
+    const unsubscribed = new Set();
+    for (const row of values.slice(1)) {
+      const email = nbClean_(row[emailIndex], 254).toLowerCase();
+      if (!nbValidEmail_(email)) continue;
+      const status = nbClean_(row[statusIndex], 80).toLowerCase();
+      if (status === 'subscribed' && !recipients.has(email)) {
+        recipients.set(email, { name: nameIndex >= 0 ? row[nameIndex] : 'there', subscription: row });
+      } else if (status === 'unsubscribed') {
+        unsubscribed.add(email);
+      }
+    }
+    // Fail closed if conflicting rows exist for the same normalized address.
+    for (const email of unsubscribed) recipients.delete(email);
+    if (addRecipients) addRecipients(recipients, unsubscribed);
+    return recipients;
+}
+
+// Owner-run only. Do not execute until the campaign has been approved.
+function sendComputationalThinkingWebinarNewsletter() {
+  return sendNewsletterBatch_('webinar-03-join-2026-12-25', sendComputationalThinkingWebinarEmail_, null, allWebinarCampaignRecipients_);
+}
+
+// Registration audience only; no event or confirmation-status segmentation.
+function allWebinarCampaignRecipients_() {
+  const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName('WebinarRegistrations');
+  if (!sheet || sheet.getLastRow() < 1) throw new Error('Webinar registrations tab or headers missing.');
+  const rows = sheet.getRange(1, 1, sheet.getLastRow(), sheet.getLastColumn()).getValues();
+  const headers = rows[0].map(nbNormalizeHeader_);
+  const emailIndex = nbHeaderIndex_(headers, ['email', 'email address']);
+  if (emailIndex < 0) throw new Error('Webinar registration email column missing.');
+  const recipients = new Map();
+  for (const row of rows.slice(1)) {
+    const email = String(row[emailIndex] || '').trim().toLowerCase();
+    // A single syntactically valid mailbox, never a MailApp recipient list.
+    if (email.length <= 254 && email.indexOf('@') <= 64 && /^[A-Za-z0-9!#$%&'*+=?^_~\/\x60\x7b\x7c\x7d\-]+(?:\.[A-Za-z0-9!#$%&'*+=?^_~\/\x60\x7b\x7c\x7d\-]+)*@[A-Za-z0-9](?:[A-Za-z0-9\-]{0,61}[A-Za-z0-9])?(?:\.[A-Za-z0-9](?:[A-Za-z0-9\-]{0,61}[A-Za-z0-9])?)*\.(?:[A-Za-z]{2,63}|xn--[A-Za-z0-9](?:[A-Za-z0-9\-]{0,57}[A-Za-z0-9])?)$/.test(email) && !recipients.has(email)) {
+      recipients.set(email, {name: '', subscription: null});
+    }
+  }
+  return recipients;
+}
+
+function sendComputationalThinkingWebinarEmail_(_name, email) {
+  const message = computationalThinkingWebinarMessage_(email);
+  message.inlineImages = {nexonestLogo: Utilities.newBlob(Utilities.base64Decode(NEXONEST_NEWSLETTER_LOGO_PNG), 'image/png', 'nexonest-logo.png')};
+  MailApp.sendEmail(message);
+}
+
+// Pure message builder, also used to generate a no-send preview.
+function computationalThinkingWebinarMessage_(email) {
+  const subject = 'دعوت به وبینار سوم | تفکر محاسباتی در معماری و شهرسازی';
+  const title = 'تفکر محاسباتی در معماری و شهرسازی';
+  const date = 'جمعه ۴ دی ۱۴۰۵، ساعت ۱۹ به وقت تهران';
+  const intro = 'چطور می‌توانیم فراتر از استفاده از کامپیوتر به‌عنوان ابزار طراحی، از تفکر محاسباتی برای حل مسئله و کشف راه‌حل‌های جدید در معماری استفاده کنیم؟';
+  const invitation = 'در سومین وبینار، از مبانی تفکر محاسباتی تا نمونه‌های کاربردی در طراحی معماری صحبت می‌کنیم. از شما دعوت می‌کنیم در این نشست همراه ما باشید.';
+  const joinUrl = 'https://lms.art.ac.ir/bbb/OnlineSession/125';
+  const posterUrl = 'https://nexonest.com/assets/webinars/computational-thinking/poster.png';
+  const plain = ['سلام و وقت بخیر', title, intro, invitation, date,
+    'صورت‌بندی و تجزیه مسئله در طراحی\nاز تفکر الگوریتمی تا طراحی پارامتریک\nاسکریپت‌نویسی و خودکارسازی فرایندها',
+    'ارائه‌دهنده: حسین نظری', 'دبیر نشست: سپهر درودی',
+    'برگزارکننده: انجمن علمی معماری و انرژی دانشگاه هنر',
+    'ورود به وبینار:\n' + joinUrl, 'NexoNest', 'ارتباط با ما: nexonest.contact@gmail.com'].join('\n\n');
+  const html = `<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>@font-face{font-family:Vazir;src:url(https://nexonest.com/assets/fonts/Vazir-Regular.woff2) format("woff2");font-weight:400}@font-face{font-family:Vazir;src:url(https://nexonest.com/assets/fonts/Vazir-Bold.woff2) format("woff2");font-weight:700}@media(max-width:540px){.main-pad{padding:24px 20px!important}.hero-title{font-size:26px!important}.split{display:block!important;width:100%!important}.poster-cell{padding:0 0 24px!important}.poster-img{max-width:270px!important;margin:auto!important}}</style></head>
+<body style="margin:0;background:#eae9e6;color:#242b3d"><table role="presentation" width="100%" cellspacing="0" cellpadding="0" bgcolor="#eae9e6"><tr><td align="center" style="padding:22px 10px">
+<table role="presentation" dir="rtl" width="100%" cellspacing="0" cellpadding="0" style="max-width:660px;background:#fdfbf6;text-align:right;font-family:Vazir,Tahoma,Arial,sans-serif;font-size:15px;line-height:1.95;border:1px solid #d7d6d2">
+<tr><td style="padding:13px 25px;background:#fdfbf6;border-bottom:1px solid #dedbd4"><table role="presentation" width="100%" cellspacing="0" cellpadding="0"><tr><td align="right" style="font-size:13px;color:#575c70">مجموعه وبینارهای طراحی پایدار</td><td align="left" dir="ltr"><img src="cid:nexonestLogo" width="36" height="36" alt="" style="vertical-align:middle;border:0"><span style="font-family:Arial,sans-serif;font-size:15px;font-weight:bold;color:#102c4b;vertical-align:middle"> NexoNest</span></td></tr></table></td></tr>
+<tr><td class="main-pad" bgcolor="#363951" style="padding:30px 34px 28px;color:#fff"><p style="margin:0 0 12px;font-size:13px;color:#d4d7e6">دعوت به وبینار سوم</p><h1 class="hero-title" style="font-size:32px;line-height:1.55;margin:0;font-weight:700">تفکر محاسباتی<br>در معماری و شهرسازی</h1><p dir="ltr" style="margin:9px 0 0;text-align:right;font-family:Arial,sans-serif;font-size:17px;color:#e5e6f0">Computational Thinking</p><table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="margin-top:24px;border-top:1px solid #777a91"><tr><td style="padding:16px 0 0"><p style="margin:0;color:#d4d7e6;font-size:13px">جمعه، ۴ دی ۱۴۰۵</p><p style="margin:0;font-size:25px;font-weight:bold;line-height:1.6">ساعت ۱۹ <span style="font-weight:normal;font-size:13px;color:#d4d7e6">به وقت تهران</span></p></td><td align="left" style="padding-top:16px"><table role="presentation" cellspacing="0" cellpadding="0"><tr><td bgcolor="#f3efe5" align="center" style="border-radius:5px"><a href="${nbEscape_(joinUrl)}" style="display:inline-block;padding:12px 19px;font-weight:bold;color:#363951;text-decoration:none;font-size:15px">ورود به وبینار</a></td></tr></table></td></tr></table></td></tr>
+<tr><td class="main-pad" style="padding:30px 32px 32px"><p style="margin:0 0 12px;font-weight:bold">سلام و وقت بخیر،</p><p style="margin:0 0 12px;font-size:17px;font-weight:bold;line-height:1.9">${nbEscape_(intro)}</p><p style="margin:0 0 26px;color:#52586a">${nbEscape_(invitation)}</p>
+<table role="presentation" width="100%" cellspacing="0" cellpadding="0"><tr><td class="split poster-cell" width="43%" valign="top" style="padding-left:22px"><img class="poster-img" src="${nbEscape_(posterUrl)}" width="240" alt="پوستر رسمی وبینار سوم تفکر محاسباتی" style="display:block;width:100%;max-width:240px;height:auto;border:0;border-radius:4px"></td><td class="split" width="57%" valign="top"><h2 style="font-size:18px;line-height:1.7;margin:0 0 10px;color:#363951">در این نشست چه می‌آموزیم؟</h2><table role="presentation" width="100%" cellspacing="0" cellpadding="0"><tr><td style="padding:8px 0;border-bottom:1px solid #dedbd4">صورت‌بندی و تجزیه مسئله در طراحی</td></tr><tr><td style="padding:8px 0;border-bottom:1px solid #dedbd4">از تفکر الگوریتمی تا طراحی پارامتریک</td></tr><tr><td style="padding:8px 0;border-bottom:1px solid #dedbd4">اسکریپت‌نویسی و خودکارسازی فرایندها</td></tr></table><p style="margin:20px 0 0;color:#73768a;font-size:12px">ارائه‌دهنده</p><p style="margin:0;font-size:18px;font-weight:bold">حسین نظری</p><p style="margin:12px 0 0;color:#73768a;font-size:12px">دبیر نشست</p><p style="margin:0;font-weight:bold">سپهر درودی</p><p style="margin:12px 0 0;font-size:13px;color:#52586a">برگزارکننده: انجمن علمی معماری و انرژی دانشگاه هنر</p></td></tr></table></td></tr>
+<tr><td class="main-pad" bgcolor="#eeece7" style="padding:22px 32px;text-align:center"><p style="margin:0 0 12px;font-weight:bold;color:#363951">منتظر دیدار شما در این نشست هستیم.</p><table role="presentation" cellspacing="0" cellpadding="0" align="center"><tr><td bgcolor="#363951" style="border-radius:5px"><a href="${nbEscape_(joinUrl)}" style="display:inline-block;padding:12px 35px;color:white;font-weight:bold;text-decoration:none">ورود مستقیم به جلسه</a></td></tr></table></td></tr>
+<tr><td style="padding:18px 25px;text-align:center;border-top:1px solid #dedbd4;color:#666b7b;font-size:12px"><p style="margin:0 0 5px">ارتباط با ما</p><a dir="ltr" href="mailto:nexonest.contact@gmail.com" style="font-family:Arial,sans-serif;color:#363951;text-decoration:none">nexonest.contact@gmail.com</a></td></tr>
+</table></td></tr></table></body></html>`;
+  return { to: email, name: 'NexoNest', subject: subject, body: plain, htmlBody: html };
 }
 
 function sendSustainableDesignWebinarNewsletter() {

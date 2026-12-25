@@ -9,7 +9,7 @@ tags:
   - developer-handoff
   - documentation
 created: 2026-10-09
-reviewed: 2026-12-23
+reviewed: 2026-12-25
 status: maintained
 ---
 
@@ -38,13 +38,26 @@ Persian and English text, clipping and spacing before delivery. If Vazir is
 unavailable, obtain the font before publishing Persian materials.
 
 
+## Webinar 03 registration closure - 2026-12-25
+
+The stable [Events page](events/index.html) now displays a registration-closed
+message and a direct, visibly labelled Telegram support link to @nexonest_admin.
+The original Webinar 03 overview, poster, event ID and earlier archive links
+are retained. The form, public endpoint metadata and registration script are
+removed from this page, so it cannot initiate a new registration. The social
+preview descriptions also indicate that registration has ended. The server-side
+WebinarEvents catalogue remains the separate admission authority and is not
+changed by this static page edit; existing registration and confirmation
+records are unaffected. This is a local website change, not a verified live
+deployment.
+
 ## Webinar 03 featured event - 2026-12-22
 
 The stable [Events page](events/index.html) presents Computational Thinking in
 Architecture and Urban Planning, Friday 4 Dey 1405 (December 25, 2026), at
 19:00 Tehran time. The poster identifies Hossein Nazari as presenter, Sepehr
 Doroudi as session secretary, and the Architecture and Energy Scientific
-Association at the University of Art as organizer. The page retains the previous
+Association at the University of Art as organizer. At launch the page retained the previous
 two-column introduction and registration form. The topic introduction is an editorial summary. The agenda groups the
 presenter’s supplied topics into two sections, covering problem formulation and
 solution, then parametric and algorithmic study. The sections include decomposition,
@@ -53,7 +66,7 @@ time or meeting URL, so the page makes no claim about either.
 
 The [poster](assets/webinars/computational-thinking/poster.png) supplies the
 social image and the background artwork in [events.css](css/events.css).
-The form uses the existing [events script](js/events.js) and its independent
+At launch the form used the existing [events script](js/events.js) and its independent
 newsletter choice. [Webinars.gs](integrations/google-apps-script/Webinars.gs)
 seeds the new event when absent in WebinarEvents. Existing catalogue rows and
 registrations remain in place. Earlier confirmation links continue to resolve
@@ -2207,11 +2220,66 @@ pending confirmation token, writes unsubscribed and UnsubscribedAt, and is
 idempotent. No email address is put in the URL. Changing consent IDs on a fresh
 signup invalidates older preference links. Existing confirmation links still work;
 previously delivered campaign emails cannot gain unsubscribe links retroactively.
-Campaigns only select subscribed rows, and desktop profile opt-in never overrides
-an unsubscribed record. Product sign-in and workshop mail remain independent.
-All mail uses send-only MailApp; no inbox access is needed.
+Newsletter campaigns select subscribed rows (with the documented Webinar 01
+follow-up addition); desktop profile opt-in never overrides an unsubscribed
+record. The separately scoped Webinar 03 invitation is prepared against webinar
+registrations, not newsletter subscriptions. Product sign-in and workshop mail
+remain independent.
+Script-managed mail uses send-only MailApp; no inbox access is needed.
 
 ### Campaign and shared quota
+
+`sendComputationalThinkingWebinarNewsletter()` is the local, owner-run Webinar
+03 invitation, campaign ID `webinar-03-join-2026-12-25`. The owner's requested
+audience is all unique, syntactically valid single mailbox addresses from
+WebinarRegistrations, case-normalized and trimmed, regardless of EventId,
+confirmation status or newsletter membership. The selector reads the Email
+header directly, fails closed if the tab/header is missing, and reads no
+Newsletter rows. It does not create subscriptions or change registrations.
+This is a candidate audience, not proof of consent for invitations to another
+event: webinar-prereg-v1 covers notices for the registered event only. Before
+any actual delivery, the owner must resolve permission for cross-event notices
+and any applicable opt-out requirements. No live send is authorized by this
+preparation. Other newsletter campaigns retain their existing selectors and
+explicit unsubscribe exclusion, including conflicting newsletter rows.
+The Persian HTML and plain-text message includes the December 25 date, 19:00
+Tehran start, agenda, organizer and presenters, and the owner-supplied direct
+session link. The HTML uses a poster-matched dark header, date and primary
+entry action, embedded NexoNest logo, original Webinar 03 poster, responsive
+agenda and presenter layout, and a repeated entry action. Vazir has system
+font fallbacks. The text body and HTML include a contact address, not a
+newsletter unsubscribe token (there may be no corresponding subscription).
+The pure `computationalThinkingWebinarMessage_` builder generates the review
+copy [webinar-03-email-preview.html](work/webinar-03-email-preview.html) with
+repository-local images/fonts and the embedded logo using
+`node scripts/update-webinar-03-preview.cjs`. Regenerate after editing the
+builder. The shared batch accepts the dedicated recipient selector while
+retaining its owner check, lock, quota reserve and hashed delivery ledger.
+There is no automatic schedule or public route. Re-running under the same ID
+skips recorded attempts. Local mocks cover cross-event and pending addresses,
+deduplication, invalid mailbox rejection, missing headers and previous sends.
+The generated preview was visually checked in local Edge at desktop and a
+390-pixel mobile viewport, including Persian shaping and stacked content.
+The 20 public-email mock checks passed. The separate existing webinar test
+still expects Webinar 02 as the featured event and fails at its initial valid
+registration assertion; it was not changed by this invitation preparation.
+Live registration counts, URL availability and inbox rendering are not verified.
+No source was deployed or email sent for this local preparation.
+
+**Manual delivery, December 25, 2026:** the owner explicitly authorized the
+cross-event invitation to all registration addresses and directed that it be
+sent from the NexoNest Gmail account without Apps Script. The live Email
+column contained 199 nonempty entries and 152 unique normalized addresses.
+The approved HTML presentation was copied into Gmail with its two embedded
+images, the entry link was checked, and all 152 addresses were placed in BCC.
+Gmail reported Message sent at 14:06 Tehran time; the message was verified in
+Sent with its artwork visible. At least five immediate address-not-found
+notices were observed; final delivery to individual inboxes is unverified.
+The manual operation did not write the Apps Script delivery ledger or change
+registration data. Do not execute `sendComputationalThinkingWebinarNewsletter()`
+for the same invitation: the ledger will not prevent duplicates of this manual
+send. Any follow-up must reconcile against the Gmail sent message and failures
+first, with separate owner authorization. No source was deployed.
 
 `sendSustainableDesignWebinarNewsletter()` is the December 2026 owner-run
 campaign in [NewsletterDelivery.gs](integrations/google-apps-script/NewsletterDelivery.gs).
@@ -2813,9 +2881,9 @@ Automatic realtime prose maintenance is not guaranteed by a Markdown file.
 <!-- generated-reference:start -->
 ### Source snapshot
 
-SHA-256 of 328 application/configuration/integration/tool/asset files:
+SHA-256 of 330 application/configuration/integration/tool/asset files:
 
-`6ffb09bbeff88aaee227df2452d9b7f0bad7f46623297c119e7dafee7b2e9264`
+`87e1b8058a658a79c45cb364943ffef365d92bbf3048c6b3f7ceef39bb230a78`
 
 Includes current working-tree bytes, including local backend changes and media.
 Excludes this guide, root README/AGENTS, hidden internals and scratch directories.
@@ -3525,7 +3593,7 @@ All non-hidden, non-scratch repository files are listed. Inventory inclusion doe
 | [education/rhino/what/what-fa.pdf](education/rhino/what/what-fa.pdf) | 60430 |
 | [education/rhino/what/what.3dm](education/rhino/what/what.3dm) | 119416 |
 | [events/architect-sustainable-design/index.html](events/architect-sustainable-design/index.html) | 15599 |
-| [events/index.html](events/index.html) | 10550 |
+| [events/index.html](events/index.html) | 6387 |
 | [events/sustainable-development/index.html](events/sustainable-development/index.html) | 22112 |
 | [files/CV.pdf](files/CV.pdf) | 319151 |
 | [files/Portfolio_Academic.pdf](files/Portfolio_Academic.pdf) | 131441 |
@@ -3544,7 +3612,7 @@ All non-hidden, non-scratch repository files are listed. Inventory inclusion doe
 | [integrations/google-apps-script/LicensingProfile.gs](integrations/google-apps-script/LicensingProfile.gs) | 2384 |
 | [integrations/google-apps-script/LicensingSheet.gs](integrations/google-apps-script/LicensingSheet.gs) | 9364 |
 | [integrations/google-apps-script/MODULES.md](integrations/google-apps-script/MODULES.md) | 10587 |
-| [integrations/google-apps-script/NewsletterDelivery.gs](integrations/google-apps-script/NewsletterDelivery.gs) | 11721 |
+| [integrations/google-apps-script/NewsletterDelivery.gs](integrations/google-apps-script/NewsletterDelivery.gs) | 21464 |
 | [integrations/google-apps-script/PublicEmail.gs](integrations/google-apps-script/PublicEmail.gs) | 5482 |
 | [integrations/google-apps-script/README.md](integrations/google-apps-script/README.md) | 14769 |
 | [integrations/google-apps-script/Webinars.gs](integrations/google-apps-script/Webinars.gs) | 16625 |
@@ -3607,15 +3675,17 @@ All non-hidden, non-scratch repository files are listed. Inventory inclusion doe
 | [scripts/test-project-grid-browser.cjs](scripts/test-project-grid-browser.cjs) | 9223 |
 | [scripts/test-project-video-browser.cjs](scripts/test-project-video-browser.cjs) | 4513 |
 | [scripts/test-project-video.cjs](scripts/test-project-video.cjs) | 3409 |
-| [scripts/test-public-email.cjs](scripts/test-public-email.cjs) | 14512 |
+| [scripts/test-public-email.cjs](scripts/test-public-email.cjs) | 16847 |
 | [scripts/test-seo-browser.cjs](scripts/test-seo-browser.cjs) | 6949 |
 | [scripts/test-webinar.cjs](scripts/test-webinar.cjs) | 13261 |
 | [scripts/test-workshop-browser.cjs](scripts/test-workshop-browser.cjs) | 6283 |
 | [scripts/test-workshop.cjs](scripts/test-workshop.cjs) | 10118 |
 | [scripts/update-project-guide.cjs](scripts/update-project-guide.cjs) | 9042 |
 | [scripts/update-seo.cjs](scripts/update-seo.cjs) | 8991 |
+| [scripts/update-webinar-03-preview.cjs](scripts/update-webinar-03-preview.cjs) | 819 |
 | [sitemap.xml](sitemap.xml) | 2523 |
 | [work/nexonest-admin-wireframe.html](work/nexonest-admin-wireframe.html) | 4990 |
+| [work/webinar-03-email-preview.html](work/webinar-03-email-preview.html) | 8408 |
 
 Root handoff files excluded from the fingerprint: [README.md](README.md), [AGENTS.md](AGENTS.md), [PROJECT_GUIDE.md](PROJECT_GUIDE.md).
 <!-- generated-reference:end -->
