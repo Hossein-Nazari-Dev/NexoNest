@@ -7,11 +7,11 @@ const root=path.resolve(__dirname, '..');
 // Editorial expectations are independent fixtures: deriving these from the
 // catalogue would let missing products and incorrect memberships pass silently.
 const expectedProjects = [
- 'p_nexopider','p_climora','p_archicast_season_01','p_computational_thinking_workshop_1',
- 'p_nexosolve','p_nexorhino','p_design_suite','p_nexobreak','p_octomass',
+ 'p_nexopider','p_climora','p_archicast_season_01',
+ 'p_nexosolve','p_rhino_extrusion','p_rhino_what','p_nexorhino','p_design_suite','p_nexobreak','p_octomass',
  'p_octoland','p_octocity','p_curvadapt','p_reframing_genericity','p_geofactory',
  'p_printerra','p_alignment','p_tectotrack','p_abm_bootcamp',
- 'p_webinar_sustainable_development','p_webinar_architect_sustainable_design','p_sustainable_development','p_code_junkyard','p_code_junkyard_session_00'
+ 'p_webinar_sustainable_development','p_webinar_architect_sustainable_design','p_webinar_computational_thinking','p_sustainable_development','p_code_junkyard','p_code_junkyard_session_00'
 ];
 const expectedProducts = [
  'p_nexopider','p_climora','p_nexosolve','p_nexorhino','p_design_suite','p_nexobreak',
@@ -24,6 +24,7 @@ const productGroups = {
  'windows-apps': ['p_climora','p_nexosolve'],
  'developer-tools': ['p_nexorhino','p_design_suite']
 };
+assert.equal(fs.existsSync(path.join(root,'CTworkshop01.html')),false,'Retired workshop page must not exist');
 const catalog = JSON.parse(fs.readFileSync(path.join(root,'data/projects-brief.json'),'utf8'));
 assert.deepEqual(catalog.projects.map(item=>item.id).sort(),[...expectedProjects].sort());
 assert.deepEqual(catalog.projects.filter(item=>item.categories.includes('products')).map(item=>item.id).sort(),[...expectedProducts].sort());
@@ -97,7 +98,7 @@ await page.screenshot({path:path.join(out,`product-groups-${width}.png`),fullPag
 await page.locator('[data-category="events"]').click();
 await page.locator('[data-subcategory="webinar"]').click();
 assert.deepEqual(await page.locator('.project-icon.active').evaluateAll(els=>els.map(el=>el.dataset.id)),
- ['p_webinar_sustainable_development','p_webinar_architect_sustainable_design']);
+ ['p_webinar_computational_thinking','p_webinar_sustainable_development','p_webinar_architect_sustainable_design']);
 await page.locator('[data-id="p_webinar_architect_sustainable_design"]').click();
 assert.equal(await page.locator('#popup-title').innerText(),'Rethinking the Architect’s Role in Sustainable Design');
 await Promise.all([
@@ -115,6 +116,16 @@ await Promise.all([
  page.locator('#popup-button').click()
 ]);
 assert.equal(await page.locator('h1').innerText(),'Introduction to Sustainable Development');
+await page.goto('http://127.0.0.1:'+server.address().port+'/nexonest.html');
+await page.locator('[data-category="education"]').click();
+const webinar3=page.locator('[data-id="p_webinar_computational_thinking"]');
+assert.equal(await webinar3.evaluate(el=>el.classList.contains('active')),true);
+assert.match(await webinar3.locator('img').getAttribute('src'),/webinar-03-cover-lines\.svg$/);
+await webinar3.click();
+assert.equal(await page.locator('#popup-title').innerText(),'Computational Thinking in Architecture and Urban Design');
+await Promise.all([page.waitForURL('**/events/computational-thinking/'),page.locator('#popup-button').click()]);
+assert.equal(await page.locator('h1').innerText(),'Computational Thinking in Architecture and Urban Design');
+assert.match(await page.locator('link[rel="icon"]').getAttribute('href'),/webinar-03-cover-lines\.svg$/);
 console.log(width,result);
 }
 }finally{await browser.close();server.close()}})().catch(e=>{console.error(e);server.close();process.exitCode=1});

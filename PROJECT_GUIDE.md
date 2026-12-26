@@ -9,7 +9,7 @@ tags:
   - developer-handoff
   - documentation
 created: 2026-10-09
-reviewed: 2026-12-25
+reviewed: 2026-12-26
 status: maintained
 ---
 
@@ -37,6 +37,32 @@ alignment. Check the rendered result for readable Persian shaping, mixed
 Persian and English text, clipping and spacing before delivery. If Vazir is
 unavailable, obtain the font before publishing Persian materials.
 
+
+## Webinar 03 recap narrative and exercises - 2026-12-26
+
+The [recap](events/computational-thinking/index.html) follows the four presentation
+perspectives in order: Neuroscience, Systems and Modeling, Computer Science, and
+Architecture. The first three explain idea generation, selective system description,
+and computational building blocks; the fourth applies them to shortest-path furniture
+and the parametric twisted tower. Existing section anchors, the Persian PDF, further
+reading, discussion and the series navigation are retained. The architecture section
+offers [Process.gh](assets/webinars/computational-thinking/Process.gh) and
+[Tower.gh](assets/webinars/computational-thinking/Tower.gh) as direct downloads,
+byte-identical to the original presentation's exercise files. The original algorithm
+puzzle illustration is reused; geometric outputs are not represented as performance
+or structural validation. No Grasshopper runtime execution or publication is claimed.
+
+## Webinar 03 catalogue and workshop retirement - 2026-12-26
+
+The [Computational Thinking in Architecture and Urban Design recap](events/computational-thinking/index.html)
+is now a catalogue entry under Events / Webinars and Education / Sustainability.
+Its grid icon and page identity use the same [cover artwork](assets/webinars/computational-thinking/webinar-03-cover-lines.svg).
+The catalogue JSON owns the card and the SEO generator includes the archive in the
+direct-link directory and sitemap. The previous workshop card and its public
+registration HTML were removed at the owner's request; the old URL is intentionally
+no longer served by this repository. Workshop integration code, assets, and prior
+registration data remain unchanged. The obsolete workshop browser-form test is
+retired; backend mock tests remain. These changes are local, not a deployment.
 
 ## Webinar 03 registration closure - 2026-12-25
 
@@ -1410,18 +1436,18 @@ retained for readable touch targets. IDs, routes and audio are unchanged.
 
 ## Workshop registration
 
-The registration file is `CTworkshop01.html` for edition-specific management.
+Historical registration implementation (public page and card retired 2026-12-26).
+The registration file was `CTworkshop01.html` for edition-specific management.
 Its original Persian page title and hero heading are preserved. The catalogue
-label is Computational Thinking Workshop 1. Catalogue ID `p_computational_thinking_workshop_1` links
+label is Computational Thinking Workshop 1. The retired catalogue ID `p_computational_thinking_workshop_1` linked
 to the renamed `CTworkshop01.html` URL under Events / Workshops and Education.
 The custom SVG uses connected components and a highlighted edition number.
 The index uses its normal brief popup and navigation, fixed visual ordering,
-and a noscript link. This is a standalone registration page, so the guide
-generator validates its explicit catalogue ID/route without an editorial record.
+and a noscript link. The former standalone route no longer appears in the catalogue or guide generator.
 Adding catalogue visibility does not enable payments, submission or deployment.
 
 
-`CTworkshop01.html`, `css/workshop.css`, and `js/workshop.js` provide the Persian RTL
+`CTworkshop01.html`, `css/workshop.css`, and `js/workshop.js` formerly provided the Persian RTL
 registration page. Local Vazirmatn fonts avoid an external font dependency. The
 page covers conditional student/newsletter fields, server-recomputed fees,
 certificate selection, versioned consent, optional attributed website publication,
@@ -2813,8 +2839,8 @@ Current source verification (not historical baseline counts):
   or screen-reader content.
 - `scripts/test-project-grid-browser.cjs`: independent catalogue and product fixtures,
   exact type memberships and 26 stable tiles at 1440/820/390/320 px.
-- `scripts/test-portfolio-browser.cjs` and `scripts/test-workshop-browser.cjs`:
-  native history/keyboard and uncertain/exact-attempt/conflict/rejection form paths.
+- `scripts/test-portfolio-browser.cjs`: native history/keyboard. The former workshop
+  browser form paths were historical tests of the now-retired page.
 - `scripts/test-newsletter-browser.cjs`: minimal signup, seven response outcomes,
   optional Other/keyboard validation, retained input and change-email recovery.
 - `scripts/test-project-video.cjs` and `scripts/test-project-video-browser.cjs`:
@@ -2924,9 +2950,9 @@ Automatic realtime prose maintenance is not guaranteed by a Markdown file.
 <!-- generated-reference:start -->
 ### Source snapshot
 
-SHA-256 of 333 application/configuration/integration/tool/asset files:
+SHA-256 of 342 application/configuration/integration/tool/asset files:
 
-`e8fd236c96357d3216a49e075cf7f2cb258d5880867a6737abea429fcc796b2d`
+`06921979292bb4d555b4b36cec02462b3c2038d78c93534ee1afc79397d92c06`
 
 Includes current working-tree bytes, including local backend changes and media.
 Excludes this guide, root README/AGENTS, hidden internals and scratch directories.
@@ -2939,7 +2965,6 @@ This is a content fingerprint, not a Git commit or deployment identifier.
 | p_nexopider | nexopider | [projects-pages/nexoPider.html](projects-pages/nexoPider.html) | products / grasshopper-plugins |
 | p_climora | climanest | [projects-pages/climanest.html](projects-pages/climanest.html) | products / data-analytics, windows-apps |
 | p_archicast_season_01 | Standalone podcast season | [archicast/season-01.html](archicast/season-01.html) | podcast / archicast-season-01 |
-| p_computational_thinking_workshop_1 | Standalone registration | [CTworkshop01.html](CTworkshop01.html) | events, education / workshop |
 | p_nexosolve | nexosolve | [projects-pages/nexoSolve.html](projects-pages/nexoSolve.html) | products / grasshopper-plugins, windows-apps |
 | p_rhino_extrusion | Static Rhino lesson | [education/rhino/polysurface-to-extrusion/](education/rhino/polysurface-to-extrusion/) | education / rhino, comp-geo |
 | p_rhino_what | Static Rhino lesson | [education/rhino/what/](education/rhino/what/) | education / rhino, comp-geo |
@@ -2958,6 +2983,7 @@ This is a content fingerprint, not a Git commit or deployment identifier.
 | p_abm_bootcamp | abm-bootcamp | [projects-pages/abmBootcamp.html](projects-pages/abmBootcamp.html) | events / bootcamp |
 | p_webinar_sustainable_development | Standalone webinar archive | [events/sustainable-development/index.html](events/sustainable-development/index.html) | events, education / webinar, sustain |
 | p_webinar_architect_sustainable_design | Standalone webinar archive | [events/architect-sustainable-design/index.html](events/architect-sustainable-design/index.html) | events, education / webinar, sustain |
+| p_webinar_computational_thinking | Standalone webinar archive | [events/computational-thinking/index.html](events/computational-thinking/index.html) | events, education / webinar, sustain |
 | p_sustainable_development | sustainable-design | [projects-pages/sustainableDevelopment.html](projects-pages/sustainableDevelopment.html) | events, education / workshop, sustain |
 | p_code_junkyard | code-junkyard | [projects-pages/codeJunkyard.html](projects-pages/codeJunkyard.html) | education / code-junkyard, programming, comp-geo |
 | p_code_junkyard_session_00 | code-junkyard-session-00 | [projects-pages/codeJunkyardSession00.html](projects-pages/codeJunkyardSession00.html) | education / code-junkyard, programming, comp-geo |
@@ -3400,7 +3426,6 @@ All non-hidden, non-scratch repository files are listed. Inventory inclusion doe
 | File | Bytes |
 | --- | --- |
 | [CNAME](CNAME) | 12 |
-| [CTworkshop01.html](CTworkshop01.html) | 21984 |
 | [Local-Contact-Exports/NexoNest-Iran-Mobile-Contacts.xlsx](Local-Contact-Exports/NexoNest-Iran-Mobile-Contacts.xlsx) | 5913 |
 | [README.txt](README.txt) | 29 |
 | [archicast/season-01.html](archicast/season-01.html) | 12043 |
@@ -3590,7 +3615,17 @@ All non-hidden, non-scratch repository files are listed. Inventory inclusion doe
 | [assets/webinars/architect-sustainable-design/grasshopper-table-example.webp](assets/webinars/architect-sustainable-design/grasshopper-table-example.webp) | 97912 |
 | [assets/webinars/architect-sustainable-design/webinar-02-cover-lines.png](assets/webinars/architect-sustainable-design/webinar-02-cover-lines.png) | 264319 |
 | [assets/webinars/architect-sustainable-design/webinar-02-summary-fa.pdf](assets/webinars/architect-sustainable-design/webinar-02-summary-fa.pdf) | 1678529 |
+| [assets/webinars/computational-thinking/Process.gh](assets/webinars/computational-thinking/Process.gh) | 27364 |
+| [assets/webinars/computational-thinking/Tower.gh](assets/webinars/computational-thinking/Tower.gh) | 12628 |
+| [assets/webinars/computational-thinking/algorithm-puzzle.svg](assets/webinars/computational-thinking/algorithm-puzzle.svg) | 1790 |
+| [assets/webinars/computational-thinking/climatic-form-finding-cover.svg](assets/webinars/computational-thinking/climatic-form-finding-cover.svg) | 3145391 |
+| [assets/webinars/computational-thinking/furniture-implementation-illustrated.svg](assets/webinars/computational-thinking/furniture-implementation-illustrated.svg) | 3393350 |
+| [assets/webinars/computational-thinking/nested-systems.svg](assets/webinars/computational-thinking/nested-systems.svg) | 3075284 |
 | [assets/webinars/computational-thinking/poster.png](assets/webinars/computational-thinking/poster.png) | 1730163 |
+| [assets/webinars/computational-thinking/thinking-recombination.svg](assets/webinars/computational-thinking/thinking-recombination.svg) | 2914 |
+| [assets/webinars/computational-thinking/tower-family-axonometric.svg](assets/webinars/computational-thinking/tower-family-axonometric.svg) | 22246 |
+| [assets/webinars/computational-thinking/webinar-03-cover-lines.svg](assets/webinars/computational-thinking/webinar-03-cover-lines.svg) | 333061 |
+| [assets/webinars/computational-thinking/webinar-03-summary-fa.pdf](assets/webinars/computational-thinking/webinar-03-summary-fa.pdf) | 4139201 |
 | [assets/webinars/sustainable-development/confirmation-poster.jpg](assets/webinars/sustainable-development/confirmation-poster.jpg) | 226720 |
 | [assets/webinars/sustainable-development/cover.svg](assets/webinars/sustainable-development/cover.svg) | 338465 |
 | [assets/webinars/sustainable-development/email-cover.png](assets/webinars/sustainable-development/email-cover.png) | 38300 |
@@ -3623,7 +3658,7 @@ All non-hidden, non-scratch repository files are listed. Inventory inclusion doe
 | [css/webinar-archive.css](css/webinar-archive.css) | 8506 |
 | [css/workshop.css](css/workshop.css) | 11555 |
 | [curvadapt-wiki.html](curvadapt-wiki.html) | 33328 |
-| [data/projects-brief.json](data/projects-brief.json) | 16861 |
+| [data/projects-brief.json](data/projects-brief.json) | 16973 |
 | [data/projects-jsons/curvadapt.json](data/projects-jsons/curvadapt.json) | 5705 |
 | [data/projects-jsons/tectotrack.json](data/projects-jsons/tectotrack.json) | 3026 |
 | [education/rhino/polysurface-to-extrusion.html](education/rhino/polysurface-to-extrusion.html) | 403 |
@@ -3637,6 +3672,7 @@ All non-hidden, non-scratch repository files are listed. Inventory inclusion doe
 | [education/rhino/what/what-fa.pdf](education/rhino/what/what-fa.pdf) | 60430 |
 | [education/rhino/what/what.3dm](education/rhino/what/what.3dm) | 119416 |
 | [events/architect-sustainable-design/index.html](events/architect-sustainable-design/index.html) | 15723 |
+| [events/computational-thinking/index.html](events/computational-thinking/index.html) | 22306 |
 | [events/index.html](events/index.html) | 6387 |
 | [events/sustainable-development/index.html](events/sustainable-development/index.html) | 22253 |
 | [files/CV.pdf](files/CV.pdf) | 319151 |
@@ -3660,7 +3696,7 @@ All non-hidden, non-scratch repository files are listed. Inventory inclusion doe
 | [integrations/google-apps-script/PublicEmail.gs](integrations/google-apps-script/PublicEmail.gs) | 5482 |
 | [integrations/google-apps-script/README.md](integrations/google-apps-script/README.md) | 14769 |
 | [integrations/google-apps-script/Webinars.gs](integrations/google-apps-script/Webinars.gs) | 16625 |
-| [integrations/google-apps-script/Workshop-README.md](integrations/google-apps-script/Workshop-README.md) | 9123 |
+| [integrations/google-apps-script/Workshop-README.md](integrations/google-apps-script/Workshop-README.md) | 8890 |
 | [integrations/google-apps-script/Workshop.gs](integrations/google-apps-script/Workshop.gs) | 15955 |
 | [integrations/google-apps-script/WorkshopCatalog.gs](integrations/google-apps-script/WorkshopCatalog.gs) | 5036 |
 | [js/data.js](js/data.js) | 3899 |
@@ -3677,13 +3713,13 @@ All non-hidden, non-scratch repository files are listed. Inventory inclusion doe
 | [js/project-navigation.js](js/project-navigation.js) | 5870 |
 | [js/project-page.js](js/project-page.js) | 163351 |
 | [js/project-renderer.js](js/project-renderer.js) | 17760 |
-| [js/render.js](js/render.js) | 7370 |
+| [js/render.js](js/render.js) | 7158 |
 | [js/state.js](js/state.js) | 3441 |
 | [js/ux.js](js/ux.js) | 4538 |
 | [js/workshop.js](js/workshop.js) | 7329 |
 | [licenses/nexorhino.html](licenses/nexorhino.html) | 5558 |
 | [newsletter.html](newsletter.html) | 13229 |
-| [nexonest.html](nexonest.html) | 10271 |
+| [nexonest.html](nexonest.html) | 10171 |
 | [nexorhino/geometry.html](nexorhino/geometry.html) | 3384749 |
 | [nexosolve-wiki.html](nexosolve-wiki.html) | 16773 |
 | [portfolio.html](portfolio.html) | 39240 |
@@ -3717,19 +3753,18 @@ All non-hidden, non-scratch repository files are listed. Inventory inclusion doe
 | [scripts/test-popup-browser.cjs](scripts/test-popup-browser.cjs) | 2865 |
 | [scripts/test-portfolio-browser.cjs](scripts/test-portfolio-browser.cjs) | 4412 |
 | [scripts/test-product-status.cjs](scripts/test-product-status.cjs) | 7782 |
-| [scripts/test-project-grid-browser.cjs](scripts/test-project-grid-browser.cjs) | 9223 |
+| [scripts/test-project-grid-browser.cjs](scripts/test-project-grid-browser.cjs) | 10142 |
 | [scripts/test-project-video-browser.cjs](scripts/test-project-video-browser.cjs) | 4513 |
 | [scripts/test-project-video.cjs](scripts/test-project-video.cjs) | 3409 |
 | [scripts/test-public-email.cjs](scripts/test-public-email.cjs) | 16847 |
-| [scripts/test-seo-browser.cjs](scripts/test-seo-browser.cjs) | 6949 |
+| [scripts/test-seo-browser.cjs](scripts/test-seo-browser.cjs) | 7224 |
 | [scripts/test-social-covers.cjs](scripts/test-social-covers.cjs) | 2492 |
 | [scripts/test-webinar.cjs](scripts/test-webinar.cjs) | 13261 |
-| [scripts/test-workshop-browser.cjs](scripts/test-workshop-browser.cjs) | 6283 |
 | [scripts/test-workshop.cjs](scripts/test-workshop.cjs) | 10118 |
-| [scripts/update-project-guide.cjs](scripts/update-project-guide.cjs) | 9042 |
-| [scripts/update-seo.cjs](scripts/update-seo.cjs) | 11899 |
+| [scripts/update-project-guide.cjs](scripts/update-project-guide.cjs) | 8659 |
+| [scripts/update-seo.cjs](scripts/update-seo.cjs) | 11943 |
 | [scripts/update-webinar-03-preview.cjs](scripts/update-webinar-03-preview.cjs) | 819 |
-| [sitemap.xml](sitemap.xml) | 2523 |
+| [sitemap.xml](sitemap.xml) | 2599 |
 | [work/nexonest-admin-wireframe.html](work/nexonest-admin-wireframe.html) | 4990 |
 | [work/webinar-03-email-preview.html](work/webinar-03-email-preview.html) | 8408 |
 

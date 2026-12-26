@@ -100,21 +100,6 @@
   ],
   "image": "assets/icons/archicast.svg"
 },
-{
-  "id": "p_computational_thinking_workshop_1",
-  "title": "Computational Thinking Workshop 1",
-  "excerpt": "From computational thinking to design decisions: frame a problem, reveal relationships, generate valid alternatives, measure performance, and interpret evidence. 8 hours of training and 4 hours of critique. Registration is being prepared.",
-  "url": "CTworkshop01.html",
-  "icon": "assets/icons/computational-thinking-workshop-1.svg",
-  "categories": [
-    "events",
-    "education"
-  ],
-  "subcategories": [
-    "workshop"
-  ],
-  "image": "assets/icons/computational-thinking-workshop-1.svg"
-},
       {
         "id": "p_nexosolve",
         "title": "NexoSolve",
@@ -317,6 +302,22 @@
         "categories": ["events", "education"],
         "subcategories": ["webinar", "sustain"],
         "image": "assets/webinars/architect-sustainable-design/webinar-02-cover-lines.png"
+      },
+      {
+        "id": "p_webinar_computational_thinking",
+        "title": "Computational Thinking in Architecture and Urban Design",
+        "excerpt": "Webinar 03 in the Sustainable Design series. Explore computational thinking through neuroscience, systems and modeling, computer science, and architectural Grasshopper exercises.",
+        "url": "events/computational-thinking/",
+        "icon": "assets/webinars/computational-thinking/webinar-03-cover-lines.svg",
+        "categories": [
+          "events",
+          "education"
+        ],
+        "subcategories": [
+          "webinar",
+          "sustain"
+        ],
+        "image": "assets/webinars/computational-thinking/webinar-03-cover-lines.svg"
       },
       {
         "id": "p_sustainable_development",

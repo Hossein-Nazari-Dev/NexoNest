@@ -69,7 +69,9 @@ const server = http.createServer((req, res) => {
     }
     const observations = [];
     await plain.goto(`${base}/nexonest.html`);
-    assert.equal(await plain.locator('#project-directory a').count(), 23);
+    assert.equal(await plain.locator('#project-directory a').count(), 25);
+    assert.equal(await plain.locator('#project-directory a[href="events/computational-thinking/"]').textContent(), 'Computational Thinking in Architecture and Urban Design');
+    assert.equal(await plain.locator('#project-directory a[href="CTworkshop01.html"]').count(), 0);
     assert.equal(await plain.locator('#project-directory a[href="events/sustainable-development/"]').textContent(), 'Introduction to Sustainable Development');
     assert.equal(await plain.locator('#project-directory a[href="events/architect-sustainable-design/"]').textContent(), 'Rethinking the Architect’s Role in Sustainable Design');
     assert.equal(await plain.locator('#project-directory a[href="projects-pages/climanest.html"]').textContent(), 'ClimaNest');

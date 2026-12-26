@@ -51,10 +51,7 @@ automatically, and MailApp acceptance does not establish inbox delivery.
 Current checks: `node scripts/test-workshop.cjs` passes 27 mocked backend checks,
 including changed email/type/effective fee/receipt, normalized replay, closed
 enrollment, unknown append/mail, legacy rows and overlapping lock admission.
-`node scripts/test-workshop-browser.cjs` checks the disabled real endpoint and
-mocked keyboard submission, uncertain snapshot recovery, repeat-click admission,
-conflict feedback and input preservation after a definitive rejection. Neither
-test sends real mail or verifies a deployed Google service.
+The previous browser form suite was retired on 2026-12-26 when the workshop page was removed. The backend tests remain available and neither send real mail nor verify a deployed Google service.
 
 ## Management console integration - 2026-10-19
 

@@ -74,11 +74,6 @@ function generate() {
       lines.push(`| ${cell(project.id)} | Static Rhino lesson | ${link(project.url)} | ${cell(project.categories.join(', '))} / ${cell(project.subcategories.join(', '))} |`);
       continue;
     }
-    // Registration owns its own page; it does not use the editorial renderer.
-    if (project.id === 'p_computational_thinking_workshop_1' && project.url === 'CTworkshop01.html') {
-      lines.push(`| ${cell(project.id)} | Standalone registration | ${link(project.url)} | ${cell(project.categories.join(', '))} / ${cell(project.subcategories.join(', '))} |`);
-      continue;
-    }
     // Podcast season pages own static, bilingual content and native audio.
     if (project.id === 'p_archicast_season_01' && project.url === 'archicast/season-01.html') {
       lines.push(`| ${cell(project.id)} | Standalone podcast season | ${link(project.url)} | ${cell(project.categories.join(', '))} / ${cell(project.subcategories.join(', '))} |`);
