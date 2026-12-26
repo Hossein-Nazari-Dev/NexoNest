@@ -99,27 +99,40 @@ the Telegram destination and the simulated deadline transition. SEO check
 passed without metadata changes. No commit, push or deployment was performed.
 
 The Persian summaries retain their existing content, embedded Vazirmatn fonts,
-original links and page counts (5, 4 and 4). The supplied recording offer is
-placed at the end of the last page in each PDF as vector text and a clickable
-Telegram link, without a numeric price. The third PDF uses a slightly reduced
-offer size to clear the existing page number. Payment and delivery are manual;
+unrelated links and page counts (5, 4 and 4). The recording offer at the end of
+each PDF uses vector text and an underlined Persian action linking directly to
+the corresponding public archive's `#recordings` section rather than Telegram.
+No price or discount is printed in the PDF; the website is the source of truth
+for current pricing, availability and the Telegram contact. The third PDF uses
+a slightly reduced offer size to clear the existing page number. Preserve the
+stable recording anchors when updating the website. Payment and delivery are manual;
 no checkout, registration, billing endpoint, or video hosting integration is
 introduced. If Telegram is unavailable, the contact handle remains visible;
 the website does not confirm payment or delivery. Update all archive offers
-together when the price or availability changes and keep the PDF contact links
-aligned. The fourth recap should reuse this offer with its actual availability.
+together when the price or availability changes; the PDFs do not need a price
+update. The fourth recap should reuse this offer with its actual availability.
 
 Local verification on December 26: the supplied integration patch passed its
 compatibility check. The final PDF pages were rendered and visually inspected;
 earlier pages were pixel-identical to the previous originals and all original
 link destinations were retained. All three new PDF annotations target the same
-Telegram URL on the final page. Static archive checks passed for the final
+Telegram URL on the final page at that historical integration checkpoint. Static archive checks passed for the final
 section order, navigation anchor, contact and download destinations. The English
 recording sections and reciprocal series links were checked statically; PDF bytes
 were preserved in this follow-up. Automated
 Edge launch failed in the restricted environment, so visual desktop/mobile
 browser acceptance remains pending. These edits are local only; no commit,
 push, deployment, message, or payment transaction is claimed.
+
+PDF link revision on December 26: the previous Telegram/cost-enquiry line was
+removed from the three final-page vector content streams and replaced with an
+underlined Persian website action using the embedded Vazirmatn typeface. Each
+new URI annotation targets its own archive's absolute `#recordings` URL.
+All three local anchor destinations exist. PDFium rendering and pixel comparison
+confirmed that only the replaced line changed; all other pages and links were
+retained, with no change to pagination. The three final pages were inspected
+visually for Persian shaping, legibility and spacing. Local repository files
+only; no publication is implied.
 
 ## Webinar 03 recap narrative and exercises - 2026-12-26
 
@@ -3051,7 +3064,7 @@ Automatic realtime prose maintenance is not guaranteed by a Markdown file.
 
 SHA-256 of 345 application/configuration/integration/tool/asset files:
 
-`d885aeb2a7ab578262b53a36b3e7f6694f843c5bc2ccdabf6c1b49250888cc98`
+`604df432f683b5ea503c740aa32611fc315eaec100101be1595f1040e576bb2b`
 
 Includes current working-tree bytes, including local backend changes and media.
 Excludes this guide, root README/AGENTS, hidden internals and scratch directories.
@@ -3713,7 +3726,7 @@ All non-hidden, non-scratch repository files are listed. Inventory inclusion doe
 | [assets/webinars/architect-sustainable-design/energy-and-coincident-peak.svg](assets/webinars/architect-sustainable-design/energy-and-coincident-peak.svg) | 1901 |
 | [assets/webinars/architect-sustainable-design/grasshopper-table-example.webp](assets/webinars/architect-sustainable-design/grasshopper-table-example.webp) | 97912 |
 | [assets/webinars/architect-sustainable-design/webinar-02-cover-lines.png](assets/webinars/architect-sustainable-design/webinar-02-cover-lines.png) | 264319 |
-| [assets/webinars/architect-sustainable-design/webinar-02-summary-fa.pdf](assets/webinars/architect-sustainable-design/webinar-02-summary-fa.pdf) | 1800088 |
+| [assets/webinars/architect-sustainable-design/webinar-02-summary-fa.pdf](assets/webinars/architect-sustainable-design/webinar-02-summary-fa.pdf) | 1818812 |
 | [assets/webinars/computational-thinking/Process.gh](assets/webinars/computational-thinking/Process.gh) | 27364 |
 | [assets/webinars/computational-thinking/Tower.gh](assets/webinars/computational-thinking/Tower.gh) | 12628 |
 | [assets/webinars/computational-thinking/algorithm-puzzle.svg](assets/webinars/computational-thinking/algorithm-puzzle.svg) | 1790 |
@@ -3724,7 +3737,7 @@ All non-hidden, non-scratch repository files are listed. Inventory inclusion doe
 | [assets/webinars/computational-thinking/thinking-recombination.svg](assets/webinars/computational-thinking/thinking-recombination.svg) | 2914 |
 | [assets/webinars/computational-thinking/tower-family-axonometric.svg](assets/webinars/computational-thinking/tower-family-axonometric.svg) | 22246 |
 | [assets/webinars/computational-thinking/webinar-03-cover-lines.svg](assets/webinars/computational-thinking/webinar-03-cover-lines.svg) | 333061 |
-| [assets/webinars/computational-thinking/webinar-03-summary-fa.pdf](assets/webinars/computational-thinking/webinar-03-summary-fa.pdf) | 4300532 |
+| [assets/webinars/computational-thinking/webinar-03-summary-fa.pdf](assets/webinars/computational-thinking/webinar-03-summary-fa.pdf) | 4323110 |
 | [assets/webinars/sustainable-development/confirmation-poster.jpg](assets/webinars/sustainable-development/confirmation-poster.jpg) | 226720 |
 | [assets/webinars/sustainable-development/cover.svg](assets/webinars/sustainable-development/cover.svg) | 338465 |
 | [assets/webinars/sustainable-development/email-cover.png](assets/webinars/sustainable-development/email-cover.png) | 38300 |
@@ -3732,7 +3745,7 @@ All non-hidden, non-scratch repository files are listed. Inventory inclusion doe
 | [assets/webinars/sustainable-development/sustainability-mobius.svg](assets/webinars/sustainable-development/sustainability-mobius.svg) | 20684 |
 | [assets/webinars/sustainable-development/webinar-01-cover-art.png](assets/webinars/sustainable-development/webinar-01-cover-art.png) | 935021 |
 | [assets/webinars/sustainable-development/webinar-01-cover-transparent.svg](assets/webinars/sustainable-development/webinar-01-cover-transparent.svg) | 1247258 |
-| [assets/webinars/sustainable-development/webinar-01-summary-fa.pdf](assets/webinars/sustainable-development/webinar-01-summary-fa.pdf) | 1173896 |
+| [assets/webinars/sustainable-development/webinar-01-summary-fa.pdf](assets/webinars/sustainable-development/webinar-01-summary-fa.pdf) | 1189882 |
 | [assets/webinars/sustainable-development/webinar-poster.jpg](assets/webinars/sustainable-development/webinar-poster.jpg) | 198238 |
 | [css/base.css](css/base.css) | 650 |
 | [css/component-wiki.css](css/component-wiki.css) | 5474 |
