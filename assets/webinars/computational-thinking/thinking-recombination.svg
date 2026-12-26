@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="420" viewBox="0 0 1120 420" role="img">
+<title>Thinking as a process of recognizing elements, understanding relationships and recombining representations</title>
+<desc>The same four elements are recognized separately, connected into an existing network and arranged into a new network with different relationships. This is a conceptual analogy.</desc>
+<defs>
+  <g id="a"><circle r="23" fill="#10123c"/></g>
+  <g id="b"><rect x="-21" y="-21" width="42" height="42" rx="4" fill="#88b3d4" stroke="#547f9e" stroke-width="2"/></g>
+  <g id="c"><path d="M0 -25 L25 0 L0 25 L-25 0Z" fill="#7fb7a8" stroke="#315e52" stroke-width="2"/></g>
+  <g id="d"><circle r="22" fill="#d4e7e2" stroke="#315e52" stroke-width="3"/><circle r="7" fill="#315e52"/></g>
+  <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1 L11 6 L1 11 Z" fill="#547f9e"/></marker>
+</defs>
+<g font-family="Arial, Helvetica, sans-serif" fill="#10123c">
+  <text x="560" y="35" text-anchor="middle" font-size="27" font-weight="600">Thinking involves working with mental representations.</text>
+  <g text-anchor="middle">
+    <text x="170" y="104" font-size="28" font-weight="700">Recognize elements</text>
+    <text x="560" y="104" font-size="28" font-weight="700">Understand relationships</text>
+    <text x="950" y="104" font-size="28" font-weight="700">Recombine</text>
+  </g>
+  <!-- First configuration: discrete familiar entities. -->
+  <use href="#a" x="115" y="164"/><use href="#b" x="225" y="164"/>
+  <use href="#c" x="115" y="263"/><use href="#d" x="225" y="263"/>
+  <!-- Existing configuration: one particular arrangement of relationships. -->
+  <g fill="none" stroke="#547f9e" stroke-width="3.5" stroke-linecap="round">
+    <path d="M505 164 L615 164 L615 263 L505 263"/>
+  </g>
+  <use href="#a" x="505" y="164"/><use href="#b" x="615" y="164"/>
+  <use href="#c" x="505" y="263"/><use href="#d" x="615" y="263"/>
+  <!-- New configuration: the same entities, now linked differently. -->
+  <g fill="none" stroke="#315e52" stroke-width="4" stroke-linecap="round">
+    <path d="M950 210 L880 151 M950 210 L1020 152 M950 210 L950 285 M880 151 L1020 152"/>
+  </g>
+  <use href="#a" x="950" y="210"/><use href="#b" x="880" y="151"/>
+  <use href="#c" x="1020" y="152"/><use href="#d" x="950" y="285"/>
+  <g stroke="#547f9e" stroke-width="2.5" fill="none" marker-end="url(#arrow)">
+    <path d="M314 213 H402"/><path d="M705 213 H793"/>
+  </g>
+  <g text-anchor="middle" font-size="21">
+    <text x="170" y="334">Recall and identify</text>
+    <text x="560" y="334">Compare and infer</text>
+    <text x="950" y="334">Imagine a new arrangement</text>
+  </g>
+  <text x="560" y="398" text-anchor="middle" font-size="25" font-weight="700" fill="#315e52">Familiar elements can form unfamiliar possibilities.</text>
+</g>
+</svg>

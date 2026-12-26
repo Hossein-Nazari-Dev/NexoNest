@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Computational Thinking in Architecture and Urban Design | NexoNest</title>
+  <meta name="description" content="Webinar 03 with Hossein Nazari: computational thinking through neuroscience, systems and modeling, computer science, and two architectural Grasshopper exercises.">
+  <link rel="canonical" href="https://nexonest.com/events/computational-thinking/">
+  <link rel="icon" href="../../assets/webinars/computational-thinking/webinar-03-cover-lines.svg" type="image/svg+xml">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/webinar-archive.css?v=20261225-catalogue-icons">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Computational Thinking in Architecture and Urban Design | NexoNest">
+  <meta property="og:description" content="Webinar 03 with Hossein Nazari: computational thinking through neuroscience, systems and modeling, computer science, and two architectural Grasshopper exercises.">
+  <meta property="og:url" content="https://nexonest.com/events/computational-thinking/">
+  <meta property="og:site_name" content="NexoNest">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:image" content="https://nexonest.com/assets/webinars/computational-thinking/poster.png">
+  <meta property="og:image:alt" content="Official poster for Webinar 03 on computational thinking in architecture and urban design">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Computational Thinking in Architecture and Urban Design | NexoNest">
+  <meta name="twitter:description" content="Webinar 03 with Hossein Nazari: computational thinking through neuroscience, systems and modeling, computer science, and two architectural Grasshopper exercises.">
+  <meta name="twitter:image" content="https://nexonest.com/assets/webinars/computational-thinking/poster.png">
+  <meta name="twitter:image:alt" content="Official poster for Webinar 03 on computational thinking in architecture and urban design">
+  <style>
+    .topic-figure { margin-block: 1.25rem 0; padding: 1rem; border: 1px solid var(--line); background: var(--panel); }
+    .topic-figure img { width: 100%; }
+    .topic-figure figcaption { margin-top: .65rem; }
+    .topic-list { padding-inline-start: 1.35rem; margin-block: .8rem 0; }
+    .topic-list li + li { margin-block-start: .55rem; }
+    .perspectives { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .75rem; margin: 0; padding: 0; list-style: none; }
+    .perspectives a { display: block; min-height: 100%; padding: 1rem; border-top: 3px solid var(--accent); background: var(--panel); font-weight: 600; text-decoration: none; overflow-wrap: anywhere; }
+    .perspectives a:hover { text-decoration: underline; }
+    .exercise + .exercise { margin-top: 2rem; padding-top: 2rem; border-top: 1px solid var(--line); }
+    .exercise h3 { font-size: 1.25rem; }
+    .exercise .hero-actions { max-width: none; }
+    @media (max-width: 44rem) { .perspectives { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 34rem) { .perspectives { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header frame">
+    <a class="brand" href="../../nexonest.html"><img src="../../assets/webinars/computational-thinking/webinar-03-cover-lines.svg" width="32" height="32" alt="">NexoNest</a>
+    <nav aria-label="On this page">
+      <a href="#reading">Content</a>
+      <a href="#exercise">Exercises</a>
+      <a href="#discussion">Discussion</a>
+      <a href="#series">Series</a>
+    </nav>
+  </header>
+  <main class="frame" id="main">
+    <section class="hero" aria-labelledby="webinar-title">
+      <div>
+        <p class="eyebrow">Sustainable Design Webinar Series · 03</p>
+        <h1 id="webinar-title">Computational Thinking in Architecture and Urban Design</h1>
+        <p class="subtitle">What can computation change about the way we design?</p>
+        <dl class="event-meta">
+          <div><dt>Held on</dt><dd><time datetime="2026-12-25T19:00:00+03:30">25 December 2026</time> · 19:00 Tehran time</dd></div>
+          <div><dt>Presenter</dt><dd>Hossein Nazari</dd></div>
+          <div><dt>Language</dt><dd>Persian</dd></div>
+        </dl>
+        <div class="hero-actions">
+          <a class="button" href="#reading">Explore webinar content <span aria-hidden="true">↓</span></a>
+          <a class="button summary-download" href="../../assets/webinars/computational-thinking/webinar-03-summary-fa.pdf" download lang="fa" dir="rtl">دانلود چکیده فارسی <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+      <div class="hero-art">
+        <img src="../../assets/webinars/computational-thinking/webinar-03-cover-lines.svg" width="1080" height="790" alt="Architectural line drawing connecting a curving building form to a graph of relationships">
+      </div>
+    </section>
+
+    <section class="section" id="reading" aria-labelledby="content-title">
+      <h2 id="content-title">From design as a process to computational thinking</h2>
+      <div class="topics">
+        <p>In <a href="../architect-sustainable-design/">Webinar 02</a>, we asked how rules and evidence can shape design before its form is fixed. Here, we ask how designers learn to formulate those rules. Is the computer merely making design faster and more precise, or can it change the problems we solve and the possibilities we imagine?</p>
+        <p>We approach that question from four complementary perspectives.</p>
+      </div>
+      <ul class="perspectives" aria-label="Four perspectives" style="margin-top: 1.4rem">
+        <li><a href="#neuroscience">Neuroscience</a></li>
+        <li><a href="#systems">Systems and modeling</a></li>
+        <li><a href="#computer-science">Computer science</a></li>
+        <li><a href="#exercise">Architecture</a></li>
+      </ul>
+    </section>
+
+    <section class="section" id="neuroscience" aria-labelledby="neuroscience-title">
+      <p class="eyebrow">Neuroscience</p>
+      <h2 id="neuroscience-title">How can we imagine what we have never seen?</h2>
+      <div class="topics">
+        <article class="topic">
+          <h3>Constructive imagination</h3>
+          <p class="keywords">Memory · Association · Foresight</p>
+          <p>One evolutionary hypothesis proposes that the ability to simulate possible futures helped humans anticipate and plan. Existing memories and knowledge can be recombined into scenarios that have never been experienced. This is a proposed contribution to human evolution, not a single explanation of it.</p>
+          <figure class="topic-figure">
+            <img src="../../assets/webinars/computational-thinking/thinking-recombination.svg" loading="lazy" alt="Recognize elements, understand their relationships, and recombine them into a new arrangement">
+            <figcaption>A conceptual account of constructive imagination, not a complete model of thinking.</figcaption>
+          </figure>
+          <details>
+            <summary>Further reading</summary>
+            <ul class="references">
+              <li>Suddendorf &amp; Corballis (2007). <a href="https://doi.org/10.1017/S0140525X07001975"><cite>The evolution of foresight</cite></a>.</li>
+              <li>Schacter &amp; Addis (2007). <a href="https://www.cambridge.org/core/journals/behavioral-and-brain-sciences/article/abs/on-the-constructive-episodic-simulation-of-past-and-future-events/4857CCE46631D0DBC017B7F45AB4028A"><cite>On the constructive episodic simulation of past and future events</cite></a>.</li>
+            </ul>
+          </details>
+        </article>
+        <article class="topic">
+          <h3>Divergence, convergence and knowledge</h3>
+          <p class="keywords">Creative cognition · Default network · Executive control · Knowledge graphs</p>
+          <p>Divergent thinking generates possibilities; convergent thinking evaluates, selects and develops them. Research suggests that default and executive control networks can cooperate during creative cognition, rather than creativity belonging to one isolated brain mode. These activities can recur throughout design.</p>
+          <p>Ideas do not emerge in a vacuum. Domain knowledge, experience and relationships form material for new associations. A knowledge graph makes this idea tangible by explicitly representing entities and their links. It is an analogy for organizing knowledge, not a model of neural activity.</p>
+          <details>
+            <summary>Further reading</summary>
+            <ul class="references">
+              <li>Beaty et al. (2015). <a href="https://doi.org/10.1038/srep10964"><cite>Default and Executive Network Coupling Supports Creative Idea Production</cite></a>.</li>
+              <li>Beaty et al. (2016). <a href="https://doi.org/10.1016/j.tics.2015.10.004"><cite>Creative Cognition and Brain Network Dynamics</cite></a>.</li>
+              <li>OECD (2023). <a href="https://www.oecd.org/en/publications/pisa-2022-assessment-and-analytical-framework_dfe0bf9c-en/full-report/component-5.html"><cite>PISA 2022 Creative Thinking Framework</cite></a>.</li>
+            </ul>
+          </details>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="systems" aria-labelledby="systems-title">
+      <p class="eyebrow">Systems and modeling</p>
+      <h2 id="systems-title">How do we understand a complex situation?</h2>
+      <div class="topics">
+        <article class="topic">
+          <h3>Systems within systems</h3>
+          <p class="keywords">Components · Relationships · Observer · Purpose</p>
+          <p>A system can be described as a set of components and the relationships between them. Its definition tells us what it is; its description depends on what we want to investigate. A building contains interacting structural, envelope, circulation and service subsystems and is itself part of a city. The observer chooses a boundary, a scale and a purpose.</p>
+          <figure class="topic-figure">
+            <img src="../../assets/webinars/computational-thinking/nested-systems.svg" width="1120" height="420" loading="lazy" alt="A city block containing a building, with building subsystems separated into layers">
+            <figcaption>The same system can be examined at different scales and with different boundaries.</figcaption>
+          </figure>
+          <details>
+            <summary>Further reading</summary>
+            <ul class="references">
+              <li>UK Government Office for Science (2023). <a href="https://www.gov.uk/government/publications/systems-thinking-for-civil-servants/toolkit"><cite>Systems thinking toolkit</cite></a>.</li>
+            </ul>
+          </details>
+        </article>
+        <article class="topic">
+          <h3>Black, grey and white boxes</h3>
+          <p class="keywords">Input · Output · Internal structure · Transparency</p>
+          <p>One way to study a system is to observe what goes in and what comes out without specifying an internal mechanism. The gold foil experiment of Geiger and Marsden is an example of inferring internal structure from observations: scattering measurements led Rutherford to propose a small, dense atomic nucleus. This does not mean all particle physics is black-box modeling.</p>
+          <p>Consider three ways to model the thermal behavior of the same building:</p>
+          <ul class="topic-list">
+            <li><strong>Black box:</strong> learn a relationship between weather, heating energy and indoor temperature from measurements.</li>
+            <li><strong>Grey box:</strong> use simplified heat-transfer and storage equations with unknown parameters fitted to measurements.</li>
+            <li><strong>White box:</strong> explicitly represent geometry, materials and systems using physical equations, as in EnergyPlus.</li>
+          </ul>
+          <details>
+            <summary>Further reading</summary>
+            <ul class="references">
+              <li>APS News (2006). <a href="https://www.aps.org/apsnews/2006/05/rutherford-discovery-atomic-nucleus"><cite>Rutherford and the Discovery of the Atomic Nucleus</cite></a>.</li>
+              <li>U.S. Department of Energy (2019). <a href="https://www1.eere.energy.gov/buildings/pdfs/75478.pdf"><cite>Whole-Building Controls, Sensors, Modeling, and Analytics</cite></a>, p. 19.</li>
+            </ul>
+          </details>
+        </article>
+        <article class="topic">
+          <h3>Modeling, simulation and validity</h3>
+          <p class="keywords">Abstraction · Simulator · Verification · Validation</p>
+          <p>A model represents the relevant parts and behavior of a system; a simulator executes the model. Compare observed behavior with simulated behavior under comparable conditions. Verification asks whether the model and its rules were implemented correctly. Validation asks whether its behavior represents the real system adequately for the intended purpose. The acceptable error depends on the decision.</p>
+          <p>A useful model is selective: more detail is not automatically better. Too little detail may conceal an important relationship, while unnecessary detail can increase modeling and computational costs.</p>
+          <details>
+            <summary>Further reading</summary>
+            <ul class="references">
+              <li>Zeigler, Praehofer &amp; Kim (2000). <cite>Theory of Modeling and Simulation</cite>, 2nd edition. See <a href="https://simulation.tudelft.nl/dsol/manual/3-basics/model-structure/">TU Delft's introduction to model structure</a>.</li>
+            </ul>
+          </details>
+        </article>
+        <article class="topic">
+          <h3>Analysis and synthesis: AS-IS / TO-BE</h3>
+          <p>We can move from an existing situation or project context (AS-IS) toward a proposed system (TO-BE) by decomposing the problem, understanding its relationships and synthesizing a new arrangement. The webinar uses a U-shaped teaching framework with four phases.</p>
+          <figure class="design-flow">
+            <figcaption class="design-flow-title">From an existing context to a new system</figcaption>
+            <ol class="design-steps" role="list">
+              <li>Planning<small>Formulate intent</small></li>
+              <li>Analysis<small>Identify elements and relationships</small></li>
+              <li>Design<small>Define new rules</small></li>
+              <li class="design-step-commit">Implementation<small>Realize and evaluate</small></li>
+            </ol>
+            <p class="design-feedback">Iterate when evaluation reveals a better representation, rule or goal.</p>
+          </figure>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="computer-science" aria-labelledby="computer-science-title">
+      <p class="eyebrow">Computer science</p>
+      <h2 id="computer-science-title">What are the building blocks of computational design?</h2>
+      <div class="topics">
+        <p>Computational thinking involves formulating problems and expressing solutions in ways that can be carried out computationally. The webinar focuses on three practices useful for designers, rather than presenting them as a universal taxonomy.</p>
+        <article class="topic">
+          <h3>Abstraction</h3>
+          <p>Decompose a room into relevant parts, then choose a representation suited to the question. For circulation, retain obstacles, openings and clearances. For daylight, retain windows, geometry, orientation, shading and surface reflectance. The same room produces different models.</p>
+        </article>
+        <article class="topic">
+          <h3>Object-oriented thinking</h3>
+          <p>Think in terms of entities, attributes, behaviors and relationships. A Door class can define properties such as width, location and open state, and methods such as opening or closing. Two door instances share the structure but can have different state and dimensions.</p>
+        </article>
+        <article class="topic">
+          <h3>Algorithmic thinking</h3>
+          <p>An algorithm is a finite, precisely defined procedure for solving a problem or carrying out a computation. A simple example is finding the minimum of a non-empty list: start with the first value, compare each remaining value, update the minimum when needed, then return it. The procedure uses sequence, decisions and repetition.</p>
+          <p>Architects need not invent Dijkstra's algorithm to apply a shortest-path method. Understanding its inputs, outputs, assumptions and limits lets us combine it with other methods to formulate a new design process.</p>
+          <details>
+            <summary>Further reading</summary>
+            <ul class="references">
+              <li>Jeannette M. Wing (2010). <a href="https://www.cs.cmu.edu/~CompThink/papers/TheLinkWing.pdf"><cite>Computational Thinking: What and Why?</cite></a>.</li>
+              <li>Microsoft Learn. <a href="https://learn.microsoft.com/en-us/dotnet/csharp/programming-guide/concepts/object-oriented-programming"><cite>Object-oriented programming in C#</cite></a>.</li>
+            </ul>
+          </details>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="exercise" aria-labelledby="exercise-title">
+      <p class="eyebrow">Architecture</p>
+      <h2 id="exercise-title">Grasshopper exercises: design the process</h2>
+      <article class="overview exercise">
+        <div>
+          <h3>Furniture · Shortest-path form finding</h3>
+          <p>Start from a functional relationship: the seat needs connections to its supports. Represent the seating and support points within a candidate graph. Compute and combine shortest geometric paths, then turn the resulting curves into geometry with MultiPipe.</p>
+          <ol class="topic-list">
+            <li><strong>Planning:</strong> define the intent, supports and usable space.</li>
+            <li><strong>Analysis:</strong> abstract the intent into points and a graph.</li>
+            <li><strong>Design:</strong> compute paths and combine the network.</li>
+            <li><strong>Implementation:</strong> produce geometry, compare alternatives and evaluate.</li>
+          </ol>
+          <p>Shortest paths are a geometric heuristic, not a structural analysis. Actual load transfer depends on stiffness, geometry, material and boundary conditions.</p>
+          <div class="hero-actions">
+            <a class="button" href="../../assets/webinars/computational-thinking/Process.gh" download="Process.gh">Download Process.gh <span aria-hidden="true">↓</span></a>
+          </div>
+        </div>
+        <figure>
+          <img src="../../assets/webinars/computational-thinking/furniture-implementation-illustrated.svg" loading="lazy" alt="Furniture concept developed from connection paths and a combined network into branching geometry">
+          <figcaption>From a graph of connections to a furniture concept. Conceptual illustration, not structural validation.</figcaption>
+        </figure>
+      </article>
+      <article class="overview exercise">
+        <div>
+          <h3>Twisted tower · A family of forms</h3>
+          <p>Start from a geometric idea, then identify the components and transformations that generate it: a floor profile, a vertical axis, floor height and rotation per floor. In Grasshopper, combine series, move, rotate and loft to generate a family instead of modeling one tower manually.</p>
+          <p>Keep floor count and spacing constant while varying rotation. Compare the resulting forms and think about what additional evidence would let you evaluate them.</p>
+          <div class="hero-actions">
+            <a class="button" href="../../assets/webinars/computational-thinking/Tower.gh" download="Tower.gh">Download Tower.gh <span aria-hidden="true">↓</span></a>
+          </div>
+        </div>
+        <figure>
+          <img src="../../assets/webinars/computational-thinking/tower-family-axonometric.svg" loading="lazy" alt="Three towers using the same profile and floor spacing with different rotations per floor: zero, five and eleven degrees">
+          <figcaption>Geometric alternatives from the same rules. These are illustrative forms, not performance results.</figcaption>
+        </figure>
+      </article>
+      <p style="margin-top: 1.7rem">Open the definitions in Rhino and Grasshopper. Change one input or rule at a time, compare the outcomes and explain what you changed. Share your results on Instagram and tag <a href="https://www.instagram.com/hosseinnazari.91/">@hosseinnazari.91</a>.</p>
+    </section>
+
+    <section class="section" id="learning" aria-labelledby="learning-title">
+      <h2 id="learning-title">A learning pathway for architects</h2>
+      <div class="topics">
+        <p>Develop knowledge in architecture and other relevant domains. Practice decomposing problems, choosing representations, identifying relationships and expressing rules. Learn to read and combine algorithms, investigate their limitations and test the results.</p>
+        <p>If you want to develop design processes and reusable tools, study programming, object-oriented design, algorithms, data structures, and systems analysis and design. Your aim is not necessarily to invent every algorithm, but to understand the pieces well enough to assemble new solutions.</p>
+        <p><strong>What can computation teach us about thinking?</strong> Making our assumptions, relationships and instructions explicit helps us learn how we reason. Human judgment, imagination, interpretation and responsibility remain central to choosing what problems are worth solving and evaluating the consequences of the results.</p>
+      </div>
+    </section>
+
+    <section class="section" id="discussion" aria-labelledby="discussion-title">
+      <h2 id="discussion-title">Discussion questions</h2>
+      <ul class="questions">
+        <li><h3>Changing the question</h3><p>How would your representation of a building change if you switched from analyzing daylight to circulation?</p></li>
+        <li><h3>Recombining knowledge</h3><p>Which familiar algorithm could you connect to a design problem from another domain?</p></li>
+        <li><h3>Designing the process</h3><p>What evidence would you use to decide whether the process or its outputs should change?</p></li>
+      </ul>
+    </section>
+
+    <section class="section overview" aria-labelledby="next-title">
+      <div>
+        <p class="eyebrow">Next in the series</p>
+        <h2 id="next-title">Computational Climatic Form Finding</h2>
+        <p>How can climate become part of the rules that generate architectural form, instead of a test performed only after the form has been decided?</p>
+      </div>
+      <figure>
+        <img src="../../assets/webinars/computational-thinking/climatic-form-finding-cover.svg" loading="lazy" alt="Conceptual architectural form with a courtyard, solar exposure and airflow">
+        <figcaption>Illustration of the next webinar's topic; not a climatic simulation.</figcaption>
+      </figure>
+    </section>
+
+    <section class="section" id="series" aria-labelledby="series-title">
+      <h2 id="series-title">Webinar series</h2>
+      <ol class="series-list" role="list">
+        <li><span class="session-number" aria-hidden="true">01</span><a href="../sustainable-development/">Introduction to Sustainable Development in the Built Environment</a></li>
+        <li><span class="session-number" aria-hidden="true">02</span><a href="../architect-sustainable-design/">Rethinking the Architect's Role in Sustainable Design</a></li>
+        <li><span class="session-number" aria-hidden="true">03</span><span>Computational Thinking in Architecture and Urban Design</span><span class="session-status">This webinar</span></li>
+        <li class="next-session"><span class="session-number" aria-hidden="true">04</span><strong>Computational Climatic Form Finding</strong><span class="session-status">Next in the series</span></li>
+      </ol>
+    </section>
+  </main>
+  <footer class="frame">In collaboration with NexoNest and the Architecture-Energy Scientific Association, University of Art.</footer>
+</body>
+</html>
+
