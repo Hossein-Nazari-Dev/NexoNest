@@ -329,6 +329,18 @@ footer { border-top: 1px solid var(--line); padding-block: 1.25rem 2rem; color: 
 .recording-package-action p { margin: 0; color: var(--muted); }
 .recording-package-action .button { text-align: center; }
 .recording-price { font-size: clamp(1.5rem, 3vw, 2rem); }
+.recording-offer:not([hidden]) { display: grid; gap: .35rem; }
+.recording-offer-label {
+  justify-self: center;
+  padding: .2rem .65rem;
+  border-radius: .25rem;
+  background: var(--ink);
+  color: var(--panel);
+  font-weight: 700;
+  font-size: .85rem;
+}
+.recording-original-price { color: var(--muted); font-size: 1rem; }
+.recording-offer p { font-size: .85rem; }
 @media (max-width: 44rem) {
   .recording-package { grid-template-columns: 1fr; }
 }

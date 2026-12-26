@@ -38,6 +38,21 @@ Persian and English text, clipping and spacing before delivery. If Vazir is
 unavailable, obtain the font before publishing Persian materials.
 
 
+## Webinar 03 recap email review - 2026-12-26
+
+[The Persian recap email preview](work/webinar-03-recap-email-preview.html) uses
+the prior invitation's table layout, local Vazir fonts, embedded brand mark and
+Webinar 03 cover artwork. It links directly to the permanent recap with its free
+PDF, exercises and further reading, and mentions the next webinar. This is a
+standalone local design preview, not a campaign sender. Explicit light-mode
+metadata and foreground/background pairs prevent inherited white text on
+light panels in compatible renderers; forced dark-mode behavior requires
+actual inbox verification. Before actual use,
+replace the preview-only SVG with email-compatible raster artwork, resolve the
+authorized audience and opt-out requirements, verify the live recap URL and
+test inbox rendering. No delivery, registration data access or deployment
+was performed for this preview.
+
 ## Sustainable Design webinar recording package - 2026-12-26
 
 The three webinar archives ([01](events/sustainable-development/),
@@ -56,6 +71,32 @@ Webinar 04 as the next session without linking to a nonexistent recap.
 The source archive descriptions mention the optional recording package; the
 SEO generator synchronizes the social descriptions without changing URLs,
 catalogue IDs, or the sitemap routes.
+
+### Limited launch offer before Webinar 04
+
+All three English recording sections now encourage attendees to catch up on
+the first three webinars before Computational Climatic Form Finding. Live
+attendance remains free and purchase is not a prerequisite. The fourth
+recording is included at no additional cost. The temporary launch offer
+shows the standard 550,000-toman price crossed out, a 50% reduction and a
+275,000-toman total for all four recordings. The fixed calendar deadline is
+the end of December 29, 2026, Tehran time (midnight starting December 30).
+Review that deadline before publishing if the actual launch date moves.
+[The shared offer script](js/webinar-recordings.js) owns this cutoff and
+switches all three pages back to the standard price at expiry, including
+open tabs. Without JavaScript, the regular price is the safe fallback.
+The display uses the visitor's clock rather than server enforcement; the
+Telegram administrator remains responsible for confirming eligibility,
+price and delivery. Keep search descriptions evergreen and avoid putting
+temporary prices or offers into PDFs. Update the preparation wording when
+Webinar 04 concludes; no registration page or admission workflow was changed.
+
+Local verification on December 26: the three recording sections render the
+same offer in desktop Vivaldi; the shared section on Webinar 03 also stacks
+and stays readable in a 400-pixel mobile viewport. The
+[recordings test](scripts/test-webinar-recordings.cjs) covers identical markup,
+the Telegram destination and the simulated deadline transition. SEO check
+passed without metadata changes. No commit, push or deployment was performed.
 
 The Persian summaries retain their existing content, embedded Vazirmatn fonts,
 original links and page counts (5, 4 and 4). The supplied recording offer is
@@ -2379,6 +2420,20 @@ registration data. Do not execute `sendComputationalThinkingWebinarNewsletter()`
 for the same invitation: the ledger will not prevent duplicates of this manual
 send. Any follow-up must reconcile against the Gmail sent message and failures
 first, with separate owner authorization. No source was deployed.
+**Manual recap delivery, December 26, 2026:** after reviewing the Persian HTML
+[recap preview](work/webinar-03-recap-email-preview.html), the owner explicitly
+authorized the third webinar recap for the registration audience via NexoNest
+Gmail. The registration Email column yielded 156 unique normalized addresses;
+one newsletter opt-out and four apparent mistyped email domains were excluded
+without guessing corrections. The resulting 151 addresses were verified against
+the Gmail BCC field. The live recap URL and the Gmail button target were checked;
+the original illustration was embedded as a bitmap because the local SVG did
+not transfer into Gmail. The composed message was visually checked for contrast,
+layout and imagery. Gmail displayed Message sent. Recipient inbox delivery is
+not verified, and earlier campaigns have returned delivery failures. No Apps
+Script campaign or delivery ledger was used, no registration data was changed,
+and no source was deployed. Any repeat requires separate owner authorization
+and reconciliation against Gmail to avoid duplicate delivery.
 
 `sendSustainableDesignWebinarNewsletter()` is the December 2026 owner-run
 campaign in [NewsletterDelivery.gs](integrations/google-apps-script/NewsletterDelivery.gs).
@@ -2994,9 +3049,9 @@ Automatic realtime prose maintenance is not guaranteed by a Markdown file.
 <!-- generated-reference:start -->
 ### Source snapshot
 
-SHA-256 of 342 application/configuration/integration/tool/asset files:
+SHA-256 of 345 application/configuration/integration/tool/asset files:
 
-`b5d634b3c3a2d3fa9895184a5f19f2825054c16dab9ee47af5ffdbd8fb5afa12`
+`d885aeb2a7ab578262b53a36b3e7f6694f843c5bc2ccdabf6c1b49250888cc98`
 
 Includes current working-tree bytes, including local backend changes and media.
 Excludes this guide, root README/AGENTS, hidden internals and scratch directories.
@@ -3699,7 +3754,7 @@ All non-hidden, non-scratch repository files are listed. Inventory inclusion doe
 | [css/project.css](css/project.css) | 52961 |
 | [css/tokens.css](css/tokens.css) | 2693 |
 | [css/ux.css](css/ux.css) | 1930 |
-| [css/webinar-archive.css](css/webinar-archive.css) | 9139 |
+| [css/webinar-archive.css](css/webinar-archive.css) | 9503 |
 | [css/workshop.css](css/workshop.css) | 11555 |
 | [curvadapt-wiki.html](curvadapt-wiki.html) | 33328 |
 | [data/projects-brief.json](data/projects-brief.json) | 16973 |
@@ -3715,10 +3770,10 @@ All non-hidden, non-scratch repository files are listed. Inventory inclusion doe
 | [education/rhino/what/what-fa.html](education/rhino/what/what-fa.html) | 5056 |
 | [education/rhino/what/what-fa.pdf](education/rhino/what/what-fa.pdf) | 60430 |
 | [education/rhino/what/what.3dm](education/rhino/what/what.3dm) | 119416 |
-| [events/architect-sustainable-design/index.html](events/architect-sustainable-design/index.html) | 16867 |
-| [events/computational-thinking/index.html](events/computational-thinking/index.html) | 23416 |
+| [events/architect-sustainable-design/index.html](events/architect-sustainable-design/index.html) | 17557 |
+| [events/computational-thinking/index.html](events/computational-thinking/index.html) | 24106 |
 | [events/index.html](events/index.html) | 6387 |
-| [events/sustainable-development/index.html](events/sustainable-development/index.html) | 23435 |
+| [events/sustainable-development/index.html](events/sustainable-development/index.html) | 24125 |
 | [files/CV.pdf](files/CV.pdf) | 319151 |
 | [files/Portfolio_Academic.pdf](files/Portfolio_Academic.pdf) | 131441 |
 | [index.html](index.html) | 3660 |
@@ -3760,6 +3815,7 @@ All non-hidden, non-scratch repository files are listed. Inventory inclusion doe
 | [js/render.js](js/render.js) | 7158 |
 | [js/state.js](js/state.js) | 3441 |
 | [js/ux.js](js/ux.js) | 4538 |
+| [js/webinar-recordings.js](js/webinar-recordings.js) | 1101 |
 | [js/workshop.js](js/workshop.js) | 7329 |
 | [licenses/nexorhino.html](licenses/nexorhino.html) | 5558 |
 | [newsletter.html](newsletter.html) | 13229 |
@@ -3803,6 +3859,7 @@ All non-hidden, non-scratch repository files are listed. Inventory inclusion doe
 | [scripts/test-public-email.cjs](scripts/test-public-email.cjs) | 16847 |
 | [scripts/test-seo-browser.cjs](scripts/test-seo-browser.cjs) | 7224 |
 | [scripts/test-social-covers.cjs](scripts/test-social-covers.cjs) | 2492 |
+| [scripts/test-webinar-recordings.cjs](scripts/test-webinar-recordings.cjs) | 2257 |
 | [scripts/test-webinar.cjs](scripts/test-webinar.cjs) | 13261 |
 | [scripts/test-workshop.cjs](scripts/test-workshop.cjs) | 10118 |
 | [scripts/update-project-guide.cjs](scripts/update-project-guide.cjs) | 8659 |
@@ -3811,6 +3868,7 @@ All non-hidden, non-scratch repository files are listed. Inventory inclusion doe
 | [sitemap.xml](sitemap.xml) | 2599 |
 | [work/nexonest-admin-wireframe.html](work/nexonest-admin-wireframe.html) | 4990 |
 | [work/webinar-03-email-preview.html](work/webinar-03-email-preview.html) | 8408 |
+| [work/webinar-03-recap-email-preview.html](work/webinar-03-recap-email-preview.html) | 8512 |
 
 Root handoff files excluded from the fingerprint: [README.md](README.md), [AGENTS.md](AGENTS.md), [PROJECT_GUIDE.md](PROJECT_GUIDE.md).
 <!-- generated-reference:end -->
