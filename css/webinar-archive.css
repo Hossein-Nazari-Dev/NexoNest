@@ -308,3 +308,27 @@ footer { border-top: 1px solid var(--line); padding-block: 1.25rem 2rem; color: 
 @media (max-width: 34rem) {
   .site-header nav { flex-basis: 100%; }
 }
+
+.recording-package {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: center;
+}
+.recording-package-action {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  display: grid;
+  gap: .55rem;
+  padding: 1.25rem;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  text-align: center;
+  border-radius: .25rem;
+}
+.recording-package-action p { margin: 0; color: var(--muted); }
+.recording-package-action .button { text-align: center; }
+.recording-price { font-size: clamp(1.5rem, 3vw, 2rem); }
+@media (max-width: 44rem) {
+  .recording-package { grid-template-columns: 1fr; }
+}

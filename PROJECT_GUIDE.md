@@ -38,6 +38,48 @@ Persian and English text, clipping and spacing before delivery. If Vazir is
 unavailable, obtain the font before publishing Persian materials.
 
 
+## Sustainable Design webinar recording package - 2026-12-26
+
+The three webinar archives ([01](events/sustainable-development/),
+[02](events/architect-sustainable-design/), [03](events/computational-thinking/))
+offer the same optional paid recording package of all four sessions, priced at
+550,000 Iranian tomans in total. The first three recordings are available; the
+fourth joins the package after the webinar takes place. Attendance, recaps,
+Persian PDFs and exercise downloads remain free and independent of purchase.
+The final English content section on each archive has the stable `#recordings`
+anchor and direct links to [@nexonest_admin](https://t.me/nexonest_admin). The
+shared [archive stylesheet](css/webinar-archive.css) inherits the English archive
+typography and stacks the columns at widths of 44rem and below. Persian remains
+the language of the downloadable summary offers. Each Webinar series list links
+to the other two completed recap pages, identifies the current archive, and marks
+Webinar 04 as the next session without linking to a nonexistent recap.
+The source archive descriptions mention the optional recording package; the
+SEO generator synchronizes the social descriptions without changing URLs,
+catalogue IDs, or the sitemap routes.
+
+The Persian summaries retain their existing content, embedded Vazirmatn fonts,
+original links and page counts (5, 4 and 4). The supplied recording offer is
+placed at the end of the last page in each PDF as vector text and a clickable
+Telegram link, without a numeric price. The third PDF uses a slightly reduced
+offer size to clear the existing page number. Payment and delivery are manual;
+no checkout, registration, billing endpoint, or video hosting integration is
+introduced. If Telegram is unavailable, the contact handle remains visible;
+the website does not confirm payment or delivery. Update all archive offers
+together when the price or availability changes and keep the PDF contact links
+aligned. The fourth recap should reuse this offer with its actual availability.
+
+Local verification on December 26: the supplied integration patch passed its
+compatibility check. The final PDF pages were rendered and visually inspected;
+earlier pages were pixel-identical to the previous originals and all original
+link destinations were retained. All three new PDF annotations target the same
+Telegram URL on the final page. Static archive checks passed for the final
+section order, navigation anchor, contact and download destinations. The English
+recording sections and reciprocal series links were checked statically; PDF bytes
+were preserved in this follow-up. Automated
+Edge launch failed in the restricted environment, so visual desktop/mobile
+browser acceptance remains pending. These edits are local only; no commit,
+push, deployment, message, or payment transaction is claimed.
+
 ## Webinar 03 recap narrative and exercises - 2026-12-26
 
 The [recap](events/computational-thinking/index.html) follows the four presentation
@@ -118,7 +160,8 @@ The [opening artwork](assets/webinars/architect-sustainable-design/webinar-02-co
 and [illustrative load comparison](assets/webinars/architect-sustainable-design/energy-and-coincident-peak.svg)
 are local copies of the slide assets. The comparison uses illustrative curves.
 Section navigation and reading disclosures use native HTML. The page has no
-registration, recording, or service calls. External readings depend on the
+registration, embedded recording, or service calls; its optional recording
+package is requested manually via Telegram. External readings depend on the
 linked publishers.
 The Content section shows the product-oriented and process-oriented flows
 together so readers can compare when each approach commits to form.
@@ -246,7 +289,8 @@ are local copies of the webinar slide assets. Social previews use the
 Discussion, reading accordions, and section links work
 with native HTML. The suggested reading links open external sources and their
 availability depends on the source sites. The archive has no registration,
-recording, or service calls.
+embedded recording, or service calls; its optional recording package is
+requested manually via Telegram.
 
 [The NexoNest homepage](nexonest.html) links directly to the archive through
 its generated fallback directory. The interactive
@@ -2952,7 +2996,7 @@ Automatic realtime prose maintenance is not guaranteed by a Markdown file.
 
 SHA-256 of 342 application/configuration/integration/tool/asset files:
 
-`06921979292bb4d555b4b36cec02462b3c2038d78c93534ee1afc79397d92c06`
+`b5d634b3c3a2d3fa9895184a5f19f2825054c16dab9ee47af5ffdbd8fb5afa12`
 
 Includes current working-tree bytes, including local backend changes and media.
 Excludes this guide, root README/AGENTS, hidden internals and scratch directories.
@@ -3614,7 +3658,7 @@ All non-hidden, non-scratch repository files are listed. Inventory inclusion doe
 | [assets/webinars/architect-sustainable-design/energy-and-coincident-peak.svg](assets/webinars/architect-sustainable-design/energy-and-coincident-peak.svg) | 1901 |
 | [assets/webinars/architect-sustainable-design/grasshopper-table-example.webp](assets/webinars/architect-sustainable-design/grasshopper-table-example.webp) | 97912 |
 | [assets/webinars/architect-sustainable-design/webinar-02-cover-lines.png](assets/webinars/architect-sustainable-design/webinar-02-cover-lines.png) | 264319 |
-| [assets/webinars/architect-sustainable-design/webinar-02-summary-fa.pdf](assets/webinars/architect-sustainable-design/webinar-02-summary-fa.pdf) | 1678529 |
+| [assets/webinars/architect-sustainable-design/webinar-02-summary-fa.pdf](assets/webinars/architect-sustainable-design/webinar-02-summary-fa.pdf) | 1800088 |
 | [assets/webinars/computational-thinking/Process.gh](assets/webinars/computational-thinking/Process.gh) | 27364 |
 | [assets/webinars/computational-thinking/Tower.gh](assets/webinars/computational-thinking/Tower.gh) | 12628 |
 | [assets/webinars/computational-thinking/algorithm-puzzle.svg](assets/webinars/computational-thinking/algorithm-puzzle.svg) | 1790 |
@@ -3625,7 +3669,7 @@ All non-hidden, non-scratch repository files are listed. Inventory inclusion doe
 | [assets/webinars/computational-thinking/thinking-recombination.svg](assets/webinars/computational-thinking/thinking-recombination.svg) | 2914 |
 | [assets/webinars/computational-thinking/tower-family-axonometric.svg](assets/webinars/computational-thinking/tower-family-axonometric.svg) | 22246 |
 | [assets/webinars/computational-thinking/webinar-03-cover-lines.svg](assets/webinars/computational-thinking/webinar-03-cover-lines.svg) | 333061 |
-| [assets/webinars/computational-thinking/webinar-03-summary-fa.pdf](assets/webinars/computational-thinking/webinar-03-summary-fa.pdf) | 4139201 |
+| [assets/webinars/computational-thinking/webinar-03-summary-fa.pdf](assets/webinars/computational-thinking/webinar-03-summary-fa.pdf) | 4300532 |
 | [assets/webinars/sustainable-development/confirmation-poster.jpg](assets/webinars/sustainable-development/confirmation-poster.jpg) | 226720 |
 | [assets/webinars/sustainable-development/cover.svg](assets/webinars/sustainable-development/cover.svg) | 338465 |
 | [assets/webinars/sustainable-development/email-cover.png](assets/webinars/sustainable-development/email-cover.png) | 38300 |
@@ -3633,7 +3677,7 @@ All non-hidden, non-scratch repository files are listed. Inventory inclusion doe
 | [assets/webinars/sustainable-development/sustainability-mobius.svg](assets/webinars/sustainable-development/sustainability-mobius.svg) | 20684 |
 | [assets/webinars/sustainable-development/webinar-01-cover-art.png](assets/webinars/sustainable-development/webinar-01-cover-art.png) | 935021 |
 | [assets/webinars/sustainable-development/webinar-01-cover-transparent.svg](assets/webinars/sustainable-development/webinar-01-cover-transparent.svg) | 1247258 |
-| [assets/webinars/sustainable-development/webinar-01-summary-fa.pdf](assets/webinars/sustainable-development/webinar-01-summary-fa.pdf) | 1054691 |
+| [assets/webinars/sustainable-development/webinar-01-summary-fa.pdf](assets/webinars/sustainable-development/webinar-01-summary-fa.pdf) | 1173896 |
 | [assets/webinars/sustainable-development/webinar-poster.jpg](assets/webinars/sustainable-development/webinar-poster.jpg) | 198238 |
 | [css/base.css](css/base.css) | 650 |
 | [css/component-wiki.css](css/component-wiki.css) | 5474 |
@@ -3655,7 +3699,7 @@ All non-hidden, non-scratch repository files are listed. Inventory inclusion doe
 | [css/project.css](css/project.css) | 52961 |
 | [css/tokens.css](css/tokens.css) | 2693 |
 | [css/ux.css](css/ux.css) | 1930 |
-| [css/webinar-archive.css](css/webinar-archive.css) | 8506 |
+| [css/webinar-archive.css](css/webinar-archive.css) | 9139 |
 | [css/workshop.css](css/workshop.css) | 11555 |
 | [curvadapt-wiki.html](curvadapt-wiki.html) | 33328 |
 | [data/projects-brief.json](data/projects-brief.json) | 16973 |
@@ -3671,10 +3715,10 @@ All non-hidden, non-scratch repository files are listed. Inventory inclusion doe
 | [education/rhino/what/what-fa.html](education/rhino/what/what-fa.html) | 5056 |
 | [education/rhino/what/what-fa.pdf](education/rhino/what/what-fa.pdf) | 60430 |
 | [education/rhino/what/what.3dm](education/rhino/what/what.3dm) | 119416 |
-| [events/architect-sustainable-design/index.html](events/architect-sustainable-design/index.html) | 15723 |
-| [events/computational-thinking/index.html](events/computational-thinking/index.html) | 22306 |
+| [events/architect-sustainable-design/index.html](events/architect-sustainable-design/index.html) | 16867 |
+| [events/computational-thinking/index.html](events/computational-thinking/index.html) | 23416 |
 | [events/index.html](events/index.html) | 6387 |
-| [events/sustainable-development/index.html](events/sustainable-development/index.html) | 22253 |
+| [events/sustainable-development/index.html](events/sustainable-development/index.html) | 23435 |
 | [files/CV.pdf](files/CV.pdf) | 319151 |
 | [files/Portfolio_Academic.pdf](files/Portfolio_Academic.pdf) | 131441 |
 | [index.html](index.html) | 3660 |
