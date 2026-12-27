@@ -1,18 +1,21 @@
 (() => {
   // Shared calendar deadline for all three archive pages; Tehran is UTC+03:30.
-  const deadline = '2026-12-30T00:00:00+03:30';
+  const deadline = '2027-01-01T00:00:00+03:30';
   const expiresAt = Date.parse(deadline);
   const standard = document.querySelector('[data-recording-standard]');
   const offer = document.querySelector('[data-recording-offer]');
   const date = document.querySelector('[data-recording-deadline]');
   if (!standard || !offer || !date) return;
 
-  const lastDay = new Date(expiresAt - 1);
+  const expiry = new Date(expiresAt);
   const dateLabel = new Intl.DateTimeFormat('en-GB', {
     timeZone: 'Asia/Tehran', day: 'numeric', month: 'long', year: 'numeric'
-  }).format(lastDay);
+  }).format(expiry);
+  const timeLabel = new Intl.DateTimeFormat('en-GB', {
+    timeZone: 'Asia/Tehran', hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
+  }).format(expiry);
   date.dateTime = deadline;
-  date.textContent = `the end of ${dateLabel}`;
+  date.textContent = `${dateLabel}, ${timeLabel}`;
 
   let timer;
   function update() {

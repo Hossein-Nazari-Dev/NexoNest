@@ -6,7 +6,7 @@ const vm = require('node:vm');
 const root = path.resolve(__dirname, '..');
 const read = file => fs.readFileSync(path.join(root, file), 'utf8');
 const source = read('js/webinar-recordings.js');
-const deadline = Date.parse('2026-12-30T00:00:00+03:30');
+const deadline = Date.parse('2027-01-01T00:00:00+03:30');
 let now = deadline - 1;
 let callback;
 const standard = { hidden: false };
@@ -28,7 +28,8 @@ vm.runInNewContext(source, {
 });
 assert.equal(standard.hidden, true);
 assert.equal(offer.hidden, false);
-assert.match(date.textContent, /29 December 2026/);
+assert.equal(date.textContent, '1 January 2027, 00:00');
+assert.equal(date.dateTime, '2027-01-01T00:00:00+03:30');
 now = deadline;
 callback();
 assert.equal(standard.hidden, false);

@@ -9,7 +9,7 @@ tags:
   - developer-handoff
   - documentation
 created: 2026-10-09
-reviewed: 2026-12-26
+reviewed: 2026-12-27
 status: maintained
 ---
 
@@ -80,8 +80,11 @@ attendance remains free and purchase is not a prerequisite. The fourth
 recording is included at no additional cost. The temporary launch offer
 shows the standard 550,000-toman price crossed out, a 50% reduction and a
 275,000-toman total for all four recordings. The fixed calendar deadline is
-the end of December 29, 2026, Tehran time (midnight starting December 30).
-Review that deadline before publishing if the actual launch date moves.
+January 1, 2027 at 00:00 Tehran time (midnight starting January 1), revised
+December 27 to accommodate the later story launch. The public date label uses
+the exact local cutoff rather than a relative countdown. All three pages use
+the updated script cache revision. Review the deadline before publication if
+the actual launch date moves again.
 [The shared offer script](js/webinar-recordings.js) owns this cutoff and
 switches all three pages back to the standard price at expiry, including
 open tabs. Without JavaScript, the regular price is the safe fallback.
@@ -3064,7 +3067,7 @@ Automatic realtime prose maintenance is not guaranteed by a Markdown file.
 
 SHA-256 of 345 application/configuration/integration/tool/asset files:
 
-`604df432f683b5ea503c740aa32611fc315eaec100101be1595f1040e576bb2b`
+`ab7b766997a03f2b0f5a9c34a532372d7ac42c016bcb207818ab2e5933b523e3`
 
 Includes current working-tree bytes, including local backend changes and media.
 Excludes this guide, root README/AGENTS, hidden internals and scratch directories.
@@ -3828,7 +3831,7 @@ All non-hidden, non-scratch repository files are listed. Inventory inclusion doe
 | [js/render.js](js/render.js) | 7158 |
 | [js/state.js](js/state.js) | 3441 |
 | [js/ux.js](js/ux.js) | 4538 |
-| [js/webinar-recordings.js](js/webinar-recordings.js) | 1101 |
+| [js/webinar-recordings.js](js/webinar-recordings.js) | 1256 |
 | [js/workshop.js](js/workshop.js) | 7329 |
 | [licenses/nexorhino.html](licenses/nexorhino.html) | 5558 |
 | [newsletter.html](newsletter.html) | 13229 |
@@ -3872,7 +3875,7 @@ All non-hidden, non-scratch repository files are listed. Inventory inclusion doe
 | [scripts/test-public-email.cjs](scripts/test-public-email.cjs) | 16847 |
 | [scripts/test-seo-browser.cjs](scripts/test-seo-browser.cjs) | 7224 |
 | [scripts/test-social-covers.cjs](scripts/test-social-covers.cjs) | 2492 |
-| [scripts/test-webinar-recordings.cjs](scripts/test-webinar-recordings.cjs) | 2257 |
+| [scripts/test-webinar-recordings.cjs](scripts/test-webinar-recordings.cjs) | 2320 |
 | [scripts/test-webinar.cjs](scripts/test-webinar.cjs) | 13261 |
 | [scripts/test-workshop.cjs](scripts/test-workshop.cjs) | 10118 |
 | [scripts/update-project-guide.cjs](scripts/update-project-guide.cjs) | 8659 |
