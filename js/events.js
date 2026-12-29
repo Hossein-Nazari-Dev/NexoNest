@@ -84,4 +84,5 @@
     }catch(error){status.dataset.state='error';status.textContent='نتیجهٔ درخواست مشخص نیست؛ ممکن است ثبت شده باشد. قبل از تلاش دوباره ایمیل و Spam را بررسی کن. اطلاعات فرم حفظ شده است.';}
     finally{clearTimeout(timer);button.disabled=false;}
   });
+  button.disabled=false;
 })();

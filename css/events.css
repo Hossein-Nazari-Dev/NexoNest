@@ -205,3 +205,29 @@ main > .event-art { background-image: url("../assets/webinars/computational-thin
 .agenda { display: grid; gap: 24px; }
 .agenda h3 { font-size: 19px; line-height: 1.6; }
 .agenda p + p { margin-block-start: 10px; }
+
+.climatic-event {
+  --ink: #351e1c;
+  --green: #8d2e2c;
+  --muted: #614743;
+}
+.featured-registration {
+  grid-template-areas: "intro registration" "poster registration" "agenda registration";
+  align-content: start;
+  row-gap: 24px;
+}
+.featured-registration .intro { grid-area: intro; }
+.featured-registration .registration { grid-area: registration; }
+.featured-registration .registration-note { background: #f3e5dc; }
+.featured-registration .event-agenda { grid-area: agenda; }
+.featured-registration .agenda { padding-inline-start: 1.4rem; }
+.event-poster {
+  grid-area: poster;
+  width: min(100%, 520px);
+  margin: 0;
+  justify-self: center;
+}
+.event-poster img { display: block; width: 100%; height: auto; border-radius: 5px; }
+@media (max-width: 850px) {
+  .featured-registration { grid-template-areas: "intro" "registration" "poster" "agenda"; }
+}

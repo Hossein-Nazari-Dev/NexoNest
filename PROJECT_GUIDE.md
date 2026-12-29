@@ -9,7 +9,7 @@ tags:
   - developer-handoff
   - documentation
 created: 2026-10-09
-reviewed: 2026-12-27
+reviewed: 2026-12-29
 status: maintained
 ---
 
@@ -162,6 +162,32 @@ registration HTML were removed at the owner's request; the old URL is intentiona
 no longer served by this repository. Workshop integration code, assets, and prior
 registration data remain unchanged. The obsolete workshop browser-form test is
 retired; backend mock tests remain. These changes are local, not a deployment.
+
+## Webinar 04 featured registration - 2026-12-29
+
+The [Events page](events/index.html) uses the existing public `/events/` route
+for the final webinar, Computational Climatic Form-Finding. The
+[poster](assets/webinars/climatic-form-finding/poster.jpg) specifies Friday,
+11 Dey 1405 (January 1, 2027), at 19:00 Tehran time, presenter Hossein Nazari,
+and session secretary Sepehr Doroudi. The page shows the original poster and
+introduces the generative, evaluation and optimization models. It uses the
+existing registration fields and starts with its submit button disabled until
+[events.js](js/events.js) attaches the validation and submission handlers.
+
+[Webinars.gs](integrations/google-apps-script/Webinars.gs) sets
+`climatic-form-finding` as the featured event and seeds its catalogue row only
+if absent. The public endpoint accepts new registrations for the featured
+event only when its catalogue status is `upcoming`. The existing confirmation
+email uses the matching poster, and its link confirms the registration against
+the event stored on that registration. The separate optional newsletter choice
+keeps its existing consent flow. Close registration by changing the feature
+page and the catalogue status when admission ends.
+
+On December 29, Apps Script version 36 replaced version 35 at the existing
+deployment URL and with the same execution identity and access settings.
+The live information endpoint returned the Webinar 04 ID and `upcoming`
+status. Local mock checks exercised registration, confirmation and historical
+event compatibility. No real registration or email was used for verification.
 
 ## Webinar 03 registration closure - 2026-12-25
 
@@ -3067,7 +3093,7 @@ Automatic realtime prose maintenance is not guaranteed by a Markdown file.
 
 SHA-256 of 345 application/configuration/integration/tool/asset files:
 
-`ab7b766997a03f2b0f5a9c34a532372d7ac42c016bcb207818ab2e5933b523e3`
+`b1d8439078947669bb6c9e15c4266c7e4882d2e9d54f979d32766fbcb9307a67`
 
 Includes current working-tree bytes, including local backend changes and media.
 Excludes this guide, root README/AGENTS, hidden internals and scratch directories.
@@ -3541,7 +3567,6 @@ All non-hidden, non-scratch repository files are listed. Inventory inclusion doe
 | File | Bytes |
 | --- | --- |
 | [CNAME](CNAME) | 12 |
-| [Local-Contact-Exports/NexoNest-Iran-Mobile-Contacts.xlsx](Local-Contact-Exports/NexoNest-Iran-Mobile-Contacts.xlsx) | 5913 |
 | [README.txt](README.txt) | 29 |
 | [archicast/season-01.html](archicast/season-01.html) | 12043 |
 | [assets/audio/archicast/season-01/episode-01.mp3](assets/audio/archicast/season-01/episode-01.mp3) | 30682636 |
@@ -3560,22 +3585,22 @@ All non-hidden, non-scratch repository files are listed. Inventory inclusion doe
 | [assets/documents/bootcamp/GP09.pdf](assets/documents/bootcamp/GP09.pdf) | 74197147 |
 | [assets/documents/bootcamp/GP10.pdf](assets/documents/bootcamp/GP10.pdf) | 8613005 |
 | [assets/documents/bootcamp/GP11.pdf](assets/documents/bootcamp/GP11.pdf) | 3331541 |
-| [assets/documents/printerra/printerra-project-book.pdf](assets/documents/printerra/printerra-project-book.pdf) | 21903363 |
-| [assets/fonts/OFL-Vazir.txt](assets/fonts/OFL-Vazir.txt) | 4480 |
+| [assets/documents/printerra/printerra-project-book.pdf](assets/documents/printerra/printerra-project-book.pdf) | 21905428 |
+| [assets/fonts/OFL-Vazir.txt](assets/fonts/OFL-Vazir.txt) | 4387 |
 | [assets/fonts/OFL-Vazirmatn.txt](assets/fonts/OFL-Vazirmatn.txt) | 4391 |
 | [assets/fonts/Vazir-Bold.woff2](assets/fonts/Vazir-Bold.woff2) | 44272 |
 | [assets/fonts/Vazir-Regular.woff2](assets/fonts/Vazir-Regular.woff2) | 43440 |
 | [assets/fonts/Vazirmatn-Bold.ttf](assets/fonts/Vazirmatn-Bold.ttf) | 123036 |
 | [assets/fonts/Vazirmatn-Regular.ttf](assets/fonts/Vazirmatn-Regular.ttf) | 122752 |
 | [assets/icons/GeoFactory.png](assets/icons/GeoFactory.png) | 129035 |
-| [assets/icons/abm-bootcamp.svg](assets/icons/abm-bootcamp.svg) | 499 |
+| [assets/icons/abm-bootcamp.svg](assets/icons/abm-bootcamp.svg) | 498 |
 | [assets/icons/alignment.png](assets/icons/alignment.png) | 83483 |
 | [assets/icons/archicast.svg](assets/icons/archicast.svg) | 330 |
 | [assets/icons/climanest.svg](assets/icons/climanest.svg) | 334 |
 | [assets/icons/climora.svg](assets/icons/climora.svg) | 334 |
-| [assets/icons/codejunkyard-session-00.svg](assets/icons/codejunkyard-session-00.svg) | 377 |
-| [assets/icons/codejunkyard.svg](assets/icons/codejunkyard.svg) | 360 |
-| [assets/icons/computational-thinking-workshop-1.svg](assets/icons/computational-thinking-workshop-1.svg) | 647 |
+| [assets/icons/codejunkyard-session-00.svg](assets/icons/codejunkyard-session-00.svg) | 376 |
+| [assets/icons/codejunkyard.svg](assets/icons/codejunkyard.svg) | 359 |
+| [assets/icons/computational-thinking-workshop-1.svg](assets/icons/computational-thinking-workshop-1.svg) | 646 |
 | [assets/icons/curvadapt-plugin-hq.png](assets/icons/curvadapt-plugin-hq.png) | 4084 |
 | [assets/icons/curvadapt-plugin.png](assets/icons/curvadapt-plugin.png) | 930 |
 | [assets/icons/curvadapt.png](assets/icons/curvadapt.png) | 125490 |
@@ -3589,7 +3614,7 @@ All non-hidden, non-scratch repository files are listed. Inventory inclusion doe
 | [assets/icons/printerra.png](assets/icons/printerra.png) | 101062 |
 | [assets/icons/reframing-genericity.svg](assets/icons/reframing-genericity.svg) | 449 |
 | [assets/icons/rhino-what.svg](assets/icons/rhino-what.svg) | 342 |
-| [assets/icons/sustainable-design-workshop.svg](assets/icons/sustainable-design-workshop.svg) | 340 |
+| [assets/icons/sustainable-design-workshop.svg](assets/icons/sustainable-design-workshop.svg) | 339 |
 | [assets/icons/tectotrack.png](assets/icons/tectotrack.png) | 53409 |
 | [assets/images/certificates/AI.jpg](assets/images/certificates/AI.jpg) | 709052 |
 | [assets/images/certificates/AdGrasshopper.jpg](assets/images/certificates/AdGrasshopper.jpg) | 700091 |
@@ -3661,7 +3686,7 @@ All non-hidden, non-scratch repository files are listed. Inventory inclusion doe
 | [assets/images/projects/curvadapt/fig-chord-vs-segments.jpg](assets/images/projects/curvadapt/fig-chord-vs-segments.jpg) | 1315652 |
 | [assets/images/projects/curvadapt/fig-methodology.jpg](assets/images/projects/curvadapt/fig-methodology.jpg) | 1837080 |
 | [assets/images/projects/curvadapt/fig-validation.jpg](assets/images/projects/curvadapt/fig-validation.jpg) | 2344412 |
-| [assets/images/projects/curvadapt/plugin-flow.svg](assets/images/projects/curvadapt/plugin-flow.svg) | 2184 |
+| [assets/images/projects/curvadapt/plugin-flow.svg](assets/images/projects/curvadapt/plugin-flow.svg) | 2172 |
 | [assets/images/projects/nexobreak/daily-report.png](assets/images/projects/nexobreak/daily-report.png) | 119654 |
 | [assets/images/projects/nexobreak/dashboard.png](assets/images/projects/nexobreak/dashboard.png) | 645888 |
 | [assets/images/projects/nexobreak/duck-hunt.png](assets/images/projects/nexobreak/duck-hunt.png) | 613844 |
@@ -3696,8 +3721,8 @@ All non-hidden, non-scratch repository files are listed. Inventory inclusion doe
 | [assets/images/team/mahdighiai.jpg](assets/images/team/mahdighiai.jpg) | 5199 |
 | [assets/images/team/mohsenfaizi.jpg](assets/images/team/mohsenfaizi.jpg) | 39108 |
 | [assets/images/team/shadanmasoud.jpg](assets/images/team/shadanmasoud.jpg) | 3729 |
-| [assets/logo.svg](assets/logo.svg) | 900 |
-| [assets/portfolio-favicon.svg](assets/portfolio-favicon.svg) | 185 |
+| [assets/logo.svg](assets/logo.svg) | 877 |
+| [assets/portfolio-favicon.svg](assets/portfolio-favicon.svg) | 181 |
 | [assets/profile-formal-v2.png](assets/profile-formal-v2.png) | 2010634 |
 | [assets/profile-formal-v2.webp](assets/profile-formal-v2.webp) | 19664 |
 | [assets/profile-formal.png](assets/profile-formal.png) | 1942853 |
@@ -3730,19 +3755,20 @@ All non-hidden, non-scratch repository files are listed. Inventory inclusion doe
 | [assets/webinars/architect-sustainable-design/grasshopper-table-example.webp](assets/webinars/architect-sustainable-design/grasshopper-table-example.webp) | 97912 |
 | [assets/webinars/architect-sustainable-design/webinar-02-cover-lines.png](assets/webinars/architect-sustainable-design/webinar-02-cover-lines.png) | 264319 |
 | [assets/webinars/architect-sustainable-design/webinar-02-summary-fa.pdf](assets/webinars/architect-sustainable-design/webinar-02-summary-fa.pdf) | 1818812 |
+| [assets/webinars/climatic-form-finding/poster.jpg](assets/webinars/climatic-form-finding/poster.jpg) | 731932 |
 | [assets/webinars/computational-thinking/Process.gh](assets/webinars/computational-thinking/Process.gh) | 27364 |
 | [assets/webinars/computational-thinking/Tower.gh](assets/webinars/computational-thinking/Tower.gh) | 12628 |
 | [assets/webinars/computational-thinking/algorithm-puzzle.svg](assets/webinars/computational-thinking/algorithm-puzzle.svg) | 1790 |
 | [assets/webinars/computational-thinking/climatic-form-finding-cover.svg](assets/webinars/computational-thinking/climatic-form-finding-cover.svg) | 3145391 |
 | [assets/webinars/computational-thinking/furniture-implementation-illustrated.svg](assets/webinars/computational-thinking/furniture-implementation-illustrated.svg) | 3393350 |
-| [assets/webinars/computational-thinking/nested-systems.svg](assets/webinars/computational-thinking/nested-systems.svg) | 3075284 |
+| [assets/webinars/computational-thinking/nested-systems.svg](assets/webinars/computational-thinking/nested-systems.svg) | 3075263 |
 | [assets/webinars/computational-thinking/poster.png](assets/webinars/computational-thinking/poster.png) | 1730163 |
-| [assets/webinars/computational-thinking/thinking-recombination.svg](assets/webinars/computational-thinking/thinking-recombination.svg) | 2914 |
+| [assets/webinars/computational-thinking/thinking-recombination.svg](assets/webinars/computational-thinking/thinking-recombination.svg) | 2913 |
 | [assets/webinars/computational-thinking/tower-family-axonometric.svg](assets/webinars/computational-thinking/tower-family-axonometric.svg) | 22246 |
 | [assets/webinars/computational-thinking/webinar-03-cover-lines.svg](assets/webinars/computational-thinking/webinar-03-cover-lines.svg) | 333061 |
 | [assets/webinars/computational-thinking/webinar-03-summary-fa.pdf](assets/webinars/computational-thinking/webinar-03-summary-fa.pdf) | 4323110 |
 | [assets/webinars/sustainable-development/confirmation-poster.jpg](assets/webinars/sustainable-development/confirmation-poster.jpg) | 226720 |
-| [assets/webinars/sustainable-development/cover.svg](assets/webinars/sustainable-development/cover.svg) | 338465 |
+| [assets/webinars/sustainable-development/cover.svg](assets/webinars/sustainable-development/cover.svg) | 338464 |
 | [assets/webinars/sustainable-development/email-cover.png](assets/webinars/sustainable-development/email-cover.png) | 38300 |
 | [assets/webinars/sustainable-development/story.png](assets/webinars/sustainable-development/story.png) | 127897 |
 | [assets/webinars/sustainable-development/sustainability-mobius.svg](assets/webinars/sustainable-development/sustainability-mobius.svg) | 20684 |
@@ -3750,34 +3776,34 @@ All non-hidden, non-scratch repository files are listed. Inventory inclusion doe
 | [assets/webinars/sustainable-development/webinar-01-cover-transparent.svg](assets/webinars/sustainable-development/webinar-01-cover-transparent.svg) | 1247258 |
 | [assets/webinars/sustainable-development/webinar-01-summary-fa.pdf](assets/webinars/sustainable-development/webinar-01-summary-fa.pdf) | 1189882 |
 | [assets/webinars/sustainable-development/webinar-poster.jpg](assets/webinars/sustainable-development/webinar-poster.jpg) | 198238 |
-| [css/base.css](css/base.css) | 650 |
-| [css/component-wiki.css](css/component-wiki.css) | 5474 |
-| [css/components.css](css/components.css) | 12251 |
-| [css/curvadapt-wiki.css](css/curvadapt-wiki.css) | 108 |
-| [css/design-suite.css](css/design-suite.css) | 8673 |
-| [css/education-rhino.css](css/education-rhino.css) | 806 |
-| [css/events.css](css/events.css) | 10609 |
-| [css/home.css](css/home.css) | 5344 |
-| [css/layout.css](css/layout.css) | 4531 |
-| [css/newsletter.css](css/newsletter.css) | 12740 |
-| [css/nexonest.css](css/nexonest.css) | 28413 |
+| [css/base.css](css/base.css) | 615 |
+| [css/component-wiki.css](css/component-wiki.css) | 5407 |
+| [css/components.css](css/components.css) | 11712 |
+| [css/curvadapt-wiki.css](css/curvadapt-wiki.css) | 106 |
+| [css/design-suite.css](css/design-suite.css) | 8185 |
+| [css/education-rhino.css](css/education-rhino.css) | 803 |
+| [css/events.css](css/events.css) | 11380 |
+| [css/home.css](css/home.css) | 5094 |
+| [css/layout.css](css/layout.css) | 4326 |
+| [css/newsletter.css](css/newsletter.css) | 12433 |
+| [css/nexonest.css](css/nexonest.css) | 27290 |
 | [css/nexorhino-learning.css](css/nexorhino-learning.css) | 5204 |
 | [css/nexorhino.css](css/nexorhino.css) | 554 |
 | [css/podcast.css](css/podcast.css) | 5558 |
-| [css/portfolio-v2.css](css/portfolio-v2.css) | 38038 |
-| [css/portfolio.css](css/portfolio.css) | 50287 |
-| [css/product-status.css](css/product-status.css) | 923 |
-| [css/project.css](css/project.css) | 52961 |
-| [css/tokens.css](css/tokens.css) | 2693 |
-| [css/ux.css](css/ux.css) | 1930 |
+| [css/portfolio-v2.css](css/portfolio-v2.css) | 36092 |
+| [css/portfolio.css](css/portfolio.css) | 48210 |
+| [css/product-status.css](css/product-status.css) | 893 |
+| [css/project.css](css/project.css) | 51165 |
+| [css/tokens.css](css/tokens.css) | 2600 |
+| [css/ux.css](css/ux.css) | 1833 |
 | [css/webinar-archive.css](css/webinar-archive.css) | 9503 |
-| [css/workshop.css](css/workshop.css) | 11555 |
-| [curvadapt-wiki.html](curvadapt-wiki.html) | 33328 |
+| [css/workshop.css](css/workshop.css) | 11547 |
+| [curvadapt-wiki.html](curvadapt-wiki.html) | 33131 |
 | [data/projects-brief.json](data/projects-brief.json) | 16973 |
-| [data/projects-jsons/curvadapt.json](data/projects-jsons/curvadapt.json) | 5705 |
-| [data/projects-jsons/tectotrack.json](data/projects-jsons/tectotrack.json) | 3026 |
+| [data/projects-jsons/curvadapt.json](data/projects-jsons/curvadapt.json) | 5583 |
+| [data/projects-jsons/tectotrack.json](data/projects-jsons/tectotrack.json) | 2964 |
 | [education/rhino/polysurface-to-extrusion.html](education/rhino/polysurface-to-extrusion.html) | 403 |
-| [education/rhino/polysurface-to-extrusion/brep_to_extrusion.py](education/rhino/polysurface-to-extrusion/brep_to_extrusion.py) | 3107 |
+| [education/rhino/polysurface-to-extrusion/brep_to_extrusion.py](education/rhino/polysurface-to-extrusion/brep_to_extrusion.py) | 3106 |
 | [education/rhino/polysurface-to-extrusion/index.html](education/rhino/polysurface-to-extrusion/index.html) | 6116 |
 | [education/rhino/polysurface-to-extrusion/polysurface-to-extrusion-fa.pdf](education/rhino/polysurface-to-extrusion/polysurface-to-extrusion-fa.pdf) | 86501 |
 | [education/rhino/polysurface-to-extrusion/tutorial.mp4](education/rhino/polysurface-to-extrusion/tutorial.mp4) | 14356595 |
@@ -3788,101 +3814,101 @@ All non-hidden, non-scratch repository files are listed. Inventory inclusion doe
 | [education/rhino/what/what.3dm](education/rhino/what/what.3dm) | 119416 |
 | [events/architect-sustainable-design/index.html](events/architect-sustainable-design/index.html) | 17557 |
 | [events/computational-thinking/index.html](events/computational-thinking/index.html) | 24106 |
-| [events/index.html](events/index.html) | 6387 |
+| [events/index.html](events/index.html) | 10212 |
 | [events/sustainable-development/index.html](events/sustainable-development/index.html) | 24125 |
 | [files/CV.pdf](files/CV.pdf) | 319151 |
 | [files/Portfolio_Academic.pdf](files/Portfolio_Academic.pdf) | 131441 |
 | [index.html](index.html) | 3660 |
-| [integrations/google-apps-script/ADMIN.md](integrations/google-apps-script/ADMIN.md) | 8751 |
-| [integrations/google-apps-script/AdminConsole.gs](integrations/google-apps-script/AdminConsole.gs) | 27507 |
+| [integrations/google-apps-script/ADMIN.md](integrations/google-apps-script/ADMIN.md) | 8607 |
+| [integrations/google-apps-script/AdminConsole.gs](integrations/google-apps-script/AdminConsole.gs) | 27029 |
 | [integrations/google-apps-script/AdminConsoleView.html](integrations/google-apps-script/AdminConsoleView.html) | 81800 |
-| [integrations/google-apps-script/Code.gs](integrations/google-apps-script/Code.gs) | 23085 |
-| [integrations/google-apps-script/GameClubEmail.gs](integrations/google-apps-script/GameClubEmail.gs) | 29481 |
-| [integrations/google-apps-script/LICENSE_GATEWAY.md](integrations/google-apps-script/LICENSE_GATEWAY.md) | 8619 |
-| [integrations/google-apps-script/LICENSING.md](integrations/google-apps-script/LICENSING.md) | 27712 |
+| [integrations/google-apps-script/Code.gs](integrations/google-apps-script/Code.gs) | 22738 |
+| [integrations/google-apps-script/GameClubEmail.gs](integrations/google-apps-script/GameClubEmail.gs) | 29414 |
+| [integrations/google-apps-script/LICENSE_GATEWAY.md](integrations/google-apps-script/LICENSE_GATEWAY.md) | 8544 |
+| [integrations/google-apps-script/LICENSING.md](integrations/google-apps-script/LICENSING.md) | 27536 |
 | [integrations/google-apps-script/Licensing.gs](integrations/google-apps-script/Licensing.gs) | 67231 |
-| [integrations/google-apps-script/LicensingAdmin.gs](integrations/google-apps-script/LicensingAdmin.gs) | 11397 |
+| [integrations/google-apps-script/LicensingAdmin.gs](integrations/google-apps-script/LicensingAdmin.gs) | 11191 |
 | [integrations/google-apps-script/LicensingGateway.gs](integrations/google-apps-script/LicensingGateway.gs) | 2914 |
-| [integrations/google-apps-script/LicensingProducts.gs](integrations/google-apps-script/LicensingProducts.gs) | 5373 |
-| [integrations/google-apps-script/LicensingProfile.gs](integrations/google-apps-script/LicensingProfile.gs) | 2384 |
-| [integrations/google-apps-script/LicensingSheet.gs](integrations/google-apps-script/LicensingSheet.gs) | 9364 |
-| [integrations/google-apps-script/MODULES.md](integrations/google-apps-script/MODULES.md) | 10587 |
+| [integrations/google-apps-script/LicensingProducts.gs](integrations/google-apps-script/LicensingProducts.gs) | 5227 |
+| [integrations/google-apps-script/LicensingProfile.gs](integrations/google-apps-script/LicensingProfile.gs) | 2347 |
+| [integrations/google-apps-script/LicensingSheet.gs](integrations/google-apps-script/LicensingSheet.gs) | 9196 |
+| [integrations/google-apps-script/MODULES.md](integrations/google-apps-script/MODULES.md) | 10467 |
 | [integrations/google-apps-script/NewsletterDelivery.gs](integrations/google-apps-script/NewsletterDelivery.gs) | 21464 |
 | [integrations/google-apps-script/PublicEmail.gs](integrations/google-apps-script/PublicEmail.gs) | 5482 |
-| [integrations/google-apps-script/README.md](integrations/google-apps-script/README.md) | 14769 |
-| [integrations/google-apps-script/Webinars.gs](integrations/google-apps-script/Webinars.gs) | 16625 |
+| [integrations/google-apps-script/README.md](integrations/google-apps-script/README.md) | 14645 |
+| [integrations/google-apps-script/Webinars.gs](integrations/google-apps-script/Webinars.gs) | 16565 |
 | [integrations/google-apps-script/Workshop-README.md](integrations/google-apps-script/Workshop-README.md) | 8890 |
-| [integrations/google-apps-script/Workshop.gs](integrations/google-apps-script/Workshop.gs) | 15955 |
+| [integrations/google-apps-script/Workshop.gs](integrations/google-apps-script/Workshop.gs) | 15788 |
 | [integrations/google-apps-script/WorkshopCatalog.gs](integrations/google-apps-script/WorkshopCatalog.gs) | 5036 |
-| [js/data.js](js/data.js) | 3899 |
-| [js/events.js](js/events.js) | 7330 |
-| [js/filter.js](js/filter.js) | 4088 |
-| [js/journey.js](js/journey.js) | 30140 |
-| [js/modal.js](js/modal.js) | 5945 |
-| [js/nav.js](js/nav.js) | 4667 |
-| [js/newsletter.js](js/newsletter.js) | 6975 |
+| [js/data.js](js/data.js) | 3818 |
+| [js/events.js](js/events.js) | 7317 |
+| [js/filter.js](js/filter.js) | 3996 |
+| [js/journey.js](js/journey.js) | 29717 |
+| [js/modal.js](js/modal.js) | 5805 |
+| [js/nav.js](js/nav.js) | 4533 |
+| [js/newsletter.js](js/newsletter.js) | 6890 |
 | [js/nexorhino-learning.js](js/nexorhino-learning.js) | 2494 |
 | [js/podcast.js](js/podcast.js) | 605 |
-| [js/portfolio.js](js/portfolio.js) | 25404 |
+| [js/portfolio.js](js/portfolio.js) | 24816 |
 | [js/product-status.js](js/product-status.js) | 7653 |
-| [js/project-navigation.js](js/project-navigation.js) | 5870 |
-| [js/project-page.js](js/project-page.js) | 163351 |
-| [js/project-renderer.js](js/project-renderer.js) | 17760 |
+| [js/project-navigation.js](js/project-navigation.js) | 5700 |
+| [js/project-page.js](js/project-page.js) | 160625 |
+| [js/project-renderer.js](js/project-renderer.js) | 17251 |
 | [js/render.js](js/render.js) | 7158 |
-| [js/state.js](js/state.js) | 3441 |
-| [js/ux.js](js/ux.js) | 4538 |
+| [js/state.js](js/state.js) | 3351 |
+| [js/ux.js](js/ux.js) | 4394 |
 | [js/webinar-recordings.js](js/webinar-recordings.js) | 1256 |
-| [js/workshop.js](js/workshop.js) | 7329 |
+| [js/workshop.js](js/workshop.js) | 7222 |
 | [licenses/nexorhino.html](licenses/nexorhino.html) | 5558 |
-| [newsletter.html](newsletter.html) | 13229 |
+| [newsletter.html](newsletter.html) | 13050 |
 | [nexonest.html](nexonest.html) | 10171 |
 | [nexorhino/geometry.html](nexorhino/geometry.html) | 3384749 |
-| [nexosolve-wiki.html](nexosolve-wiki.html) | 16773 |
-| [portfolio.html](portfolio.html) | 39240 |
-| [project-template.html](project-template.html) | 7556 |
-| [projects-pages/abmBootcamp.html](projects-pages/abmBootcamp.html) | 24794 |
-| [projects-pages/buildingAlignment.html](projects-pages/buildingAlignment.html) | 12249 |
-| [projects-pages/climanest.html](projects-pages/climanest.html) | 29016 |
-| [projects-pages/codeJunkyard.html](projects-pages/codeJunkyard.html) | 9596 |
-| [projects-pages/codeJunkyardSession00.html](projects-pages/codeJunkyardSession00.html) | 9286 |
-| [projects-pages/curvAdapt.html](projects-pages/curvAdapt.html) | 22941 |
-| [projects-pages/geoFactory.html](projects-pages/geoFactory.html) | 9199 |
-| [projects-pages/nexoBreak.html](projects-pages/nexoBreak.html) | 19400 |
-| [projects-pages/nexoPider.html](projects-pages/nexoPider.html) | 14714 |
-| [projects-pages/nexoRhino.html](projects-pages/nexoRhino.html) | 19020 |
-| [projects-pages/nexoSolve.html](projects-pages/nexoSolve.html) | 31686 |
-| [projects-pages/nexonestDesignSuite.html](projects-pages/nexonestDesignSuite.html) | 11529 |
-| [projects-pages/octoCity.html](projects-pages/octoCity.html) | 9241 |
-| [projects-pages/octoLand.html](projects-pages/octoLand.html) | 9646 |
-| [projects-pages/octoMass.html](projects-pages/octoMass.html) | 14293 |
-| [projects-pages/prinTerra.html](projects-pages/prinTerra.html) | 17233 |
-| [projects-pages/reframingGenericity.html](projects-pages/reframingGenericity.html) | 10588 |
-| [projects-pages/sustainableDevelopment.html](projects-pages/sustainableDevelopment.html) | 10288 |
-| [projects-pages/techtoTrack.html](projects-pages/techtoTrack.html) | 12558 |
+| [nexosolve-wiki.html](nexosolve-wiki.html) | 16727 |
+| [portfolio.html](portfolio.html) | 38498 |
+| [project-template.html](project-template.html) | 7383 |
+| [projects-pages/abmBootcamp.html](projects-pages/abmBootcamp.html) | 24736 |
+| [projects-pages/buildingAlignment.html](projects-pages/buildingAlignment.html) | 12191 |
+| [projects-pages/climanest.html](projects-pages/climanest.html) | 28957 |
+| [projects-pages/codeJunkyard.html](projects-pages/codeJunkyard.html) | 9538 |
+| [projects-pages/codeJunkyardSession00.html](projects-pages/codeJunkyardSession00.html) | 9227 |
+| [projects-pages/curvAdapt.html](projects-pages/curvAdapt.html) | 22881 |
+| [projects-pages/geoFactory.html](projects-pages/geoFactory.html) | 9141 |
+| [projects-pages/nexoBreak.html](projects-pages/nexoBreak.html) | 19340 |
+| [projects-pages/nexoPider.html](projects-pages/nexoPider.html) | 14645 |
+| [projects-pages/nexoRhino.html](projects-pages/nexoRhino.html) | 18956 |
+| [projects-pages/nexoSolve.html](projects-pages/nexoSolve.html) | 31625 |
+| [projects-pages/nexonestDesignSuite.html](projects-pages/nexonestDesignSuite.html) | 11471 |
+| [projects-pages/octoCity.html](projects-pages/octoCity.html) | 9183 |
+| [projects-pages/octoLand.html](projects-pages/octoLand.html) | 9588 |
+| [projects-pages/octoMass.html](projects-pages/octoMass.html) | 14235 |
+| [projects-pages/prinTerra.html](projects-pages/prinTerra.html) | 17175 |
+| [projects-pages/reframingGenericity.html](projects-pages/reframingGenericity.html) | 10530 |
+| [projects-pages/sustainableDevelopment.html](projects-pages/sustainableDevelopment.html) | 10230 |
+| [projects-pages/techtoTrack.html](projects-pages/techtoTrack.html) | 12500 |
 | [robots.txt](robots.txt) | 66 |
 | [scripts/test-catalog-recovery.cjs](scripts/test-catalog-recovery.cjs) | 9636 |
 | [scripts/test-catalogue-icons.cjs](scripts/test-catalogue-icons.cjs) | 1876 |
-| [scripts/test-curvadapt-browser.cjs](scripts/test-curvadapt-browser.cjs) | 6002 |
+| [scripts/test-curvadapt-browser.cjs](scripts/test-curvadapt-browser.cjs) | 5919 |
 | [scripts/test-newsletter-browser.cjs](scripts/test-newsletter-browser.cjs) | 6705 |
-| [scripts/test-nexosolve-browser.cjs](scripts/test-nexosolve-browser.cjs) | 7173 |
-| [scripts/test-podcast-browser.cjs](scripts/test-podcast-browser.cjs) | 4846 |
-| [scripts/test-popup-browser.cjs](scripts/test-popup-browser.cjs) | 2865 |
+| [scripts/test-nexosolve-browser.cjs](scripts/test-nexosolve-browser.cjs) | 7078 |
+| [scripts/test-podcast-browser.cjs](scripts/test-podcast-browser.cjs) | 4845 |
+| [scripts/test-popup-browser.cjs](scripts/test-popup-browser.cjs) | 2863 |
 | [scripts/test-portfolio-browser.cjs](scripts/test-portfolio-browser.cjs) | 4412 |
-| [scripts/test-product-status.cjs](scripts/test-product-status.cjs) | 7782 |
+| [scripts/test-product-status.cjs](scripts/test-product-status.cjs) | 7666 |
 | [scripts/test-project-grid-browser.cjs](scripts/test-project-grid-browser.cjs) | 10142 |
 | [scripts/test-project-video-browser.cjs](scripts/test-project-video-browser.cjs) | 4513 |
 | [scripts/test-project-video.cjs](scripts/test-project-video.cjs) | 3409 |
-| [scripts/test-public-email.cjs](scripts/test-public-email.cjs) | 16847 |
+| [scripts/test-public-email.cjs](scripts/test-public-email.cjs) | 16566 |
 | [scripts/test-seo-browser.cjs](scripts/test-seo-browser.cjs) | 7224 |
 | [scripts/test-social-covers.cjs](scripts/test-social-covers.cjs) | 2492 |
 | [scripts/test-webinar-recordings.cjs](scripts/test-webinar-recordings.cjs) | 2320 |
-| [scripts/test-webinar.cjs](scripts/test-webinar.cjs) | 13261 |
-| [scripts/test-workshop.cjs](scripts/test-workshop.cjs) | 10118 |
+| [scripts/test-webinar.cjs](scripts/test-webinar.cjs) | 13197 |
+| [scripts/test-workshop.cjs](scripts/test-workshop.cjs) | 10061 |
 | [scripts/update-project-guide.cjs](scripts/update-project-guide.cjs) | 8659 |
 | [scripts/update-seo.cjs](scripts/update-seo.cjs) | 11943 |
 | [scripts/update-webinar-03-preview.cjs](scripts/update-webinar-03-preview.cjs) | 819 |
 | [sitemap.xml](sitemap.xml) | 2599 |
-| [work/nexonest-admin-wireframe.html](work/nexonest-admin-wireframe.html) | 4990 |
+| [work/nexonest-admin-wireframe.html](work/nexonest-admin-wireframe.html) | 4989 |
 | [work/webinar-03-email-preview.html](work/webinar-03-email-preview.html) | 8408 |
 | [work/webinar-03-recap-email-preview.html](work/webinar-03-recap-email-preview.html) | 8512 |
 
