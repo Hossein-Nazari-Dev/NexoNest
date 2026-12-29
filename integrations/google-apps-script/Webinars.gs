@@ -1,5 +1,5 @@
 // Event-only double opt-in. Never adds newsletter consent, products or licenses.
-const WEBINAR_EVENT_ID = 'computational-thinking';
+const WEBINAR_EVENT_ID = 'climatic-form-finding';
 const WEBINAR_CONSENT_VERSION = 'webinar-prereg-v1';
 const WEBINAR_HEADERS = ['RegistrationId','EventId','Email','FullName','ConsentVersion','Status','Token','SubmittedAt','ConfirmedAt','MailState','Occupation','SustainabilityFamiliarity','NewsletterOptIn','NewsletterRequestedAt','Phone','EducationLevel'];
 
@@ -10,7 +10,7 @@ function webinarEvent_(id) {
   if (!table) { table=book.insertSheet('WebinarEvents'); table.appendRow(headers); table.setFrozenRows(1); }
   if (table.getRange(1,1,1,headers.length).getValues()[0].join('|') !== headers.join('|')) throw new Error('Unexpected event schema.');
   if (id === WEBINAR_EVENT_ID && !findRow_(table,1,id)) {
-    table.appendRow([id,'تفکر محاسباتی در معماری و شهرسازی','Computational Thinking in Architecture and Urban Planning','وبینار سوم نکسونست','حسین نظری','upcoming','https://nexonest.com/events/?event='+id,WEBINAR_CONSENT_VERSION,new Date()]);
+    table.appendRow([id,'فرم‌یابی اقلیمی محاسباتی','Computational Climatic Form-Finding','وبینار چهارم و پایانی نکسونست','حسین نظری','upcoming','https://nexonest.com/events/?event='+id,WEBINAR_CONSENT_VERSION,new Date()]);
   }
   const row=findRow_(table,1,id);
   if (!row) return null;
@@ -123,7 +123,12 @@ function webinarMessage_(name,email,token,event) {
   const safe=value=>escape_(String(value));
   const titleFa=event.titleFa.replace('توسعهٔ پایدار','توسعه پایدار');
   const title=titleFa+' '+event.subtitleFa;
-  const artwork=event.id === 'computational-thinking' ? 'https://nexonest.com/assets/webinars/computational-thinking/poster.png' : 'https://nexonest.com/assets/webinars/architect-sustainable-design/design-process.jpg';
+  const posters = {
+    'climatic-form-finding': 'climatic-form-finding/poster.jpg',
+    'computational-thinking': 'computational-thinking/poster.png',
+    'architect-sustainable-design': 'architect-sustainable-design/design-process.jpg'
+  };
+  const artwork='https://nexonest.com/assets/webinars/' + (posters[event.id] || posters['architect-sustainable-design']);
   const font='Vazirmatn,Tahoma,Arial,sans-serif';
   const html='<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'+
     '<style>@font-face{font-family:Vazirmatn;font-style:normal;font-weight:400;src:url(https://nexonest.com/assets/fonts/Vazirmatn-Regular.ttf) format("truetype")}@font-face{font-family:Vazirmatn;font-style:normal;font-weight:700;src:url(https://nexonest.com/assets/fonts/Vazirmatn-Bold.ttf) format("truetype")}@media screen and (max-width:480px){.email-content{padding:28px 24px 32px!important}.email-title{font-size:27px!important;line-height:44px!important}}</style>'+

@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Galago is a Grasshopper plug-in for architectural visibility analysis in Rhino 8. Explore sightlines, 2D and 3D isovists, visibility graphs and sample definitions.">
+  <link rel="canonical" href="https://nexonest.com/projects-pages/galago.html">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://nexonest.com/assets/images/projects/galago/visibility-plan.png">
+  <meta property="og:image:alt" content="Plan diagram of sampled sight rays and a visible area">
+  <title>Galago | NexoNest</title>
+  <link rel="icon" href="../assets/icons/galago.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/project.css">
+  <link rel="stylesheet" href="../css/ux.css">
+  <style>@view-transition { navigation: auto; }</style>
+<script type="application/ld+json" id="projectStructuredData">{"@context":"https://schema.org","@type":"CreativeWork","name":"Galago","description":"Study what can be seen from a point or along a route, and how viewpoints connect across a building or public space. Galago brings sightlines, sampled isovists and visibility graphs into Grasshopper.","url":"https://nexonest.com/projects-pages/galago.html","author":{"@type":"Person","name":"Hossein Nazari"},"isPartOf":{"@type":"WebSite","name":"NexoNest","url":"https://nexonest.com/"}}</script>
+<meta property="og:title" content="Galago | NexoNest">
+<meta property="og:description" content="Galago is a Grasshopper plug-in for architectural visibility analysis in Rhino 8. Explore sightlines, 2D and 3D isovists, visibility graphs and sample definitions.">
+<meta property="og:url" content="https://nexonest.com/projects-pages/galago.html">
+<meta property="og:site_name" content="NexoNest">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Galago | NexoNest">
+<meta name="twitter:description" content="Galago is a Grasshopper plug-in for architectural visibility analysis in Rhino 8. Explore sightlines, 2D and 3D isovists, visibility graphs and sample definitions.">
+<meta name="twitter:image" content="https://nexonest.com/assets/images/projects/galago/visibility-plan.png">
+<meta name="twitter:image:alt" content="Plan diagram of sampled sight rays and a visible area">
+</head>
+<body class="project-theme nexonest-theme" data-project="galago">
+  <div class="project-layout">
+    <aside class="project-sidebar">
+      <div class="sidebar-header" id="projectSidebarHeader"></div>
+      <button class="sidebar-toggle" type="button" aria-expanded="false" aria-controls="projectSidebarNav">
+        <span class="sidebar-toggle-lines" aria-hidden="true"></span><span class="sidebar-toggle-label">Menu</span>
+      </button>
+      <nav class="sidebar-nav" id="projectSidebarNav" aria-label="Project sections">
+        <div id="sidebarNav" class="sidebar-primary"></div>
+        <div class="sidebar-separator"></div>
+        <div class="sidebar-secondary">
+          <a href="../galago-wiki.html" class="nav-link">Component Wiki</a>
+          <a href="../nexonest.html" class="nav-link back-link">NexoNest</a>
+        </div>
+      </nav>
+    </aside>
+    <main class="project-main">
+      <div class="project-content" id="projectPageRoot"><!-- seo-content:start -->
+    <header class="project-editorial-hero">
+      <div class="project-hero-dots" aria-hidden="true"></div>
+      <p class="project-eyebrow">NexoNest Lab / Grasshopper</p>
+      <h1>Galago</h1>
+      <p class="project-lead">Study what can be seen from a point or along a route, and how viewpoints connect across a building or public space. Galago brings sightlines, sampled isovists and visibility graphs into Grasshopper.</p>
+      <dl class="project-meta">
+        <div><dt>Role</dt><dd>Design and development / NexoNest Lab</dd></div>
+        <div><dt>Period</dt><dd>2026 - present</dd></div>
+        <div><dt>Status</dt><dd>0.1.0-beta.1</dd></div>
+        <div><dt>Stack</dt><dd>Rhino 8 / Grasshopper / Windows / .NET 8</dd></div>
+      </dl>
+      <div class="project-tags" aria-label="Project topics"><span>Line of sight</span><span>2D and 3D isovists</span><span>Visibility graphs</span></div>
+
+      <div class="project-links"><a href="../galago-wiki.html" target="_blank" rel="noopener noreferrer">Component Wiki ↗</a><a href="#sample-files" target="_blank" rel="noopener noreferrer">Sample files ↗</a></div>
+    </header>
+
+    <section class="project-thesis" aria-label="Project question and response">
+      <div>
+        <span>Question</span>
+        <p>Which parts of a space are visible from the places people stand and move through?</p>
+      </div>
+      <div>
+        <span>Response</span>
+        <p>Place observers at points, on grids or surfaces, or along paths. Define what they can see, then compare visibility geometry and metrics using the same Grasshopper scene.</p>
+      </div>
+    </section>
+
+
+    <div class="project-proof" aria-label="Project evidence">
+
+        <div class="proof-item">
+          <strong>MIT</strong>
+          <span>Open-source license</span>
+        </div>
+        <div class="proof-item">
+          <strong>2 sample definitions</strong>
+          <span>Line of Sight and Visibility Graph</span>
+        </div>
+    </div>
+    <section class="content-section project-editorial-section" data-nav-title="Visibility from one observer" id="visibility-plan">
+    <div class="section-heading-row">
+      <span>01</span>
+      <h2 class="section-title">Visibility from one observer</h2>
+    </div>
+      <figure class="project-figure">
+        <img src="../assets/images/projects/galago/visibility-plan.png" alt="Plan diagram with sight rays radiating from a central observer and stopping at walls." width="1200" height="720" loading="lazy" decoding="async">
+        <figcaption>Schematic 2D isovist. Rays stop at the nearest obstruction, outlining the area visible from the observer.</figcaption>
+      </figure></section><section class="content-section project-editorial-section" data-nav-title="What you can analyze" id="analyses">
+    <div class="section-heading-row">
+      <span>02</span>
+      <h2 class="section-title">What you can analyze</h2>
+    </div><div class="project-card-grid">
+      <article class="project-info-card">
+        <h3>Line of Sight</h3>
+        <p>Trace a viewing direction and identify the first obstruction or maximum viewing distance.</p>
+      </article>
+      <article class="project-info-card">
+        <h3>Isovist 2D</h3>
+        <p>Estimate the horizontal area visible from an observer as a sampled boundary.</p>
+      </article>
+      <article class="project-info-card">
+        <h3>Isovist 3D</h3>
+        <p>Estimate the visible volume as a sampled mesh within a spatial field of view.</p>
+      </article>
+      <article class="project-info-card">
+        <h3>Visibility Graph</h3>
+        <p>Connect observers with direct sightlines and compare measures such as connectivity and mean depth.</p>
+      </article></div></section><section class="content-section project-editorial-section" data-nav-title="From a scene to a visibility map" id="workflow">
+    <div class="section-heading-row">
+      <span>03</span>
+      <h2 class="section-title">From a scene to a visibility map</h2>
+    </div><ol class="project-process">
+      <li>
+        <span>1</span>
+        <div><h3>Place observers</h3><p>Define and sample a field of view. Place observers at points, over a grid or a surface, or along a path.</p></div>
+      </li>
+      <li>
+        <span>2</span>
+        <div><h3>Build and solve the scene</h3><p>Connect the observers and obstacles to Scene. Select an analysis and enable Run. Set Interactive to False in Solver Options to run within one Grasshopper solution for a study.</p></div>
+      </li>
+      <li>
+        <span>3</span>
+        <div><h3>Inspect and compare</h3><p>Use Result Geometry to see rays or boundaries and Result Metrics to extract measurements. Connect metric data to Heatmap to compare locations.</p></div>
+      </li></ol></section><section class="content-section project-editorial-section" data-nav-title="Grasshopper component reference" id="components">
+    <div class="section-heading-row">
+      <span>04</span>
+      <h2 class="section-title">Grasshopper component reference</h2>
+    </div><div class="component-library">
+      <div class="component-group"><h3>Setup, solve and display</h3>
+      <div class="component-grid"><a class="component-card" href="../galago-wiki.html#scene">
+        <img src="../assets/images/projects/galago/components/environment.png" alt="" width="48" height="48" loading="lazy">
+        <div><h4>Scene <span aria-hidden="true">↗</span></h4><p>Combine observers and obstacles.</p></div>
+      </a><a class="component-card" href="../galago-wiki.html#isovist-2d">
+        <img src="../assets/images/projects/galago/components/isovist_2d_solver.png" alt="" width="48" height="48" loading="lazy">
+        <div><h4>Isovist 2D <span aria-hidden="true">↗</span></h4><p>Estimate a horizontal visibility boundary.</p></div>
+      </a><a class="component-card" href="../galago-wiki.html#isovist-3d">
+        <img src="../assets/images/projects/galago/components/isovist_3d_solver.png" alt="" width="48" height="48" loading="lazy">
+        <div><h4>Isovist 3D <span aria-hidden="true">↗</span></h4><p>Estimate a spatial visibility mesh.</p></div>
+      </a><a class="component-card" href="../galago-wiki.html#visibility-graph">
+        <img src="../assets/images/projects/galago/components/visibility_graph.png" alt="" width="48" height="48" loading="lazy">
+        <div><h4>Visibility Graph <span aria-hidden="true">↗</span></h4><p>Build a graph of direct sightlines.</p></div>
+      </a><a class="component-card" href="../galago-wiki.html#heatmap">
+        <img src="../assets/images/projects/galago/components/heatmap.png" alt="" width="48" height="48" loading="lazy">
+        <div><h4>Heatmap <span aria-hidden="true">↗</span></h4><p>Map metric values across observer locations.</p></div>
+      </a></div></div></div></section><section class="content-section project-editorial-section" data-nav-title="Sample files" id="sample-files">
+    <div class="section-heading-row">
+      <span>05</span>
+      <h2 class="section-title">Sample files</h2>
+    </div><div class="project-archive-list">
+      <a class="project-archive-item" href="../files/galago/line-of-sight.gh" download>
+        <span>GH</span>
+        <strong>Line of Sight</strong>
+        <em>Download</em>
+        <p>Trace a ray from a point and inspect the first obstruction.</p>
+      </a>
+      <a class="project-archive-item" href="../files/galago/visibility-graph.gh" download>
+        <span>GH</span>
+        <strong>Visibility Graph</strong>
+        <em>Download</em>
+        <p>Connect a grid of observers and display a graph metric as a heatmap.</p>
+      </a></div></section><section class="content-section project-editorial-section" data-nav-title="Requirements and release" id="release">
+    <div class="section-heading-row">
+      <span>06</span>
+      <h2 class="section-title">Requirements and release</h2>
+    </div>
+      <div class="project-honesty">
+        <span>0.1.0-beta.1 / Preview</span>
+        <p>Galago requires Rhino 8 with Grasshopper on Windows using the .NET 8 runtime. The MIT-licensed public build is planned for Food4Rhino. Sample definitions require Galago to run.</p>
+      </div></section>
+    <dialog class="project-video-dialog" id="projectVideoDialog" aria-labelledby="projectVideoTitle">
+      <div class="project-video-dialog-bar"><h2 id="projectVideoTitle">Project animation</h2><button type="button" class="project-video-close" aria-label="Close">×</button></div>
+      <video controls playsinline class="project-video-player"></video>
+    </dialog>
+    <dialog class="pdf-zoom-dialog" id="pdfZoomDialog" aria-label="Enlarged PDF page">
+      <div class="pdf-zoom-toolbar"><button type="button" data-zoom-prev aria-label="Previous page">←</button><span data-zoom-counter>Page</span><button type="button" data-zoom-next aria-label="Next page">→</button><button type="button" class="pdf-zoom-close" aria-label="Close enlarged page">×</button></div><canvas></canvas>
+    </dialog>
+<!-- seo-content:end --></div>
+      <footer class="project-footer"><div class="project-footer-editorial" id="projectPageFooter"></div></footer>
+    </main>
+  </div>
+  <script src="../js/product-status.js?v=20261229-galago"></script>
+  <script src="../js/project-page.js?v=20261229-galago"></script>
+  <script src="../js/project-navigation.js"></script>
+  <script src="../js/ux.js" defer></script>
+</body>
+</html>

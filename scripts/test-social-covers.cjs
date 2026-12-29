@@ -8,11 +8,14 @@ const origin = 'https://nexonest.com';
 const defaultCover = `${origin}/assets/social-cover.png`;
 const defaultAlt = 'NexoNest - Computational Design, Tools, Research';
 const dedicatedCovers = new Map([
-  ['events/index.html', '/assets/webinars/computational-thinking/poster.png'],
+  ['events/index.html', '/assets/webinars/climatic-form-finding/poster.jpg'],
   ['events/sustainable-development/index.html', '/assets/webinars/sustainable-development/webinar-01-cover-art.png'],
   ['events/architect-sustainable-design/index.html', '/assets/webinars/architect-sustainable-design/webinar-02-cover-lines.png'],
+  ['events/computational-thinking/index.html', '/assets/webinars/computational-thinking/poster.png'],
   ['projects-pages/nexoSolve.html', '/assets/images/projects/nexosolve/study-running-dark.png'],
   ['projects-pages/nexoPider.html', '/assets/images/projects/nexopider/podnet.png'],
+  ['projects-pages/galago.html', '/assets/images/projects/galago/visibility-plan.png'],
+  ['galago-wiki.html', '/assets/images/projects/galago/visibility-plan.png'],
 ]);
 
 const png = fs.readFileSync(path.join(root, 'assets/social-cover.png'));

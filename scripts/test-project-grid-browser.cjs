@@ -7,18 +7,18 @@ const root=path.resolve(__dirname, '..');
 // Editorial expectations are independent fixtures: deriving these from the
 // catalogue would let missing products and incorrect memberships pass silently.
 const expectedProjects = [
- 'p_nexopider','p_climora','p_archicast_season_01',
+ 'p_galago','p_nexopider','p_climora','p_archicast_season_01',
  'p_nexosolve','p_rhino_extrusion','p_rhino_what','p_nexorhino','p_design_suite','p_nexobreak','p_octomass',
  'p_octoland','p_octocity','p_curvadapt','p_reframing_genericity','p_geofactory',
  'p_printerra','p_alignment','p_tectotrack','p_abm_bootcamp',
  'p_webinar_sustainable_development','p_webinar_architect_sustainable_design','p_webinar_computational_thinking','p_sustainable_development','p_code_junkyard','p_code_junkyard_session_00'
 ];
 const expectedProducts = [
- 'p_nexopider','p_climora','p_nexosolve','p_nexorhino','p_design_suite','p_nexobreak',
+ 'p_galago','p_nexopider','p_climora','p_nexosolve','p_nexorhino','p_design_suite','p_nexobreak',
  'p_octomass','p_octoland','p_octocity','p_curvadapt','p_geofactory','p_tectotrack'
 ];
 const productGroups = {
- 'grasshopper-plugins': ['p_nexopider','p_nexosolve','p_octomass','p_octoland','p_octocity','p_curvadapt'],
+ 'grasshopper-plugins': ['p_galago','p_nexopider','p_nexosolve','p_octomass','p_octoland','p_octocity','p_curvadapt'],
  'rhino-plugins': ['p_nexobreak','p_curvadapt'],
  'data-analytics': ['p_climora','p_octoland','p_octocity','p_tectotrack'],
  'windows-apps': ['p_climora','p_nexosolve'],

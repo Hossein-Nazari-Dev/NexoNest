@@ -8,6 +8,7 @@ const PROJECT_PAGE_ORDER = [
   "nexobreak",
   "nexosolve",
   "nexopider",
+  "galago",
   "octomass",
   "octoland",
   "octocity",
@@ -21,6 +22,170 @@ const PROJECT_PAGE_ORDER = [
 ];
 
 const PROJECT_PAGE_DATA = {
+  galago: {
+    "page": "20",
+    "title": "Galago",
+    "shortTitle": "Galago",
+    "subtitle": "Visibility analysis<br>for Grasshopper",
+    "icon": "../assets/icons/galago.png",
+    "iconAlt": "Galago geometric logo",
+    "eyebrow": "NexoNest Lab / Grasshopper",
+    "lead": "Study what can be seen from a point or along a route, and how viewpoints connect across a building or public space. Galago brings sightlines, sampled isovists and visibility graphs into Grasshopper.",
+    "role": "Design and development / NexoNest Lab",
+    "period": "2026 - present",
+    "status": "0.1.0-beta.1",
+    "stack": "Rhino 8 / Grasshopper / Windows / .NET 8",
+    "tags": [
+      "Line of sight",
+      "2D and 3D isovists",
+      "Visibility graphs"
+    ],
+    "links": [
+      [
+        "Component Wiki",
+        "../galago-wiki.html"
+      ],
+      [
+        "Sample files",
+        "#sample-files"
+      ]
+    ],
+    "question": "Which parts of a space are visible from the places people stand and move through?",
+    "response": "Place observers at points, on grids or surfaces, or along paths. Define what they can see, then compare visibility geometry and metrics using the same Grasshopper scene.",
+    "proof": [
+      ["MIT", "Open-source license"],
+      ["2 sample definitions", "Line of Sight and Visibility Graph"]
+    ],
+    "sections": [
+      {
+        "id": "visibility-plan",
+        "title": "Visibility from one observer",
+        "kind": "figure",
+        "image": "../assets/images/projects/galago/visibility-plan.png",
+        "width": 1200,
+        "height": 720,
+        "alt": "Plan diagram with sight rays radiating from a central observer and stopping at walls.",
+        "caption": "Schematic 2D isovist. Rays stop at the nearest obstruction, outlining the area visible from the observer."
+      },
+      {
+        "id": "analyses",
+        "title": "What you can analyze",
+        "kind": "cards",
+        "items": [
+          [
+            "Line of Sight",
+            "Trace a viewing direction and identify the first obstruction or maximum viewing distance."
+          ],
+          [
+            "Isovist 2D",
+            "Estimate the horizontal area visible from an observer as a sampled boundary."
+          ],
+          [
+            "Isovist 3D",
+            "Estimate the visible volume as a sampled mesh within a spatial field of view."
+          ],
+          [
+            "Visibility Graph",
+            "Connect observers with direct sightlines and compare measures such as connectivity and mean depth."
+          ]
+        ]
+      },
+      {
+        "id": "workflow",
+        "title": "From a scene to a visibility map",
+        "kind": "steps",
+        "items": [
+          [
+            "1",
+            "Place observers",
+            "Define and sample a field of view. Place observers at points, over a grid or a surface, or along a path."
+          ],
+          [
+            "2",
+            "Build and solve the scene",
+            "Connect the observers and obstacles to Scene. Select an analysis and enable Run. Set Interactive to False in Solver Options to run within one Grasshopper solution for a study."
+          ],
+          [
+            "3",
+            "Inspect and compare",
+            "Use Result Geometry to see rays or boundaries and Result Metrics to extract measurements. Connect metric data to Heatmap to compare locations."
+          ]
+        ]
+      },
+      {
+        "id": "components",
+        "title": "Grasshopper component reference",
+        "kind": "tool-groups",
+        "groups": [
+          {
+            "title": "Setup, solve and display",
+            "tools": [
+              {
+                "name": "Scene",
+                "description": "Combine observers and obstacles.",
+                "icon": "../assets/images/projects/galago/components/environment.png",
+                "href": "../galago-wiki.html#scene"
+              },
+              {
+                "name": "Isovist 2D",
+                "description": "Estimate a horizontal visibility boundary.",
+                "icon": "../assets/images/projects/galago/components/isovist_2d_solver.png",
+                "href": "../galago-wiki.html#isovist-2d"
+              },
+              {
+                "name": "Isovist 3D",
+                "description": "Estimate a spatial visibility mesh.",
+                "icon": "../assets/images/projects/galago/components/isovist_3d_solver.png",
+                "href": "../galago-wiki.html#isovist-3d"
+              },
+              {
+                "name": "Visibility Graph",
+                "description": "Build a graph of direct sightlines.",
+                "icon": "../assets/images/projects/galago/components/visibility_graph.png",
+                "href": "../galago-wiki.html#visibility-graph"
+              },
+              {
+                "name": "Heatmap",
+                "description": "Map metric values across observer locations.",
+                "icon": "../assets/images/projects/galago/components/heatmap.png",
+                "href": "../galago-wiki.html#heatmap"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "sample-files",
+        "title": "Sample files",
+        "kind": "archive",
+        "items": [
+          {
+            "code": "GH",
+            "title": "Line of Sight",
+            "status": "Download",
+            "description": "Trace a ray from a point and inspect the first obstruction.",
+            "href": "../files/galago/line-of-sight.gh",
+            "download": true
+          },
+          {
+            "code": "GH",
+            "title": "Visibility Graph",
+            "status": "Download",
+            "description": "Connect a grid of observers and display a graph metric as a heatmap.",
+            "href": "../files/galago/visibility-graph.gh",
+            "download": true
+          }
+        ]
+      },
+      {
+        "id": "release",
+        "title": "Requirements and release",
+        "kind": "honesty",
+        "label": "0.1.0-beta.1 / Preview",
+        "text": "Galago requires Rhino 8 with Grasshopper on Windows using the .NET 8 runtime. The MIT-licensed public build is planned for Food4Rhino. Sample definitions require Galago to run."
+      }
+    ]
+  },
   nexopider: {
   "page": "19",
   "title": "NexoPider",
@@ -2812,7 +2977,7 @@ function renderSection(section, index, navGroups = {}) {
 
   if (section.kind === "archive") {
     body = `<div class="project-archive-list">${section.items.map(item => `
-      <a class="project-archive-item" href="${escapeHtml(item.href)}">
+      <a class="project-archive-item" href="${escapeHtml(item.href)}"${item.download === true ? " download" : ""}>
         <span>${escapeHtml(item.code)}</span>
         <strong>${escapeHtml(item.title)}</strong>
         <em>${escapeHtml(item.status)}</em>
@@ -2953,7 +3118,7 @@ function renderProjectPage(projectId) {
     "@type": "CreativeWork",
     "name": project.title,
     "description": description,
-    "url": `https://nexonest.com/projects-pages/${({"reframing-genericity":"reframingGenericity.html", "building-alignment":"buildingAlignment.html", "design-suite":"nexonestDesignSuite.html", "abm-bootcamp":"abmBootcamp.html", "sustainable-design":"sustainableDevelopment.html", "code-junkyard":"codeJunkyard.html", "code-junkyard-session-00":"codeJunkyardSession00.html", climanest:"climanest.html", tectotrack:"techtoTrack.html", curvadapt:"curvAdapt.html", nexobreak:"nexoBreak.html", nexosolve:"nexoSolve.html", nexopider:"nexoPider.html", octomass:"octoMass.html", octoland:"octoLand.html", octocity:"octoCity.html", geofactory:"geoFactory.html", printerra:"prinTerra.html", nexorhino:"nexoRhino.html"})[projectId]}`,
+    "url": `https://nexonest.com/projects-pages/${({"reframing-genericity":"reframingGenericity.html", "building-alignment":"buildingAlignment.html", "design-suite":"nexonestDesignSuite.html", "abm-bootcamp":"abmBootcamp.html", "sustainable-design":"sustainableDevelopment.html", "code-junkyard":"codeJunkyard.html", "code-junkyard-session-00":"codeJunkyardSession00.html", climanest:"climanest.html", tectotrack:"techtoTrack.html", curvadapt:"curvAdapt.html", nexobreak:"nexoBreak.html", nexosolve:"nexoSolve.html", nexopider:"nexoPider.html", galago:"galago.html", octomass:"octoMass.html", octoland:"octoLand.html", octocity:"octoCity.html", geofactory:"geoFactory.html", printerra:"prinTerra.html", nexorhino:"nexoRhino.html"})[projectId]}`,
     "author": {"@type":"Person", "name":"Hossein Nazari" },
     "isPartOf": {"@type":"WebSite", "name":"NexoNest", "url":"https://nexonest.com/"}
   };
@@ -3052,6 +3217,7 @@ function renderProjectPage(projectId) {
     nexobreak: "nexoBreak.html",
     nexosolve: "nexoSolve.html",
     nexopider: "nexoPider.html",
+    galago: "galago.html",
     octomass: "octoMass.html",
     octoland: "octoLand.html",
     octocity: "octoCity.html",

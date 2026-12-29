@@ -9,7 +9,7 @@ tags:
   - developer-handoff
   - documentation
 created: 2026-10-09
-reviewed: 2026-12-27
+reviewed: 2026-12-29
 status: maintained
 ---
 
@@ -52,6 +52,38 @@ replace the preview-only SVG with email-compatible raster artwork, resolve the
 authorized audience and opt-out requirements, verify the live recap URL and
 test inbox rendering. No delivery, registration data access or deployment
 was performed for this preview.
+
+## Webinar recording launch offer email review - 2026-12-28
+
+[The local Persian offer email preview](work/webinar-recordings-offer-email-preview.html)
+uses the existing cream/navy email identity, Vazir font fallbacks and embedded
+brand mark. Text-bearing elements, including nested table cells, explicitly set contrasting foreground/background pairs and matching WebKit text fill to reduce inherited-color failures. The initial static palette check found a minimum contrast ratio of 6.40:1; the numbered markers preserve the explicit color-pair pattern. Forced-dark-mode mail clients still require a rendering check. It introduces Webinar 04 on 11 Dey, links the three free recaps and
+presents the optional four-recording package at 275,000 tomans (standard price
+550,000), until the end of 10 Dey, Tehran time. The three free recap links use compact numbered markers in a table-based RTL
+list for email-client compatibility. The primary action now links directly to
+`https://t.me/nexonest_admin` at the owner's request, independently of the recap
+links. Live attendance remains free
+without any purchase prerequisite. This file is a standalone review artifact,
+not a campaign sender. Verify the live price and links, recipient permissions
+and opt-outs, and the final mail-client rendering before an explicitly
+authorized send. The browser preview and earlier Gmail draft were visually checked. The updated
+local preview is not automatically synchronized into the Gmail draft; refresh
+the draft and verify the link and visual layout before sending.
+
+**Manual offer delivery, December 28, 2026:** the owner explicitly authorized
+marketing delivery to webinar registrants and newsletter subscribers. The
+registration and newsletter email columns were read from the live workbook,
+normalized and deduplicated; unsubscribed addresses and four apparent domain
+misspellings were excluded. Newsletter-only pending confirmations were not
+selected. The resulting 159 addresses were entered in Gmail BCC. The live
+Webinar 01 recording section confirmed the 275,000-toman price, January 1
+midnight Tehran cutoff and Telegram contact. The updated HTML was copied from
+the browser into the NexoNest Gmail draft; its logo, numbered recap links,
+layout, three recap destinations and direct Telegram action were verified in
+the composer. Gmail displayed Message sent. Final inbox delivery is not
+verified. No Apps Script campaign or delivery ledger was used, no recipient
+record was changed, and no source was deployed. Do not repeat this send without
+reconciling against the sent message and obtaining separate owner authorization.
 
 ## Sustainable Design webinar recording package - 2026-12-26
 
@@ -162,6 +194,35 @@ registration HTML were removed at the owner's request; the old URL is intentiona
 no longer served by this repository. Workshop integration code, assets, and prior
 registration data remain unchanged. The obsolete workshop browser-form test is
 retired; backend mock tests remain. These changes are local, not a deployment.
+
+## Webinar 04 featured registration - 2026-12-29
+
+The [Events page](events/index.html) uses the existing public `/events/` route
+for the final webinar, Computational Climatic Form-Finding. The
+[poster](assets/webinars/climatic-form-finding/poster.jpg) specifies Friday,
+11 Dey 1405 (January 1, 2027), at 19:00 Tehran time, presenter Hossein Nazari,
+and session secretary Sepehr Doroudi. The page uses the central architectural
+illustration as a muted, decorative background. Its CSS crops the title and
+credits from the display while the full poster remains the social and email
+image. The visible page text identifies the webinar and introduces the
+generative, evaluation and optimization models. It uses the
+existing registration fields and starts with its submit button disabled until
+[events.js](js/events.js) attaches the validation and submission handlers.
+
+[Webinars.gs](integrations/google-apps-script/Webinars.gs) sets
+`climatic-form-finding` as the featured event and seeds its catalogue row only
+if absent. The public endpoint accepts new registrations for the featured
+event only when its catalogue status is `upcoming`. The existing confirmation
+email uses the matching poster, and its link confirms the registration against
+the event stored on that registration. The separate optional newsletter choice
+keeps its existing consent flow. Close registration by changing the feature
+page and the catalogue status when admission ends.
+
+On December 29, Apps Script version 36 replaced version 35 at the existing
+deployment URL and with the same execution identity and access settings.
+The live information endpoint returned the Webinar 04 ID and `upcoming`
+status. Local mock checks exercised registration, confirmation and historical
+event compatibility. No real registration or email was used for verification.
 
 ## Webinar 03 registration closure - 2026-12-25
 
@@ -1651,8 +1712,8 @@ launch. Publishing the site and deploying Apps Script are separate operations.
 
 | Location | Responsibility |
 | --- | --- |
-| Root HTML | Home, project index, portfolio, newsletter, CurvAdapt wiki, old template |
-| `projects-pages/` | Eighteen project pages; generated initial content, metadata, body project ID |
+| Root HTML | Home, project index, portfolio, newsletter, component Wikis, old template |
+| `projects-pages/` | Twenty project pages with generated initial content, metadata and a body project ID |
 | `licenses/` | Public NexoRhino software terms; separate from NexoSolve activation |
 | `js/` | Shared UI, project index, editorial renderer, portfolio and old renderer |
 | `css/` | Design tokens, reset/base, shared layout/components and page styles |
@@ -1663,7 +1724,7 @@ launch. Publishing the site and deploying Apps Script are separate operations.
 | `assets/documents/` | Branded CV/portfolio and Bootcamp source/preview PDFs |
 | `assets/videos/bootcamp/` | Local archived participant videos; not all used by current page |
 | `assets/vendor/pdfjs/` | Pinned library, matching worker, Apache license and version note |
-| `files/` | Academic portfolio and CV downloads currently linked by portfolio page |
+| `files/` | Portfolio and CV downloads and Galago sample definitions |
 | `integrations/google-apps-script/` | Deployment sources and backend operational documentation |
 | `scripts/` | Documentation snapshot maintenance; no frontend build system |
 | `tmp/` | Ignored scratch/verification artifacts; not a release or test contract |
@@ -1686,6 +1747,7 @@ scratch directories are excluded from the maintained application snapshot.
 | [Newsletter](newsletter.html) | HTML form plus `newsletter.js` | Makes real backend submissions if used normally |
 | [CurvAdapt wiki](curvadapt-wiki.html) | Static HTML and shared component-wiki.css | Complete reference for the 20 listed tools, with stable per-tool anchors; manual source review keeps it aligned |
 | [NexoSolve wiki](nexosolve-wiki.html) | Static HTML and shared component-wiki.css | Workflow and eight active tool references, separate legacy scope, native schematic video |
+| [Galago wiki](galago-wiki.html) | Static HTML and shared component-wiki.css | 38 component references with stable anchors and links to the product overview and samples |
 | [NexoRhino terms](licenses/nexorhino.html) | Static legal content and project navigation | Proprietary terms/attribution; not the licensing API |
 | [Old template](project-template.html) | Static sample content and project navigation | Demonstrates old content blocks; not the active shell generator |
 | `projects-pages/*.html` | `body[data-project]` selects `PROJECT_PAGE_DATA` | Full mapping and sections in generated reference |
@@ -1776,7 +1838,7 @@ new CSS is introduced. Product IDs, URLs and top-level memberships are unchanged
 
 | Product subcategory | Catalogue membership |
 | --- | --- |
-| Grasshopper Plugins (`grasshopper-plugins`) | NexoSolve, OctoMass, OctoLand, OctoCity, CurvAdapt |
+| Grasshopper Plugins (`grasshopper-plugins`) | NexoSolve, OctoMass, OctoLand, OctoCity, CurvAdapt, NexoPider, Galago |
 | Rhino Plugins (`rhino-plugins`) | NexoBreak, CurvAdapt |
 | Data Analytics (`data-analytics`) | OctoLand, OctoCity, TectoTrack, ClimaNest |
 | Windows Apps (`windows-apps`) | NexoSolve companion desktop, ClimaNest |
@@ -1928,6 +1990,36 @@ mobile screens. The ClimaNest shell owns its concise search description, refresh
 for implemented strategies/report collection; the generator synchronizes its
 social metadata while preserving this explicit description.
 
+## Galago overview and component Wiki - 2026-12-29
+
+The catalogue record `p_galago` places Galago in Products / Grasshopper Plugins.
+[The overview](projects-pages/galago.html) is a standard editorial shell whose
+content and navigation come from the `galago` record in `js/project-page.js`.
+It uses the supplied Galago icon and schematic 2D isovist. The page describes
+the 0.1.0-beta.1 workflow for Rhino 8 and Grasshopper on Windows with .NET 8.
+The Galago source README describes the Food4Rhino release as planned.
+
+[The component Wiki](galago-wiki.html) sits beside the other component Wikis
+and uses their shared stylesheet. Both shells declare navigation transition
+opt-in in the document head and use the shared UX styles. This lets Edge
+resolve the opt-in during navigation between the catalogue, overview and Wiki.
+It retains the 38 supplied component entries,
+their icons and fragment IDs. The overview backs the Wiki's sample link with
+the two packaged Grasshopper definitions in [files/galago](files/galago/).
+The sample links download the files by their original names. Users need Galago
+loaded in Grasshopper to run them. The Galago repository owns the component
+contracts and original examples. Refresh the Wiki, icons and sample copies
+from that repository when the corresponding component or packaged files change.
+
+The public routes match the project and Wiki URLs in Galago HUB. Keep both
+routes, including the overview's `#sample-files` anchor, when updating content.
+The catalogue directory and sitemap are generated with the existing SEO tool.
+The repository changes require website publication before the routes are live.
+Local Edge verification covered the filtered catalogue card, the overview,
+Wiki anchors and the sample link back to the overview at 1440, 390 and 320 px.
+All Wiki icons decoded and both browser downloads matched the packaged files.
+This verifies the website flow only. Grasshopper execution was outside this check.
+
 ## Editorial project pages
 
 Sources: [renderer and content](js/project-page.js),
@@ -1991,7 +2083,7 @@ URLs also exist in HTML shells and hard-coded renderer mappings.
 | `table` | `headers[]`, `rows[][]`, optional `note` | Data/programme table with an optional explanatory note |
 | `columns` | `columns: {title,items:[title,items[]][]}[]` | Grouped curriculum |
 | `projects` | `items: {code,title,people,pdf?,previewPdf?,video?}[]` | Bootcamp project selector/viewer |
-| `archive` | `items: {code,title,status,description,href}[]` | Education archive links |
+| `archive` | `items: {code,title,status,description,href,download?}[]` | Archive links, with an opt-in download attribute for local files |
 | `figure` | `image`, `alt`, `caption` | Evidence image |
 | `figure-text` | Figure fields plus `text` | Evidence with explanation |
 | `honesty` | `label`, `text` | Scope/maturity limitation |
@@ -2761,7 +2853,7 @@ SEO change does not open registration or decide its publication readiness.
 Run `node scripts/update-seo.cjs --check` before the guide refresh/check to detect
 stale output, missing/duplicate search titles and descriptions, canonical
 mismatches and missing social assets. The generator also synchronizes the existing
-persistent catalogue directory with all 20 brief records, checks local destinations,
+persistent catalogue directory with all current brief records, checks local destinations,
 and escapes titles/URLs. The directory remains available with disabled or failed
 JavaScript until interactive readiness. It also materializes the shared product
 metadata map and initial product facts; `--check` detects stale maps as well as HTML.
@@ -3065,18 +3157,19 @@ Automatic realtime prose maintenance is not guaranteed by a Markdown file.
 <!-- generated-reference:start -->
 ### Source snapshot
 
-SHA-256 of 345 application/configuration/integration/tool/asset files:
+SHA-256 of 389 application/configuration/integration/tool/asset files:
 
-`ab7b766997a03f2b0f5a9c34a532372d7ac42c016bcb207818ab2e5933b523e3`
+`f0a98809f10d8e37f28b25d7941404805aee28f6070f21d91a8295a7ab3d1f76`
 
 Includes current working-tree bytes, including local backend changes and media.
-Excludes this guide, root README/AGENTS, hidden internals and scratch directories.
+Excludes this guide, root README/AGENTS, hidden internals, scratch directories and local contact exports.
 This is a content fingerprint, not a Git commit or deployment identifier.
 
 ### Catalogue and editorial route map
 
 | Catalogue ID | Editorial ID | Page | Categories / subcategories |
 | --- | --- | --- | --- |
+| p_galago | galago | [projects-pages/galago.html](projects-pages/galago.html) | products / grasshopper-plugins |
 | p_nexopider | nexopider | [projects-pages/nexoPider.html](projects-pages/nexoPider.html) | products / grasshopper-plugins |
 | p_climora | climanest | [projects-pages/climanest.html](projects-pages/climanest.html) | products / data-analytics, windows-apps |
 | p_archicast_season_01 | Standalone podcast season | [archicast/season-01.html](archicast/season-01.html) | podcast / archicast-season-01 |
@@ -3103,11 +3196,32 @@ This is a content fingerprint, not a Git commit or deployment identifier.
 | p_code_junkyard | code-junkyard | [projects-pages/codeJunkyard.html](projects-pages/codeJunkyard.html) | education / code-junkyard, programming, comp-geo |
 | p_code_junkyard_session_00 | code-junkyard-session-00 | [projects-pages/codeJunkyardSession00.html](projects-pages/codeJunkyardSession00.html) | education / code-junkyard, programming, comp-geo |
 
-Editorial navigation order: `climanest` → `tectotrack` → `curvadapt` → `reframing-genericity` → `building-alignment` → `design-suite` → `nexobreak` → `nexosolve` → `nexopider` → `octomass` → `octoland` → `octocity` → `geofactory` → `printerra` → `abm-bootcamp` → `sustainable-design` → `code-junkyard` → `code-junkyard-session-00` → `nexorhino`.
+Editorial navigation order: `climanest` → `tectotrack` → `curvadapt` → `reframing-genericity` → `building-alignment` → `design-suite` → `nexobreak` → `nexosolve` → `nexopider` → `galago` → `octomass` → `octoland` → `octocity` → `geofactory` → `printerra` → `abm-bootcamp` → `sustainable-design` → `code-junkyard` → `code-junkyard-session-00` → `nexorhino`.
 
 ### Every editorial project and section
 
 Statuses below quote the current website content; they are not independent product release checks.
+
+#### Galago
+
+Source key: `galago`; shell: [projects-pages/galago.html](projects-pages/galago.html); printed page label: `20`.
+
+**Published content status:** 0.1.0-beta.1.
+
+**Purpose:** Visibility analysis<br>for Grasshopper
+
+**Role / period:** Design and development / NexoNest Lab / 2026 - present.
+
+**Stack:** Rhino 8 / Grasshopper / Windows / .NET 8.
+
+| Section | Renderer kind |
+| --- | --- |
+| Visibility from one observer | `figure` |
+| What you can analyze | `cards` |
+| From a scene to a visibility map | `steps` |
+| Grasshopper component reference | `tool-groups` |
+| Sample files | `archive` |
+| Requirements and release | `honesty` |
 
 #### NexoPider
 
@@ -3541,7 +3655,6 @@ All non-hidden, non-scratch repository files are listed. Inventory inclusion doe
 | File | Bytes |
 | --- | --- |
 | [CNAME](CNAME) | 12 |
-| [Local-Contact-Exports/NexoNest-Iran-Mobile-Contacts.xlsx](Local-Contact-Exports/NexoNest-Iran-Mobile-Contacts.xlsx) | 5913 |
 | [README.txt](README.txt) | 29 |
 | [archicast/season-01.html](archicast/season-01.html) | 12043 |
 | [assets/audio/archicast/season-01/episode-01.mp3](assets/audio/archicast/season-01/episode-01.mp3) | 30682636 |
@@ -3579,6 +3692,7 @@ All non-hidden, non-scratch repository files are listed. Inventory inclusion doe
 | [assets/icons/curvadapt-plugin-hq.png](assets/icons/curvadapt-plugin-hq.png) | 4084 |
 | [assets/icons/curvadapt-plugin.png](assets/icons/curvadapt-plugin.png) | 930 |
 | [assets/icons/curvadapt.png](assets/icons/curvadapt.png) | 125490 |
+| [assets/icons/galago.png](assets/icons/galago.png) | 19796 |
 | [assets/icons/nexobreak.svg](assets/icons/nexobreak.svg) | 902 |
 | [assets/icons/nexopider.svg](assets/icons/nexopider.svg) | 384 |
 | [assets/icons/nexorhino.svg](assets/icons/nexorhino.svg) | 977 |
@@ -3662,6 +3776,44 @@ All non-hidden, non-scratch repository files are listed. Inventory inclusion doe
 | [assets/images/projects/curvadapt/fig-methodology.jpg](assets/images/projects/curvadapt/fig-methodology.jpg) | 1837080 |
 | [assets/images/projects/curvadapt/fig-validation.jpg](assets/images/projects/curvadapt/fig-validation.jpg) | 2344412 |
 | [assets/images/projects/curvadapt/plugin-flow.svg](assets/images/projects/curvadapt/plugin-flow.svg) | 2184 |
+| [assets/images/projects/galago/components/angular_map.png](assets/images/projects/galago/components/angular_map.png) | 490 |
+| [assets/images/projects/galago/components/apply_filter.png](assets/images/projects/galago/components/apply_filter.png) | 341 |
+| [assets/images/projects/galago/components/building_assembly.png](assets/images/projects/galago/components/building_assembly.png) | 353 |
+| [assets/images/projects/galago/components/building_obstacle.png](assets/images/projects/galago/components/building_obstacle.png) | 372 |
+| [assets/images/projects/galago/components/cone_fov.png](assets/images/projects/galago/components/cone_fov.png) | 731 |
+| [assets/images/projects/galago/components/deconstruct_heatmap.png](assets/images/projects/galago/components/deconstruct_heatmap.png) | 461 |
+| [assets/images/projects/galago/components/environment.png](assets/images/projects/galago/components/environment.png) | 404 |
+| [assets/images/projects/galago/components/fov_1d.png](assets/images/projects/galago/components/fov_1d.png) | 370 |
+| [assets/images/projects/galago/components/fov_2d.png](assets/images/projects/galago/components/fov_2d.png) | 693 |
+| [assets/images/projects/galago/components/grid_metrics.png](assets/images/projects/galago/components/grid_metrics.png) | 383 |
+| [assets/images/projects/galago/components/grid_observer.png](assets/images/projects/galago/components/grid_observer.png) | 464 |
+| [assets/images/projects/galago/components/heatmap.png](assets/images/projects/galago/components/heatmap.png) | 317 |
+| [assets/images/projects/galago/components/heatmap_style.png](assets/images/projects/galago/components/heatmap_style.png) | 323 |
+| [assets/images/projects/galago/components/inspect_observers.png](assets/images/projects/galago/components/inspect_observers.png) | 421 |
+| [assets/images/projects/galago/components/inspect_results.png](assets/images/projects/galago/components/inspect_results.png) | 512 |
+| [assets/images/projects/galago/components/isovist_2d_compact.png](assets/images/projects/galago/components/isovist_2d_compact.png) | 559 |
+| [assets/images/projects/galago/components/isovist_2d_solver.png](assets/images/projects/galago/components/isovist_2d_solver.png) | 1048 |
+| [assets/images/projects/galago/components/isovist_3d_compact.png](assets/images/projects/galago/components/isovist_3d_compact.png) | 1015 |
+| [assets/images/projects/galago/components/isovist_3d_solver.png](assets/images/projects/galago/components/isovist_3d_solver.png) | 879 |
+| [assets/images/projects/galago/components/line_of_sight.png](assets/images/projects/galago/components/line_of_sight.png) | 654 |
+| [assets/images/projects/galago/components/open_directory.png](assets/images/projects/galago/components/open_directory.png) | 548 |
+| [assets/images/projects/galago/components/path_observer.png](assets/images/projects/galago/components/path_observer.png) | 568 |
+| [assets/images/projects/galago/components/point_observer.png](assets/images/projects/galago/components/point_observer.png) | 335 |
+| [assets/images/projects/galago/components/preview.png](assets/images/projects/galago/components/preview.png) | 843 |
+| [assets/images/projects/galago/components/preview_scene.png](assets/images/projects/galago/components/preview_scene.png) | 472 |
+| [assets/images/projects/galago/components/quick_line_of_sight.png](assets/images/projects/galago/components/quick_line_of_sight.png) | 749 |
+| [assets/images/projects/galago/components/quick_visibility_graph.png](assets/images/projects/galago/components/quick_visibility_graph.png) | 508 |
+| [assets/images/projects/galago/components/read_isovist_geometry.png](assets/images/projects/galago/components/read_isovist_geometry.png) | 1076 |
+| [assets/images/projects/galago/components/read_isovist_result.png](assets/images/projects/galago/components/read_isovist_result.png) | 300 |
+| [assets/images/projects/galago/components/read_json.png](assets/images/projects/galago/components/read_json.png) | 402 |
+| [assets/images/projects/galago/components/sample_fov.png](assets/images/projects/galago/components/sample_fov.png) | 1051 |
+| [assets/images/projects/galago/components/scene_options.png](assets/images/projects/galago/components/scene_options.png) | 447 |
+| [assets/images/projects/galago/components/solver_options.png](assets/images/projects/galago/components/solver_options.png) | 535 |
+| [assets/images/projects/galago/components/spatial_fov.png](assets/images/projects/galago/components/spatial_fov.png) | 619 |
+| [assets/images/projects/galago/components/surface_observer.png](assets/images/projects/galago/components/surface_observer.png) | 551 |
+| [assets/images/projects/galago/components/tree_obstacle.png](assets/images/projects/galago/components/tree_obstacle.png) | 835 |
+| [assets/images/projects/galago/components/visibility_graph.png](assets/images/projects/galago/components/visibility_graph.png) | 787 |
+| [assets/images/projects/galago/visibility-plan.png](assets/images/projects/galago/visibility-plan.png) | 136146 |
 | [assets/images/projects/nexobreak/daily-report.png](assets/images/projects/nexobreak/daily-report.png) | 119654 |
 | [assets/images/projects/nexobreak/dashboard.png](assets/images/projects/nexobreak/dashboard.png) | 645888 |
 | [assets/images/projects/nexobreak/duck-hunt.png](assets/images/projects/nexobreak/duck-hunt.png) | 613844 |
@@ -3730,6 +3882,7 @@ All non-hidden, non-scratch repository files are listed. Inventory inclusion doe
 | [assets/webinars/architect-sustainable-design/grasshopper-table-example.webp](assets/webinars/architect-sustainable-design/grasshopper-table-example.webp) | 97912 |
 | [assets/webinars/architect-sustainable-design/webinar-02-cover-lines.png](assets/webinars/architect-sustainable-design/webinar-02-cover-lines.png) | 264319 |
 | [assets/webinars/architect-sustainable-design/webinar-02-summary-fa.pdf](assets/webinars/architect-sustainable-design/webinar-02-summary-fa.pdf) | 1818812 |
+| [assets/webinars/climatic-form-finding/poster.jpg](assets/webinars/climatic-form-finding/poster.jpg) | 731932 |
 | [assets/webinars/computational-thinking/Process.gh](assets/webinars/computational-thinking/Process.gh) | 27364 |
 | [assets/webinars/computational-thinking/Tower.gh](assets/webinars/computational-thinking/Tower.gh) | 12628 |
 | [assets/webinars/computational-thinking/algorithm-puzzle.svg](assets/webinars/computational-thinking/algorithm-puzzle.svg) | 1790 |
@@ -3756,7 +3909,7 @@ All non-hidden, non-scratch repository files are listed. Inventory inclusion doe
 | [css/curvadapt-wiki.css](css/curvadapt-wiki.css) | 108 |
 | [css/design-suite.css](css/design-suite.css) | 8673 |
 | [css/education-rhino.css](css/education-rhino.css) | 806 |
-| [css/events.css](css/events.css) | 10609 |
+| [css/events.css](css/events.css) | 11953 |
 | [css/home.css](css/home.css) | 5344 |
 | [css/layout.css](css/layout.css) | 4531 |
 | [css/newsletter.css](css/newsletter.css) | 12740 |
@@ -3773,7 +3926,7 @@ All non-hidden, non-scratch repository files are listed. Inventory inclusion doe
 | [css/webinar-archive.css](css/webinar-archive.css) | 9503 |
 | [css/workshop.css](css/workshop.css) | 11555 |
 | [curvadapt-wiki.html](curvadapt-wiki.html) | 33328 |
-| [data/projects-brief.json](data/projects-brief.json) | 16973 |
+| [data/projects-brief.json](data/projects-brief.json) | 17363 |
 | [data/projects-jsons/curvadapt.json](data/projects-jsons/curvadapt.json) | 5705 |
 | [data/projects-jsons/tectotrack.json](data/projects-jsons/tectotrack.json) | 3026 |
 | [education/rhino/polysurface-to-extrusion.html](education/rhino/polysurface-to-extrusion.html) | 403 |
@@ -3788,10 +3941,13 @@ All non-hidden, non-scratch repository files are listed. Inventory inclusion doe
 | [education/rhino/what/what.3dm](education/rhino/what/what.3dm) | 119416 |
 | [events/architect-sustainable-design/index.html](events/architect-sustainable-design/index.html) | 17557 |
 | [events/computational-thinking/index.html](events/computational-thinking/index.html) | 24106 |
-| [events/index.html](events/index.html) | 6387 |
+| [events/index.html](events/index.html) | 10008 |
 | [events/sustainable-development/index.html](events/sustainable-development/index.html) | 24125 |
 | [files/CV.pdf](files/CV.pdf) | 319151 |
 | [files/Portfolio_Academic.pdf](files/Portfolio_Academic.pdf) | 131441 |
+| [files/galago/line-of-sight.gh](files/galago/line-of-sight.gh) | 16834 |
+| [files/galago/visibility-graph.gh](files/galago/visibility-graph.gh) | 18295 |
+| [galago-wiki.html](galago-wiki.html) | 82045 |
 | [index.html](index.html) | 3660 |
 | [integrations/google-apps-script/ADMIN.md](integrations/google-apps-script/ADMIN.md) | 8751 |
 | [integrations/google-apps-script/AdminConsole.gs](integrations/google-apps-script/AdminConsole.gs) | 27507 |
@@ -3810,12 +3966,12 @@ All non-hidden, non-scratch repository files are listed. Inventory inclusion doe
 | [integrations/google-apps-script/NewsletterDelivery.gs](integrations/google-apps-script/NewsletterDelivery.gs) | 21464 |
 | [integrations/google-apps-script/PublicEmail.gs](integrations/google-apps-script/PublicEmail.gs) | 5482 |
 | [integrations/google-apps-script/README.md](integrations/google-apps-script/README.md) | 14769 |
-| [integrations/google-apps-script/Webinars.gs](integrations/google-apps-script/Webinars.gs) | 16625 |
+| [integrations/google-apps-script/Webinars.gs](integrations/google-apps-script/Webinars.gs) | 16759 |
 | [integrations/google-apps-script/Workshop-README.md](integrations/google-apps-script/Workshop-README.md) | 8890 |
 | [integrations/google-apps-script/Workshop.gs](integrations/google-apps-script/Workshop.gs) | 15955 |
 | [integrations/google-apps-script/WorkshopCatalog.gs](integrations/google-apps-script/WorkshopCatalog.gs) | 5036 |
 | [js/data.js](js/data.js) | 3899 |
-| [js/events.js](js/events.js) | 7330 |
+| [js/events.js](js/events.js) | 7356 |
 | [js/filter.js](js/filter.js) | 4088 |
 | [js/journey.js](js/journey.js) | 30140 |
 | [js/modal.js](js/modal.js) | 5945 |
@@ -3826,7 +3982,7 @@ All non-hidden, non-scratch repository files are listed. Inventory inclusion doe
 | [js/portfolio.js](js/portfolio.js) | 25404 |
 | [js/product-status.js](js/product-status.js) | 7653 |
 | [js/project-navigation.js](js/project-navigation.js) | 5870 |
-| [js/project-page.js](js/project-page.js) | 163351 |
+| [js/project-page.js](js/project-page.js) | 169859 |
 | [js/project-renderer.js](js/project-renderer.js) | 17760 |
 | [js/render.js](js/render.js) | 7158 |
 | [js/state.js](js/state.js) | 3441 |
@@ -3835,7 +3991,7 @@ All non-hidden, non-scratch repository files are listed. Inventory inclusion doe
 | [js/workshop.js](js/workshop.js) | 7329 |
 | [licenses/nexorhino.html](licenses/nexorhino.html) | 5558 |
 | [newsletter.html](newsletter.html) | 13229 |
-| [nexonest.html](nexonest.html) | 10171 |
+| [nexonest.html](nexonest.html) | 10252 |
 | [nexorhino/geometry.html](nexorhino/geometry.html) | 3384749 |
 | [nexosolve-wiki.html](nexosolve-wiki.html) | 16773 |
 | [portfolio.html](portfolio.html) | 39240 |
@@ -3846,6 +4002,7 @@ All non-hidden, non-scratch repository files are listed. Inventory inclusion doe
 | [projects-pages/codeJunkyard.html](projects-pages/codeJunkyard.html) | 9596 |
 | [projects-pages/codeJunkyardSession00.html](projects-pages/codeJunkyardSession00.html) | 9286 |
 | [projects-pages/curvAdapt.html](projects-pages/curvAdapt.html) | 22941 |
+| [projects-pages/galago.html](projects-pages/galago.html) | 13139 |
 | [projects-pages/geoFactory.html](projects-pages/geoFactory.html) | 9199 |
 | [projects-pages/nexoBreak.html](projects-pages/nexoBreak.html) | 19400 |
 | [projects-pages/nexoPider.html](projects-pages/nexoPider.html) | 14714 |
@@ -3869,22 +4026,23 @@ All non-hidden, non-scratch repository files are listed. Inventory inclusion doe
 | [scripts/test-popup-browser.cjs](scripts/test-popup-browser.cjs) | 2865 |
 | [scripts/test-portfolio-browser.cjs](scripts/test-portfolio-browser.cjs) | 4412 |
 | [scripts/test-product-status.cjs](scripts/test-product-status.cjs) | 7782 |
-| [scripts/test-project-grid-browser.cjs](scripts/test-project-grid-browser.cjs) | 10142 |
+| [scripts/test-project-grid-browser.cjs](scripts/test-project-grid-browser.cjs) | 10175 |
 | [scripts/test-project-video-browser.cjs](scripts/test-project-video-browser.cjs) | 4513 |
 | [scripts/test-project-video.cjs](scripts/test-project-video.cjs) | 3409 |
 | [scripts/test-public-email.cjs](scripts/test-public-email.cjs) | 16847 |
-| [scripts/test-seo-browser.cjs](scripts/test-seo-browser.cjs) | 7224 |
-| [scripts/test-social-covers.cjs](scripts/test-social-covers.cjs) | 2492 |
+| [scripts/test-seo-browser.cjs](scripts/test-seo-browser.cjs) | 8376 |
+| [scripts/test-social-covers.cjs](scripts/test-social-covers.cjs) | 2759 |
 | [scripts/test-webinar-recordings.cjs](scripts/test-webinar-recordings.cjs) | 2320 |
-| [scripts/test-webinar.cjs](scripts/test-webinar.cjs) | 13261 |
+| [scripts/test-webinar.cjs](scripts/test-webinar.cjs) | 13238 |
 | [scripts/test-workshop.cjs](scripts/test-workshop.cjs) | 10118 |
-| [scripts/update-project-guide.cjs](scripts/update-project-guide.cjs) | 8659 |
-| [scripts/update-seo.cjs](scripts/update-seo.cjs) | 11943 |
+| [scripts/update-project-guide.cjs](scripts/update-project-guide.cjs) | 8753 |
+| [scripts/update-seo.cjs](scripts/update-seo.cjs) | 11963 |
 | [scripts/update-webinar-03-preview.cjs](scripts/update-webinar-03-preview.cjs) | 819 |
-| [sitemap.xml](sitemap.xml) | 2599 |
+| [sitemap.xml](sitemap.xml) | 2733 |
 | [work/nexonest-admin-wireframe.html](work/nexonest-admin-wireframe.html) | 4990 |
 | [work/webinar-03-email-preview.html](work/webinar-03-email-preview.html) | 8408 |
 | [work/webinar-03-recap-email-preview.html](work/webinar-03-recap-email-preview.html) | 8512 |
+| [work/webinar-recordings-offer-email-preview.html](work/webinar-recordings-offer-email-preview.html) | 15431 |
 
 Root handoff files excluded from the fingerprint: [README.md](README.md), [AGENTS.md](AGENTS.md), [PROJECT_GUIDE.md](PROJECT_GUIDE.md).
 <!-- generated-reference:end -->

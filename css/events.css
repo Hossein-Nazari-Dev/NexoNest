@@ -205,3 +205,41 @@ main > .event-art { background-image: url("../assets/webinars/computational-thin
 .agenda { display: grid; gap: 24px; }
 .agenda h3 { font-size: 19px; line-height: 1.6; }
 .agenda p + p { margin-block-start: 10px; }
+
+.climatic-event {
+  --ink: #351e1c;
+  --green: #8d2e2c;
+  --muted: #614743;
+}
+.featured-registration {
+  grid-template-areas: "intro registration" "agenda registration";
+  row-gap: 24px;
+}
+.featured-registration .intro { grid-area: intro; }
+.featured-registration .registration { grid-area: registration; }
+.featured-registration .registration-note { background: #f3e5dc; }
+.featured-registration .event-agenda { grid-area: agenda; }
+.featured-registration .agenda { padding-inline-start: 1.4rem; }
+.featured-registration > .event-art {
+  grid-column: auto;
+  inset-block-start: clamp(120px, 15vw, 210px);
+  inset-inline-start: 0;
+  width: min(76vw, 880px);
+  aspect-ratio: 1080 / 617;
+  transform: none;
+  border-radius: 0;
+  /* Show the central drawing between the poster's title and credits. */
+  background: url("../assets/webinars/climatic-form-finding/poster.jpg") center 61.25% / 100% auto no-repeat;
+  filter: grayscale(1) invert(1) brightness(1.65);
+  mix-blend-mode: multiply;
+  mask-image: radial-gradient(ellipse closest-side, #000 55%, transparent 100%);
+  opacity: .14;
+}
+@media (max-width: 850px) {
+  .featured-registration { grid-template-areas: "intro" "registration" "agenda"; }
+  .featured-registration > .event-art {
+    inset-inline-start: 0;
+    width: 100%;
+    opacity: .11;
+  }
+}

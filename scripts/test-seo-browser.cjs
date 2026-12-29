@@ -69,16 +69,31 @@ const server = http.createServer((req, res) => {
     }
     const observations = [];
     await plain.goto(`${base}/nexonest.html`);
-    assert.equal(await plain.locator('#project-directory a').count(), 25);
+    assert.equal(await plain.locator('#project-directory a').count(), 26);
+    assert.equal(await plain.locator('#project-directory a[href="projects-pages/galago.html"]').textContent(), 'Galago');
     assert.equal(await plain.locator('#project-directory a[href="events/computational-thinking/"]').textContent(), 'Computational Thinking in Architecture and Urban Design');
     assert.equal(await plain.locator('#project-directory a[href="CTworkshop01.html"]').count(), 0);
     assert.equal(await plain.locator('#project-directory a[href="events/sustainable-development/"]').textContent(), 'Introduction to Sustainable Development');
     assert.equal(await plain.locator('#project-directory a[href="events/architect-sustainable-design/"]').textContent(), 'Rethinking the Architect’s Role in Sustainable Design');
     assert.equal(await plain.locator('#project-directory a[href="projects-pages/climanest.html"]').textContent(), 'ClimaNest');
+    await page.goto(`${base}/projects-pages/galago.html`);
+    for (const name of ['line-of-sight.gh', 'visibility-graph.gh']) {
+      const link = page.locator(`#sample-files a[href="../files/galago/${name}"][download]`);
+      const [download] = await Promise.all([page.waitForEvent('download'), link.click()]);
+      assert.equal(download.suggestedFilename(), name);
+      assert.deepEqual(fs.readFileSync(await download.path()), fs.readFileSync(path.join(root, 'files', 'galago', name)));
+    }
+    const wikiLink = page.locator('a[href="../galago-wiki.html"]').first();
+    assert.equal(await wikiLink.textContent(), 'Component Wiki');
+    await wikiLink.click();
+    assert.equal(new URL(page.url()).pathname, '/galago-wiki.html');
+    assert.equal(await page.locator('.wiki-tool').count(), 38);
+    assert.deepEqual(await page.locator('a[href^="#"]').evaluateAll(links =>
+      links.filter(link => !document.getElementById(link.hash.slice(1))).map(link => link.hash)), []);
     for (const width of [1440,820,390,320]) {
       await page.setViewportSize({width,height:900});
       await plain.setViewportSize({width,height:900});
-      for (const file of ['index.html','nexonest.html','portfolio.html','newsletter.html','projects-pages/climanest.html']) {
+      for (const file of ['index.html','nexonest.html','portfolio.html','newsletter.html','projects-pages/climanest.html','projects-pages/galago.html','galago-wiki.html']) {
         await page.goto(`${base}/${file}`);
         await page.waitForTimeout(350);
         const overflow = await page.evaluate(() => document.documentElement.scrollWidth > innerWidth);

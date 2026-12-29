@@ -147,7 +147,7 @@ async function testBrowser(browser, base) {
   const direct = await noScript.newPage();
   await direct.route('**/*', route => new URL(route.request().url()).hostname === '127.0.0.1' ? route.continue() : route.abort());
   await direct.goto(`${base}/nexonest.html`);
-  assert.equal(await direct.locator('#project-directory a').count(), 20, 'independent catalogue inventory assertion');
+  assert.equal(await direct.locator('#project-directory a').count(), 26, 'independent catalogue inventory assertion');
   assert.equal(await direct.locator('#project-directory').isVisible(), true);
   const lastLink = direct.locator('#project-directory a').last();
   await lastLink.scrollIntoViewIfNeeded();

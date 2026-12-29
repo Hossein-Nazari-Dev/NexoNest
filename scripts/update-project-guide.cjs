@@ -22,6 +22,7 @@ function filesIn(directory = '') {
   const files = [];
   for (const item of fs.readdirSync(path.join(root, directory), { withFileTypes: true })) {
     if (item.name.startsWith('.') || ['tmp', 'tmp-gp8-extract'].includes(item.name)) continue;
+    if (!directory && item.name === 'Local-Contact-Exports') continue;
     const file = directory ? `${directory}/${item.name}` : item.name;
     if (item.isDirectory()) files.push(...filesIn(file));
     else if (item.isFile()) files.push(file);
@@ -61,7 +62,7 @@ function generate() {
     `SHA-256 of ${inputs.length} application/configuration/integration/tool/asset files:`, '',
     `\`${fingerprint}\``, '',
     'Includes current working-tree bytes, including local backend changes and media.',
-    'Excludes this guide, root README/AGENTS, hidden internals and scratch directories.',
+    'Excludes this guide, root README/AGENTS, hidden internals, scratch directories and local contact exports.',
     'This is a content fingerprint, not a Git commit or deployment identifier.', '',
     '### Catalogue and editorial route map', '',
     '| Catalogue ID | Editorial ID | Page | Categories / subcategories |',

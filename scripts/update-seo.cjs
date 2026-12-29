@@ -36,7 +36,7 @@ function escape(value) {
   return String(value).replace(/[&<>"']/g, ch => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#039;'}[ch]));
 }
 const files = ['index.html', 'nexonest.html', 'portfolio.html', 'newsletter.html', 'events/index.html', 'events/sustainable-development/index.html', 'events/architect-sustainable-design/index.html', 'events/computational-thinking/index.html',
-  'curvadapt-wiki.html', 'nexosolve-wiki.html',
+  'curvadapt-wiki.html', 'nexosolve-wiki.html', 'galago-wiki.html',
   'licenses/nexorhino.html', 'archicast/season-01.html', 'nexorhino/geometry.html', 'education/rhino/what/index.html', 'education/rhino/polysurface-to-extrusion/index.html',
   ...fs.readdirSync(path.join(root, 'projects-pages')).filter(f => f.endsWith('.html')).sort().map(f => `projects-pages/${f}`)];
 const urls = [];

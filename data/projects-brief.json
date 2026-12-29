@@ -29,6 +29,20 @@
     ],
     "projects": [
 {
+  "id": "p_galago",
+  "title": "Galago",
+  "excerpt": "Analyze sightlines, sampled 2D and 3D isovists, and visibility graphs in Rhino 8 with Grasshopper.",
+  "url": "projects-pages/galago.html",
+  "icon": "assets/icons/galago.png",
+  "categories": [
+    "products"
+  ],
+  "subcategories": [
+    "grasshopper-plugins"
+  ],
+  "image": "assets/images/projects/galago/visibility-plan.png"
+},
+{
   "id": "p_nexopider",
   "title": "NexoPider",
   "excerpt": "A Grasshopper development preview for named Pods, connected navigation, tagged history and portable project packages.",
