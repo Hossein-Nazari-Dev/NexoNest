@@ -169,8 +169,11 @@ The [Events page](events/index.html) uses the existing public `/events/` route
 for the final webinar, Computational Climatic Form-Finding. The
 [poster](assets/webinars/climatic-form-finding/poster.jpg) specifies Friday,
 11 Dey 1405 (January 1, 2027), at 19:00 Tehran time, presenter Hossein Nazari,
-and session secretary Sepehr Doroudi. The page shows the original poster and
-introduces the generative, evaluation and optimization models. It uses the
+and session secretary Sepehr Doroudi. The page uses the central architectural
+illustration as a muted, decorative background. Its CSS crops the title and
+credits from the display while the full poster remains the social and email
+image. The visible page text identifies the webinar and introduces the
+generative, evaluation and optimization models. It uses the
 existing registration fields and starts with its submit button disabled until
 [events.js](js/events.js) attaches the validation and submission handlers.
 
@@ -3093,7 +3096,7 @@ Automatic realtime prose maintenance is not guaranteed by a Markdown file.
 
 SHA-256 of 345 application/configuration/integration/tool/asset files:
 
-`b1d8439078947669bb6c9e15c4266c7e4882d2e9d54f979d32766fbcb9307a67`
+`780e84d4acccc217c487e2d171bfa18e2db6fa84dd279a54a35d63f38c587082`
 
 Includes current working-tree bytes, including local backend changes and media.
 Excludes this guide, root README/AGENTS, hidden internals and scratch directories.
@@ -3782,7 +3785,7 @@ All non-hidden, non-scratch repository files are listed. Inventory inclusion doe
 | [css/curvadapt-wiki.css](css/curvadapt-wiki.css) | 106 |
 | [css/design-suite.css](css/design-suite.css) | 8185 |
 | [css/education-rhino.css](css/education-rhino.css) | 803 |
-| [css/events.css](css/events.css) | 11380 |
+| [css/events.css](css/events.css) | 11830 |
 | [css/home.css](css/home.css) | 5094 |
 | [css/layout.css](css/layout.css) | 4326 |
 | [css/newsletter.css](css/newsletter.css) | 12433 |
@@ -3814,7 +3817,7 @@ All non-hidden, non-scratch repository files are listed. Inventory inclusion doe
 | [education/rhino/what/what.3dm](education/rhino/what/what.3dm) | 119416 |
 | [events/architect-sustainable-design/index.html](events/architect-sustainable-design/index.html) | 17557 |
 | [events/computational-thinking/index.html](events/computational-thinking/index.html) | 24106 |
-| [events/index.html](events/index.html) | 10212 |
+| [events/index.html](events/index.html) | 9946 |
 | [events/sustainable-development/index.html](events/sustainable-development/index.html) | 24125 |
 | [files/CV.pdf](files/CV.pdf) | 319151 |
 | [files/Portfolio_Academic.pdf](files/Portfolio_Academic.pdf) | 131441 |
