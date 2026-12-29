@@ -2020,6 +2020,16 @@ Wiki anchors and the sample link back to the overview at 1440, 390 and 320 px.
 All Wiki icons decoded and both browser downloads matched the packaged files.
 This verifies the website flow only. Grasshopper execution was outside this check.
 
+The [Galago component assets](assets/images/projects/galago/components/) hold the
+47 original Grasshopper PNGs, including the Galago HUB and parameter glyphs.
+The Wiki's index and detail cards and the overview's component cards use this
+shared directory. These drawings are 24 by 24 pixels. The Galago-specific rules in
+`css/component-wiki.css` reserve space with padding and display each drawing at
+its native size to avoid scaling blur. The Wiki masthead and favicon use the
+256-pixel Galago brand mark from `assets/icons/galago.png`.
+Local Edge checks confirmed all 76 Wiki icon placements use the shared asset
+directory and 24-pixel image boxes at 1440, 390 and 320 px. All icon images decoded successfully.
+
 ## Editorial project pages
 
 Sources: [renderer and content](js/project-page.js),
@@ -3157,9 +3167,9 @@ Automatic realtime prose maintenance is not guaranteed by a Markdown file.
 <!-- generated-reference:start -->
 ### Source snapshot
 
-SHA-256 of 389 application/configuration/integration/tool/asset files:
+SHA-256 of 399 application/configuration/integration/tool/asset files:
 
-`f0a98809f10d8e37f28b25d7941404805aee28f6070f21d91a8295a7ab3d1f76`
+`deb6d31324223bcc2a4ec63eea053140072367c65f1e068301e8c5863bff1bc6`
 
 Includes current working-tree bytes, including local backend changes and media.
 Excludes this guide, root README/AGENTS, hidden internals, scratch directories and local contact exports.
@@ -3785,6 +3795,7 @@ All non-hidden, non-scratch repository files are listed. Inventory inclusion doe
 | [assets/images/projects/galago/components/environment.png](assets/images/projects/galago/components/environment.png) | 404 |
 | [assets/images/projects/galago/components/fov_1d.png](assets/images/projects/galago/components/fov_1d.png) | 370 |
 | [assets/images/projects/galago/components/fov_2d.png](assets/images/projects/galago/components/fov_2d.png) | 693 |
+| [assets/images/projects/galago/components/galago.png](assets/images/projects/galago/components/galago.png) | 1044 |
 | [assets/images/projects/galago/components/grid_metrics.png](assets/images/projects/galago/components/grid_metrics.png) | 383 |
 | [assets/images/projects/galago/components/grid_observer.png](assets/images/projects/galago/components/grid_observer.png) | 464 |
 | [assets/images/projects/galago/components/heatmap.png](assets/images/projects/galago/components/heatmap.png) | 317 |
@@ -3797,6 +3808,15 @@ All non-hidden, non-scratch repository files are listed. Inventory inclusion doe
 | [assets/images/projects/galago/components/isovist_3d_solver.png](assets/images/projects/galago/components/isovist_3d_solver.png) | 879 |
 | [assets/images/projects/galago/components/line_of_sight.png](assets/images/projects/galago/components/line_of_sight.png) | 654 |
 | [assets/images/projects/galago/components/open_directory.png](assets/images/projects/galago/components/open_directory.png) | 548 |
+| [assets/images/projects/galago/components/param_fov.png](assets/images/projects/galago/components/param_fov.png) | 788 |
+| [assets/images/projects/galago/components/param_heatmap.png](assets/images/projects/galago/components/param_heatmap.png) | 759 |
+| [assets/images/projects/galago/components/param_heatmapstyle.png](assets/images/projects/galago/components/param_heatmapstyle.png) | 669 |
+| [assets/images/projects/galago/components/param_metricdata.png](assets/images/projects/galago/components/param_metricdata.png) | 274 |
+| [assets/images/projects/galago/components/param_observergrid.png](assets/images/projects/galago/components/param_observergrid.png) | 824 |
+| [assets/images/projects/galago/components/param_obstacle.png](assets/images/projects/galago/components/param_obstacle.png) | 533 |
+| [assets/images/projects/galago/components/param_pointobserver.png](assets/images/projects/galago/components/param_pointobserver.png) | 613 |
+| [assets/images/projects/galago/components/param_results.png](assets/images/projects/galago/components/param_results.png) | 601 |
+| [assets/images/projects/galago/components/param_scene.png](assets/images/projects/galago/components/param_scene.png) | 749 |
 | [assets/images/projects/galago/components/path_observer.png](assets/images/projects/galago/components/path_observer.png) | 568 |
 | [assets/images/projects/galago/components/point_observer.png](assets/images/projects/galago/components/point_observer.png) | 335 |
 | [assets/images/projects/galago/components/preview.png](assets/images/projects/galago/components/preview.png) | 843 |
@@ -3904,7 +3924,7 @@ All non-hidden, non-scratch repository files are listed. Inventory inclusion doe
 | [assets/webinars/sustainable-development/webinar-01-summary-fa.pdf](assets/webinars/sustainable-development/webinar-01-summary-fa.pdf) | 1189882 |
 | [assets/webinars/sustainable-development/webinar-poster.jpg](assets/webinars/sustainable-development/webinar-poster.jpg) | 198238 |
 | [css/base.css](css/base.css) | 650 |
-| [css/component-wiki.css](css/component-wiki.css) | 5474 |
+| [css/component-wiki.css](css/component-wiki.css) | 5925 |
 | [css/components.css](css/components.css) | 12251 |
 | [css/curvadapt-wiki.css](css/curvadapt-wiki.css) | 108 |
 | [css/design-suite.css](css/design-suite.css) | 8673 |
@@ -3947,7 +3967,7 @@ All non-hidden, non-scratch repository files are listed. Inventory inclusion doe
 | [files/Portfolio_Academic.pdf](files/Portfolio_Academic.pdf) | 131441 |
 | [files/galago/line-of-sight.gh](files/galago/line-of-sight.gh) | 16834 |
 | [files/galago/visibility-graph.gh](files/galago/visibility-graph.gh) | 18295 |
-| [galago-wiki.html](galago-wiki.html) | 82045 |
+| [galago-wiki.html](galago-wiki.html) | 82137 |
 | [index.html](index.html) | 3660 |
 | [integrations/google-apps-script/ADMIN.md](integrations/google-apps-script/ADMIN.md) | 8751 |
 | [integrations/google-apps-script/AdminConsole.gs](integrations/google-apps-script/AdminConsole.gs) | 27507 |

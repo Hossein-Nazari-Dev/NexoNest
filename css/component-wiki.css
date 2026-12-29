@@ -65,3 +65,19 @@
 .wiki-figure, .wiki-demo { margin: 28px 0; }
 .wiki-figure img, .wiki-demo video { display: block; width: 100%; height: auto; border: 1px dotted var(--color-connector); }
 .wiki-figure figcaption, .wiki-demo figcaption { margin-top: 12px; font-size: .75rem; line-height: 1.7; color: var(--color-text-light); }
+
+/* Galago's Grasshopper glyphs are drawn on a 24-pixel canvas. */
+.wiki-galago .wiki-component-index img,
+.wiki-galago .wiki-tool header > img {
+  box-sizing: content-box;
+  flex: 0 0 24px;
+  width: 24px;
+  height: 24px;
+}
+.wiki-galago .wiki-component-index img { padding: 4px; }
+.wiki-galago .wiki-tool header > img {
+  padding: 9px;
+  border: 1px solid var(--color-connector);
+  border-radius: 6px;
+  background: var(--color-bg);
+}
