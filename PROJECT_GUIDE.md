@@ -9,7 +9,7 @@ tags:
   - developer-handoff
   - documentation
 created: 2026-10-09
-reviewed: 2026-12-29
+reviewed: 2027-01-01
 status: maintained
 ---
 
@@ -195,7 +195,15 @@ no longer served by this repository. Workshop integration code, assets, and prio
 registration data remain unchanged. The obsolete workshop browser-form test is
 retired; backend mock tests remain. These changes are local, not a deployment.
 
-## Webinar 04 featured registration - 2026-12-29
+## Webinar 04 registration closure - 2027-01-01
+
+[Events](events/index.html) now directs late attendees to @nexonest_admin
+on Telegram. The form, endpoint metadata and submission script are absent.
+The event ID and poster metadata remain for continuity. Cached forms and
+direct submissions still depend on the separate WebinarEvents status.
+This source change does not alter confirmations or prove live deployment.
+
+## Webinar 04 featured registration - 2026-12-29 (historical)
 
 The [Events page](events/index.html) uses the existing public `/events/` route
 for the final webinar, Computational Climatic Form-Finding. The
@@ -3169,7 +3177,7 @@ Automatic realtime prose maintenance is not guaranteed by a Markdown file.
 
 SHA-256 of 399 application/configuration/integration/tool/asset files:
 
-`deb6d31324223bcc2a4ec63eea053140072367c65f1e068301e8c5863bff1bc6`
+`6737a2120f4b41ed13333e703fa1145a0b9bc9b764a5140d94df8aeba5a38794`
 
 Includes current working-tree bytes, including local backend changes and media.
 Excludes this guide, root README/AGENTS, hidden internals, scratch directories and local contact exports.
@@ -3961,7 +3969,7 @@ All non-hidden, non-scratch repository files are listed. Inventory inclusion doe
 | [education/rhino/what/what.3dm](education/rhino/what/what.3dm) | 119416 |
 | [events/architect-sustainable-design/index.html](events/architect-sustainable-design/index.html) | 17557 |
 | [events/computational-thinking/index.html](events/computational-thinking/index.html) | 24106 |
-| [events/index.html](events/index.html) | 10008 |
+| [events/index.html](events/index.html) | 2880 |
 | [events/sustainable-development/index.html](events/sustainable-development/index.html) | 24125 |
 | [files/CV.pdf](files/CV.pdf) | 319151 |
 | [files/Portfolio_Academic.pdf](files/Portfolio_Academic.pdf) | 131441 |
